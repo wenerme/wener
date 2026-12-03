@@ -4,7 +4,7 @@ tags:
   - Gear
 ---
 
-# Sony A7C
+# Sony Alpha 7C II
 
 - Sony Alpha 7C II / α7CII / A7C2 / ILCE-7CM2
 - 参考

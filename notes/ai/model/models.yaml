@@ -1,0 +1,2776 @@
+# Model Catalog
+# Fields:
+#   name      - unique stable id / slug (required)
+#   title     - display name (required)
+#   family    - model family slug, e.g. gemini | claude | qwen | gpt | flux (optional)
+#   author    - creator / organization (required)
+#   date      - release date in YYYY | YYYY-MM | YYYY-MM-DD (optional)
+#   type      - primary category: llm | vlm | image | video | audio | tts | asr | music | ocr | embedding | reranker | decision | vision | world (required)
+#   inputs    - input modalities: text | image | audio | video | pdf (required)
+#   outputs   - output modalities: text | image | audio | video | embedding | score | decision | mask | bbox (required)
+#   url       - official homepage / docs / release page (optional)
+#   repo_url  - source code repository, e.g. GitHub (optional)
+#   model_url - model weights / collection, e.g. Hugging Face (optional)
+# Optional: open (bool), params, variants, context, dim, license, note
+# Maintain with: pnpm notecli models format && pnpm notecli models check
+
+models:
+- name: animatediff-lightning
+  title: AnimateDiff-Lightning
+  family: animatediff
+  author: ByteDance
+  date: 2024-03-19
+  type: video
+  inputs: [text]
+  outputs: [video]
+  open: true
+  params: 1.8B adapter
+  license: CreativeML OpenRAIL-M
+  model_url: https://huggingface.co/ByteDance/AnimateDiff-Lightning
+
+- name: bge-m3
+  title: BGE-M3
+  family: bge
+  author: BAAI
+  date: 2024-01
+  type: embedding
+  inputs: [text]
+  outputs: [embedding]
+  open: true
+  params: 570M
+  context: "8192"
+  dim: "1024"
+  repo_url: https://github.com/FlagOpen/FlagEmbedding
+  model_url: https://huggingface.co/BAAI/bge-m3
+  note: Multi-function (Dense / Sparse / Multi-Vector)
+
+- name: claude-2
+  title: Claude 2
+  family: claude
+  author: Anthropic
+  date: 2023-07-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: false
+  context: 100K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-2.1
+  title: Claude 2.1
+  family: claude
+  author: Anthropic
+  date: 2023-11-21
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-3
+  title: Claude 3
+  family: claude
+  author: Anthropic
+  date: 2024-03-04
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [Haiku, Sonnet, Opus]
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-3.5-haiku
+  title: Claude 3.5 Haiku
+  family: claude
+  author: Anthropic
+  date: 2024-11-04
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-3.5-sonnet
+  title: Claude 3.5 Sonnet
+  family: claude
+  author: Anthropic
+  date: 2024-06-20
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: ["20240620", "20241022"]
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-3.7-sonnet
+  title: Claude 3.7 Sonnet
+  family: claude
+  author: Anthropic
+  date: 2025-02-24
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-4
+  title: Claude 4
+  family: claude
+  author: Anthropic
+  date: 2025-05-22
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  variants: [Opus 4, Sonnet 4]
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-fable-5
+  title: Claude Fable 5
+  family: claude
+  author: Anthropic
+  date: 2026-06-09
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-fable-5.1
+  title: Claude Fable 5.1
+  family: claude
+  author: Anthropic
+  date: 2026-09-01
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-fable-5.2
+  title: Claude Fable 5.2
+  family: claude
+  author: Anthropic
+  date: 2026-11-09
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-haiku-4.5
+  title: Claude Haiku 4.5
+  family: claude
+  author: Anthropic
+  date: 2025-10-15
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-haiku-5.5
+  title: Claude Haiku 5.5
+  family: claude
+  author: Anthropic
+  date: 2026-10-07
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-4.1
+  title: Claude Opus 4.1
+  family: claude
+  author: Anthropic
+  date: 2025-08-05
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-4.5
+  title: Claude Opus 4.5
+  family: claude
+  author: Anthropic
+  date: 2025-11-24
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-4.6
+  title: Claude Opus 4.6
+  family: claude
+  author: Anthropic
+  date: 2026-02-05
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-4.7
+  title: Claude Opus 4.7
+  family: claude
+  author: Anthropic
+  date: 2026-04-16
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-4.8
+  title: Claude Opus 4.8
+  family: claude
+  author: Anthropic
+  date: 2026-05-28
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-5
+  title: Claude Opus 5
+  family: claude
+  author: Anthropic
+  date: 2026-07-24
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-opus-5.5
+  title: Claude Opus 5.5
+  family: claude
+  author: Anthropic
+  date: 2026-09-22
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-sonnet-4.5
+  title: Claude Sonnet 4.5
+  family: claude
+  author: Anthropic
+  date: 2025-09-29
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 200K
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-sonnet-4.6
+  title: Claude Sonnet 4.6
+  family: claude
+  author: Anthropic
+  date: 2026-02-17
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-sonnet-5
+  title: Claude Sonnet 5
+  family: claude
+  author: Anthropic
+  date: 2026-06-30
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: claude-sonnet-5.5
+  title: Claude Sonnet 5.5
+  family: claude
+  author: Anthropic
+  date: 2026-09-28
+  type: llm
+  inputs: [text, image, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://platform.claude.com/docs/en/about-claude/models/overview
+
+- name: cogvideox
+  title: CogVideoX
+  family: cogvideox
+  author: Zhipu AI
+  date: 2024-08-06
+  type: video
+  inputs: [text]
+  outputs: [video]
+  open: true
+  variants:
+  - name: 2B
+    license: Apache-2.0
+  - name: 5B
+    license: CogVideoX License
+  repo_url: https://github.com/zai-org/CogVideo
+  model_url: https://huggingface.co/zai-org/CogVideoX-5b
+
+- name: comma-0.1
+  title: Comma v0.1
+  family: comma
+  author: EleutherAI
+  date: 2025-06-07
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 7B
+  model_url: https://huggingface.co/common-pile/comma-v0.1
+  note: Full OSS
+
+- name: cosmos3-super-i2v-4step
+  title: Cosmos3-Super-Image2Video-4Step
+  family: cosmos
+  author: NVIDIA
+  date: 2026-07-20
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  params: 64B MoT
+  license: OpenMDW-1.1
+  repo_url: https://github.com/NVIDIA/cosmos
+  model_url: https://huggingface.co/nvidia/Cosmos3-Super-Image2Video-4Step
+
+- name: cosmos3-super-t2i-4step
+  title: Cosmos3-Super-Text2Image-4Step
+  family: cosmos
+  author: NVIDIA
+  date: 2026-07-20
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 64B MoT
+  license: OpenMDW-1.1
+  repo_url: https://github.com/NVIDIA/cosmos
+  model_url: https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step
+
+- name: davinci-magihuman
+  title: daVinci-MagiHuman
+  family: davinci
+  author: SII-GAIR / Sand.ai
+  date: 2026-03
+  type: video
+  inputs: [text, image, audio]
+  outputs: [video, audio]
+  open: true
+  params: 15B
+  variants: [base, distilled]
+  license: Apache-2.0
+  repo_url: https://github.com/GAIR-NLP/daVinci-MagiHuman
+  model_url: https://huggingface.co/GAIR/daVinci-MagiHuman
+
+- name: deepseek-ocr-2-3b
+  title: DeepSeek-OCR-2-3B
+  family: deepseek
+  author: DeepSeek
+  date: 2026-01
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 3B
+  repo_url: https://github.com/deepseek-ai/DeepSeek-OCR-2
+  model_url: https://huggingface.co/deepseek-ai/DeepSeek-OCR-2
+
+- name: deepseek-r1
+  title: DeepSeek R1
+  family: deepseek
+  author: DeepSeek
+  date: 2025-01-20
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [1.5B, 7B, 8B, 14B, 32B, 70B, 671B, "0528"]
+  context: 128K
+  repo_url: https://github.com/deepseek-ai/DeepSeek-R1
+  model_url: https://huggingface.co/deepseek-ai/DeepSeek-R1
+
+- name: deepseek-v3
+  title: DeepSeek V3
+  family: deepseek
+  author: DeepSeek
+  date: 2024-12
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 671B-A37B
+  context: 128K
+  repo_url: https://github.com/deepseek-ai/DeepSeek-V3
+  model_url: https://huggingface.co/deepseek-ai/DeepSeek-V3
+
+- name: deepseek-v3.2
+  title: DeepSeek V3.2
+  family: deepseek
+  author: DeepSeek
+  date: 2025-12-21
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 685B
+  variants: [V3.2, V3.2-Exp]
+  repo_url: https://github.com/deepseek-ai/DeepSeek-V3
+  model_url: https://huggingface.co/deepseek-ai/DeepSeek-V3.2
+
+- name: dots-ocr
+  title: dots.ocr
+  family: dots-ocr
+  author: RedNote
+  date: 2025-07
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 1.7B
+  license: MIT
+  repo_url: https://github.com/rednote-hilab/dots.ocr
+  model_url: https://huggingface.co/rednote-hilab/dots.ocr
+
+- name: ernie-image
+  title: ERNIE-Image
+  family: ernie
+  author: Baidu
+  date: 2026-04
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 8B DiT
+  variants: [SFT, Turbo]
+  license: Apache-2.0
+  repo_url: https://github.com/baidu/ERNIE-Image
+  model_url: https://huggingface.co/baidu/ERNIE-Image
+
+- name: flux-1
+  title: FLUX.1
+  family: flux
+  author: Black Forest Labs
+  date: 2024-08-01
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 12B
+  variants: [schnell, dev, pro]
+  repo_url: https://github.com/black-forest-labs/flux
+  model_url: https://huggingface.co/black-forest-labs/FLUX.1-dev
+
+- name: flux-1-kontext
+  title: FLUX.1 Kontext
+  family: flux
+  author: Black Forest Labs
+  date: 2025-05-29
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 12B
+  variants: [dev, pro, max]
+  repo_url: https://github.com/black-forest-labs/flux
+  model_url: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev
+
+- name: flux-2-dev
+  title: FLUX.2 dev
+  family: flux
+  author: Black Forest Labs
+  date: 2025-11-25
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 32B
+  license: FLUX Non-Commercial License
+  repo_url: https://github.com/black-forest-labs/flux2
+  model_url: https://huggingface.co/black-forest-labs/FLUX.2-dev
+
+- name: flux-2-klein
+  title: FLUX.2 klein
+  family: flux
+  author: Black Forest Labs
+  date: 2026-01-15
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  variants:
+  - name: 4B
+    license: Apache-2.0
+  - name: 9B
+    license: Non-Commercial
+  repo_url: https://github.com/black-forest-labs/flux2
+  model_url: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B
+
+- name: flux-3-video
+  title: FLUX 3 Video
+  family: flux
+  author: Black Forest Labs
+  date: 2026-08-04
+  type: video
+  inputs: [text, image, video]
+  outputs: [video, audio]
+  open: false
+  url: https://bfl.ai/blog/flux-3-video
+
+- name: gemini-1.0
+  title: Gemini 1.0
+  family: gemini
+  author: Google
+  date: 2023-12-06
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [Ultra, Pro, Nano]
+  context: 32K
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-1.5-pro
+  title: Gemini 1.5 Pro
+  family: gemini
+  author: Google
+  date: 2024-02-15
+  type: llm
+  inputs: [text, image, audio, video]
+  outputs: [text]
+  open: false
+  context: 2M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.0-flash
+  title: Gemini 2.0 Flash
+  family: gemini
+  author: Google
+  date: 2025-02-05
+  type: llm
+  inputs: [text, image, audio, video]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.0-flash-lite
+  title: Gemini 2.0 Flash-Lite
+  family: gemini
+  author: Google
+  date: 2025-02-25
+  type: llm
+  inputs: [text, image, audio, video]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.0-pro
+  title: Gemini 2.0 Pro
+  family: gemini
+  author: Google
+  date: 2025-03-25
+  type: llm
+  inputs: [text, image, audio, video]
+  outputs: [text]
+  open: false
+  context: 2M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.5-flash
+  title: Gemini 2.5 Flash
+  family: gemini
+  author: Google
+  date: 2025-06-17
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.5-flash-image
+  title: Nano Banana
+  family: gemini
+  author: Google
+  date: 2025-10-02
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.5-flash-lite
+  title: Gemini 2.5 Flash-Lite
+  family: gemini
+  author: Google
+  date: 2025-07-22
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-2.5-pro
+  title: Gemini 2.5 Pro
+  family: gemini
+  author: Google
+  date: 2025-06-17
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3-flash
+  title: Gemini 3 Flash
+  family: gemini
+  author: Google
+  date: 2025-12-17
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3-pro-image
+  title: Nano Banana Pro
+  family: gemini
+  author: Google
+  date: 2026-05-28
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 4K 专业设计与复杂排版文字渲染
+
+- name: gemini-3.1-flash-image
+  title: Nano Banana 2
+  family: gemini
+  author: Google
+  date: 2026-02-26
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  variants: [flash-image, flash-lite-image]
+  url: https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/
+
+- name: gemini-3.1-flash-lite
+  title: Gemini 3.1 Flash-Lite
+  family: gemini
+  author: Google
+  date: 2026-05-07
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3.1-pro
+  title: Gemini 3.1 Pro
+  family: gemini
+  author: Google
+  date: 2026-02-19
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3.5-flash-lite
+  title: Gemini 3.5 Flash-Lite
+  family: gemini
+  author: Google
+  date: 2026-07-21
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3.5-transcribe
+  title: Gemini 3.5 Transcribe
+  family: gemini
+  author: Google
+  date: 2026-08
+  type: asr
+  inputs: [audio]
+  outputs: [text]
+  open: false
+  variants: [transcribe, transcribe-live]
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3.6-flash
+  title: Gemini 3.6 Flash
+  family: gemini
+  author: Google
+  date: 2026-07-21
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-3.8-flash
+  title: Gemini 3.8 Flash
+  family: gemini
+  author: Google
+  date: 2026-09-02
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models/gemini-3.8-flash
+
+- name: gemini-3.8-flash-tts
+  title: Gemini 3.8 Flash TTS
+  family: gemini
+  author: Google
+  date: 2026-09-22
+  type: tts
+  inputs: [text]
+  outputs: [audio]
+  open: false
+  variants: [flash-tts, flash-lite-tts]
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 130 语种、Voice Design / Replication / Remixing
+
+- name: gemini-3.8-live
+  title: Gemini 3.8 Live
+  family: gemini
+  author: Google
+  date: 2026-09-15
+  type: audio
+  inputs: [audio, video, text]
+  outputs: [audio, text]
+  open: false
+  variants: [live, live-extended-thinking]
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: Live API 实时双向语音对话
+
+- name: gemini-4-argon
+  title: Gemini 4 Argon
+  family: gemini
+  author: Google
+  date: 2026-10-13
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models/gemini-4-argon
+  note: 高效前沿推理，响应更快、单轮 token 消耗低于 Carbon
+
+- name: gemini-4-carbon
+  title: Gemini 4 Carbon
+  family: gemini
+  author: Google
+  date: 2026-11-10
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon
+  note: Gemini 4 旗舰推理，1M 统一窗口与 Long Decode
+
+- name: gemini-4-hydrogen
+  title: Gemini 4 Hydrogen
+  family: gemini
+  author: Google
+  date: 2026-11-12
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen
+  note: 普惠高性价比，日常编码与 Agent
+
+- name: gemini-4-neon
+  title: Gemini 4 Neon
+  family: gemini
+  author: Google
+  date: 2026-11-18
+  type: llm
+  inputs: [text, image, audio, video, pdf]
+  outputs: [text]
+  open: false
+  context: 1M
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 前沿推理与端到端速度平衡档
+
+- name: gemini-decision-1
+  title: Gemini Decision 1
+  family: gemini
+  author: Google
+  date: 2026-11-11
+  type: decision
+  inputs: [text, image, audio, video, pdf]
+  outputs: [decision]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: Decisions API 零输出 token 校准决策
+
+- name: gemini-embedding-001
+  title: Gemini Embedding
+  family: gemini
+  author: Google
+  date: 2025-07-14
+  type: embedding
+  inputs: [text]
+  outputs: [embedding]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+
+- name: gemini-embedding-2
+  title: Gemini Embedding 2
+  family: gemini
+  author: Google
+  date: 2026-04-22
+  type: embedding
+  inputs: [text, image, video, audio, pdf]
+  outputs: [embedding]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 统一多模态向量空间
+
+- name: gemini-nano-banana-2.1
+  title: Nano Banana 2.1
+  family: gemini
+  author: Google
+  date: 2026-10-06
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 高效图像生成与多轮编辑，1K/2K/4K 与宽幅比例
+
+- name: gemini-omni-1.2-flash
+  title: Gemini Omni 1.2 Flash
+  family: gemini
+  author: Google
+  date: 2026-11-05
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video, audio]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 原生带音频视频生成与对话式编辑，最长 15s
+
+- name: gemini-robotics-er-2
+  title: Gemini Robotics ER 2
+  family: gemini
+  author: Google
+  date: 2026-07-30
+  type: vlm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 具身空间推理与多机器人协同
+
+- name: gemma-1
+  title: Gemma
+  family: gemma
+  author: Google
+  date: 2024-02-21
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [2B, 7B]
+  context: 8K
+  url: https://ai.google.dev/gemma
+  repo_url: https://github.com/google-deepmind/gemma
+  model_url: https://huggingface.co/google/gemma-7b
+
+- name: gemma-2
+  title: Gemma 2
+  family: gemma
+  author: Google
+  date: 2024-06-27
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [9B, 27B]
+  context: 8K
+  url: https://ai.google.dev/gemma
+  repo_url: https://github.com/google-deepmind/gemma
+  model_url: https://huggingface.co/google/gemma-2-27b
+
+- name: gemma-3
+  title: Gemma 3
+  family: gemma
+  author: Google
+  date: 2025-03-12
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [1B, 4B, 12B, 27B]
+  context: 128K
+  url: https://ai.google.dev/gemma
+  repo_url: https://github.com/google-deepmind/gemma
+  model_url: https://huggingface.co/google/gemma-3-27b-it
+
+- name: gemma-3n
+  title: Gemma 3n
+  family: gemma
+  author: Google
+  date: 2025-05-20
+  type: llm
+  inputs: [text, image, audio]
+  outputs: [text]
+  open: true
+  variants: [5B-E2B, 8B-E4B]
+  url: https://ai.google.dev/gemma
+  repo_url: https://github.com/google-deepmind/gemma
+  model_url: https://huggingface.co/google/gemma-3n-E4B-it
+  note: Edge, PLE
+
+- name: gemma-4
+  title: Gemma 4
+  family: gemma
+  author: Google
+  date: 2026-04-02
+  type: llm
+  inputs: [text, image, audio]
+  outputs: [text]
+  open: true
+  variants: [E2B, E4B, 26B-MoE, 31B]
+  context: 128K-256K
+  url: https://ai.google.dev/gemma
+  repo_url: https://github.com/google-deepmind/gemma
+  model_url: https://huggingface.co/google/gemma-4-31B-it
+
+- name: genie-4
+  title: Genie 4
+  family: genie
+  author: Google
+  date: 2026-11-19
+  type: world
+  inputs: [text, image]
+  outputs: [video, audio]
+  open: false
+  url: https://ai.google.dev/gemini-api/docs/models
+  note: 实时 24 fps 交互世界流与 48 kHz 立体声
+
+- name: glm-4.1v
+  title: GLM-4.1V
+  family: glm
+  author: Zhipu AI
+  date: 2025-07-02
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  params: 9B
+  context: 64K
+  repo_url: https://github.com/zai-org/GLM-V
+  model_url: https://huggingface.co/zai-org/GLM-4.1V-9B-Thinking
+
+- name: glm-4.5
+  title: GLM 4.5
+  family: glm
+  author: Zhipu AI
+  date: 2025-07-28
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [355B-A32B, Air-106B-A12B]
+  context: 128K
+  repo_url: https://github.com/zai-org/GLM-4.5
+  model_url: https://huggingface.co/zai-org/GLM-4.5
+
+- name: glm-4.5v
+  title: GLM 4.5V
+  family: glm
+  author: Zhipu AI
+  date: 2025-08-11
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  params: 106B-A12B
+  repo_url: https://github.com/zai-org/GLM-V
+  model_url: https://huggingface.co/zai-org/GLM-4.5V
+  note: Hybrid Reasoning
+
+- name: glm-4.6v
+  title: GLM 4.6V
+  family: glm
+  author: Zhipu AI
+  date: 2025-12-09
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [9B, 108B]
+  repo_url: https://github.com/zai-org/GLM-V
+  model_url: https://huggingface.co/zai-org/GLM-4.6V
+
+- name: glm-4.7
+  title: GLM 4.7
+  family: glm
+  author: Zhipu AI
+  date: 2025-12-23
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 358B
+  repo_url: https://github.com/zai-org/GLM-4.5
+  model_url: https://huggingface.co/zai-org/GLM-4.7
+
+- name: glm-5
+  title: GLM 5
+  family: glm
+  author: Zhipu AI
+  date: 2026-02-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 744B-A40B
+  context: 200K
+  repo_url: https://github.com/zai-org/GLM-5
+  model_url: https://huggingface.co/zai-org/GLM-5
+
+- name: glm-5.1
+  title: GLM 5.1
+  family: glm
+  author: Zhipu AI
+  date: 2026-04-07
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 754B MoE
+  context: 200K
+  repo_url: https://github.com/zai-org/GLM-5
+  model_url: https://huggingface.co/zai-org/GLM-5.1
+
+- name: glm-image
+  title: GLM-Image
+  family: glm
+  author: Zhipu AI
+  date: 2026-01-14
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 9B+7B
+  repo_url: https://github.com/zai-org/GLM-Image
+  model_url: https://huggingface.co/zai-org/GLM-Image
+  note: AR + Diffusion
+
+- name: glm-ocr
+  title: GLM-OCR
+  family: glm
+  author: Zhipu AI
+  date: 2026-02
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 0.9B
+  repo_url: https://github.com/zai-org/GLM-OCR
+  model_url: https://huggingface.co/zai-org/GLM-OCR
+
+- name: got-ocr-2.0
+  title: GOT-OCR 2.0
+  family: got-ocr
+  author: StepFun
+  date: 2024-09
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 580M
+  repo_url: https://github.com/Ucas-HaoranWei/GOT-OCR2.0
+  model_url: https://huggingface.co/stepfun-ai/GOT-OCR2_0
+
+- name: gpt-1
+  title: GPT-1
+  family: gpt
+  author: OpenAI
+  date: 2018-06-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 117M
+  context: "512"
+  repo_url: https://github.com/openai/finetune-transformer-lm
+  model_url: https://huggingface.co/openai-community/openai-gpt
+
+- name: gpt-2
+  title: GPT-2
+  family: gpt
+  author: OpenAI
+  date: 2019-02-14
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 1.5B
+  context: 1K
+  repo_url: https://github.com/openai/gpt-2
+  model_url: https://huggingface.co/openai-community/gpt2
+
+- name: gpt-3
+  title: GPT-3
+  family: gpt
+  author: OpenAI
+  date: 2020-06-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: false
+  params: 175B
+  context: 2K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-3.5
+  title: GPT-3.5
+  family: gpt
+  author: OpenAI
+  date: 2022-11-30
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: false
+  variants: [GPT-3.5, turbo, turbo-16k]
+  context: 4K / 16K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4
+  title: GPT-4
+  family: gpt
+  author: OpenAI
+  date: 2023-03-14
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  context: 8K / 32K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4-turbo
+  title: GPT-4 Turbo
+  family: gpt
+  author: OpenAI
+  date: 2023-11-06
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [GPT-4 Turbo, GPT-4V]
+  context: 128K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4.1
+  title: GPT-4.1
+  family: gpt
+  author: OpenAI
+  date: 2025-04-14
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [GPT-4.1, mini, nano]
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4.5
+  title: GPT-4.5
+  family: gpt
+  author: OpenAI
+  date: 2025-02-27
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  context: 128K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4o
+  title: GPT-4o
+  family: gpt
+  author: OpenAI
+  date: 2024-05-13
+  type: llm
+  inputs: [text, image, audio]
+  outputs: [text, audio]
+  open: false
+  context: 128K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-4o-mini
+  title: GPT-4o mini
+  family: gpt
+  author: OpenAI
+  date: 2024-07-18
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  context: 128K
+  url: https://platform.openai.com/docs/models
+
+- name: gpt-image-2.5
+  title: GPT Image 2.5
+  family: gpt
+  author: OpenAI
+  date: 2026-09-08
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  variants: [Sunburst, Flare]
+  url: https://openai.com/index/introducing-chatgpt-images-2-5/
+
+- name: gpt-oss
+  title: GPT-OSS
+  family: gpt
+  author: OpenAI
+  date: 2025-08-06
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [20B, 120B]
+  context: 128K
+  repo_url: https://github.com/openai/gpt-oss
+  model_url: https://huggingface.co/openai/gpt-oss-120b
+
+- name: grok-2
+  title: Grok-2
+  family: grok
+  author: xAI
+  date: 2025-08-22
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  model_url: https://huggingface.co/xai-org/grok-2
+
+- name: helios
+  title: Helios
+  family: helios
+  author: PKU-YuanGroup
+  date: 2026-03-04
+  type: video
+  inputs: [text, image, video]
+  outputs: [video]
+  open: true
+  params: 14B
+  variants: [Base, Mid, Distilled]
+  license: Apache-2.0
+  repo_url: https://github.com/PKU-YuanGroup/Helios
+  model_url: https://huggingface.co/BestWishYsh/Helios-Base
+
+- name: hidream-e1-1
+  title: HiDream-E1-1
+  family: hidream
+  author: HiDream
+  date: 2025-07-16
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  repo_url: https://github.com/HiDream-ai/HiDream-E1
+  model_url: https://huggingface.co/HiDream-ai/HiDream-E1-1
+  note: Image Editing
+
+- name: hidream-i1
+  title: HiDream-I1
+  family: hidream
+  author: HiDream
+  date: 2025-04-07
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 17B
+  variants: [Fast, Dev, Full]
+  repo_url: https://github.com/HiDream-ai/HiDream-I1
+  model_url: https://huggingface.co/HiDream-ai/HiDream-I1-Full
+
+- name: hidream-o1-image
+  title: HiDream-O1-Image
+  family: hidream
+  author: HiDream
+  date: 2026-05-08
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 8B
+  variants: [Full, Dev, Dev-2604]
+  license: MIT
+  repo_url: https://github.com/HiDream-ai/HiDream-O1-Image
+  model_url: https://huggingface.co/HiDream-ai/HiDream-O1-Image
+
+- name: hunyuan-image-3.0-instruct
+  title: HunyuanImage-3.0-Instruct
+  family: hunyuan
+  author: Tencent
+  date: 2026-01-26
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 80B-A13B
+  license: Tencent Hunyuan Community
+  repo_url: https://github.com/Tencent-Hunyuan/HunyuanImage-3.0
+  model_url: https://huggingface.co/tencent/HunyuanImage-3.0-Instruct
+
+- name: hunyuan-mt
+  title: Hunyuan-MT
+  family: hunyuan
+  author: Tencent
+  date: 2025-09-01
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 7B
+  repo_url: https://github.com/Tencent-Hunyuan/Hunyuan-MT
+  model_url: https://huggingface.co/tencent/Hunyuan-MT-7B
+
+- name: hunyuan-video
+  title: HunyuanVideo
+  family: hunyuan
+  author: Tencent
+  date: 2024-12-01
+  type: video
+  inputs: [text]
+  outputs: [video]
+  open: true
+  repo_url: https://github.com/Tencent-Hunyuan/HunyuanVideo
+  model_url: https://huggingface.co/tencent/HunyuanVideo
+
+- name: hunyuan-video-1.5
+  title: HunyuanVideo-1.5
+  family: hunyuan
+  author: Tencent
+  date: 2025-11-20
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  params: 8.3B
+  license: Tencent Hunyuan Community
+  repo_url: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5
+  model_url: https://huggingface.co/tencent/HunyuanVideo-1.5
+
+- name: hy-mt-1.5
+  title: HY-MT 1.5
+  family: hunyuan
+  author: Tencent
+  date: 2025-12-30
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [1.8B, 7B]
+  repo_url: https://github.com/Tencent-Hunyuan/HY-MT
+  model_url: https://huggingface.co/tencent/HY-MT1.5-7B
+  note: 33 语种翻译，Edge 部署
+
+- name: imagen-3
+  title: Imagen 3
+  family: imagen
+  author: Google
+  date: 2024-08
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: false
+  url: https://deepmind.google/models/imagen/
+
+- name: imagen-4
+  title: Imagen 4
+  family: imagen
+  author: Google
+  date: 2025-05-20
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: false
+  url: https://deepmind.google/models/imagen/
+
+- name: insightface-buffalo
+  title: InsightFace Buffalo
+  family: insightface
+  author: InsightFace
+  type: vision
+  inputs: [image]
+  outputs: [bbox, embedding]
+  open: true
+  variants: [buffalo_l, buffalo_m, buffalo_s, buffalo_sc, antelopev2]
+  license: Non-Commercial (Weights) / MIT (Code)
+  repo_url: https://github.com/deepinsight/insightface
+  note: SCRFD 检测 + ArcFace 识别 + 2d106/3d68 对齐
+
+- name: intern-s1
+  title: Intern-S1
+  family: intern
+  author: InternLM
+  date: 2025-07-24
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  params: 235B
+  repo_url: https://github.com/InternLM/Intern-S1
+  model_url: https://huggingface.co/internlm/Intern-S1
+  note: Qwen3 + 6B InternViT 多模态推理
+
+- name: internvl-2.5
+  title: InternVL 2.5
+  family: intern
+  author: OpenGVLab
+  date: 2024-11-20
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [1B, 4B, 8B]
+  repo_url: https://github.com/OpenGVLab/InternVL
+  model_url: https://huggingface.co/OpenGVLab/InternVL2_5-8B
+
+- name: internvl-3.5
+  title: InternVL 3.5
+  family: intern
+  author: OpenGVLab
+  date: 2025-08-25
+  type: vlm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  params: 1B-241B
+  repo_url: https://github.com/OpenGVLab/InternVL
+  model_url: https://huggingface.co/OpenGVLab/InternVL3_5-8B
+
+- name: kimi-k2
+  title: Kimi K2
+  family: kimi
+  author: Moonshot AI
+  date: 2025-07-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 1T-A32B
+  context: 128K
+  repo_url: https://github.com/MoonshotAI/Kimi-K2
+  model_url: https://huggingface.co/moonshotai/Kimi-K2-Instruct
+
+- name: kling-2.1
+  title: Kling 2.1
+  family: kling
+  author: Kuaishou
+  date: 2025-06
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: false
+  url: https://klingai.com/
+
+- name: kling-3.0
+  title: Kling VIDEO 3.0
+  family: kling
+  author: Kuaishou
+  date: 2026-02
+  type: video
+  inputs: [text, image, video]
+  outputs: [video, audio]
+  open: false
+  variants: ["3.0", 3.0 Omni]
+  url: https://kling.ai/quickstart/klingai-video-3-omni-model-user-guide
+
+- name: krea-2
+  title: Krea 2
+  family: krea
+  author: Krea
+  date: 2026-06-22
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 12B
+  variants: [Raw, Turbo]
+  license: Krea 2 Community License
+  repo_url: https://github.com/krea-ai/krea-2
+  model_url: https://huggingface.co/krea/Krea-2-Turbo
+
+- name: lightonocr-2-1b
+  title: LightOnOCR-2-1B
+  family: lightonocr
+  author: LightOn
+  date: 2026-01
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 1B
+  model_url: https://huggingface.co/lightonai/LightOnOCR-2-1B
+
+- name: liveportrait
+  title: LivePortrait
+  family: liveportrait
+  author: KlingAIResearch
+  date: 2024-07
+  type: video
+  inputs: [image, video]
+  outputs: [video]
+  open: true
+  repo_url: https://github.com/KlingAIResearch/LivePortrait
+  model_url: https://huggingface.co/KlingTeam/LivePortrait
+  note: 人像表情与头部姿态驱动
+
+- name: llama-1
+  title: LLaMA
+  family: llama
+  author: Meta
+  date: 2023-02-24
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [7B, 13B, 33B, 65B]
+  context: 2K
+  repo_url: https://github.com/meta-llama/llama
+
+- name: llama-2
+  title: Llama 2
+  family: llama
+  author: Meta
+  date: 2023-07-18
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [7B, 13B, 70B]
+  context: 4K
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama
+  model_url: https://huggingface.co/meta-llama/Llama-2-7b-hf
+
+- name: llama-3
+  title: Llama 3
+  family: llama
+  author: Meta
+  date: 2024-04-18
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [8B, 70B]
+  context: 8K / 128K
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama3
+  model_url: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct
+
+- name: llama-3.1
+  title: Llama 3.1
+  family: llama
+  author: Meta
+  date: 2024-07-23
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [8B, 70B, 405B]
+  context: 128K
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama-models
+  model_url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+
+- name: llama-3.2
+  title: Llama 3.2
+  family: llama
+  author: Meta
+  date: 2024-09-25
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [1B, 3B, 11B, 90B]
+  context: 128K
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama-models
+  model_url: https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct
+
+- name: llama-3.3
+  title: Llama 3.3
+  family: llama
+  author: Meta
+  date: 2024-12-07
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 70B
+  context: 128K
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama-models
+  model_url: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct
+
+- name: llama-4
+  title: Llama 4
+  family: llama
+  author: Meta
+  date: 2025-04-05
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [Scout-109B-A17B, Maverick-400B-A17B]
+  context: 1M / 10M
+  url: https://www.llama.com/
+  repo_url: https://github.com/meta-llama/llama-models
+  model_url: https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct
+
+- name: llava
+  title: LLaVA
+  family: llava
+  author: LLaVA Team
+  date: 2024-10-05
+  type: vlm
+  inputs: [text, image]
+  outputs: [text]
+  open: true
+  variants: [7B, 13B, 34B]
+  context: 4K / 32K
+  repo_url: https://github.com/haotian-liu/LLaVA
+  model_url: https://huggingface.co/liuhaotian/llava-v1.6-34b
+
+- name: longcat-video
+  title: LongCat-Video
+  family: longcat
+  author: Meituan
+  date: 2025-10-25
+  type: video
+  inputs: [text, image, video]
+  outputs: [video]
+  open: true
+  params: 13.6B
+  license: MIT
+  repo_url: https://github.com/meituan-longcat/LongCat-Video
+  model_url: https://huggingface.co/meituan-longcat/LongCat-Video
+
+- name: longcat-video-avatar-1.5
+  title: LongCat-Video-Avatar-1.5
+  family: longcat
+  author: Meituan
+  date: 2026-05-21
+  type: video
+  inputs: [text, image, audio]
+  outputs: [video]
+  open: true
+  params: 13.6B
+  license: MIT
+  repo_url: https://github.com/meituan-longcat/LongCat-Video
+  model_url: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.5
+
+- name: ltx-2
+  title: LTX-2
+  family: ltx
+  author: Lightricks
+  date: 2026-01-05
+  type: video
+  inputs: [text, image]
+  outputs: [video, audio]
+  open: true
+  params: 19B
+  license: LTX-2 Community
+  repo_url: https://github.com/Lightricks/LTX-2
+  model_url: https://huggingface.co/Lightricks/LTX-2
+
+- name: ltx-2.3
+  title: LTX-2.3
+  family: ltx
+  author: Lightricks
+  date: 2026-03-05
+  type: video
+  inputs: [text, image]
+  outputs: [video, audio]
+  open: true
+  params: 22B DiT
+  variants: [dev, distilled]
+  license: LTX-2 Community
+  repo_url: https://github.com/Lightricks/LTX-2
+  model_url: https://huggingface.co/Lightricks/LTX-2.3
+
+- name: ltx-2.5
+  title: LTX-2.5
+  family: ltx
+  author: Lightricks
+  date: 2026-08-11
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video, audio]
+  open: true
+  params: 22B DiT
+  variants: [dev, distilled]
+  license: LTX-2.x Community
+  repo_url: https://github.com/Lightricks/LTX-2
+  model_url: https://huggingface.co/Lightricks/LTX-2.5
+
+- name: ltx-video
+  title: LTX-Video
+  family: ltx
+  author: Lightricks
+  date: 2024-11-21
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  variants: [2B, 13B]
+  repo_url: https://github.com/Lightricks/LTX-Video
+  model_url: https://huggingface.co/Lightricks/LTX-Video
+
+- name: lumina-image-2.0
+  title: Lumina-Image 2.0
+  family: lumina
+  author: OpenGVLab
+  date: 2025-01-25
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 2B
+  license: Apache-2.0
+  repo_url: https://github.com/Alpha-VLLM/Lumina-Image-2.0
+  model_url: https://huggingface.co/Alpha-VLLM/Lumina-Image-2.0
+
+- name: lyria-3.5
+  title: Lyria 3.5
+  family: lyria
+  author: Google
+  date: 2026-09-03
+  type: music
+  inputs: [text, image]
+  outputs: [audio]
+  open: false
+  url: https://deepmind.google/models/lyria/
+  note: 完整歌曲 44.1 kHz 立体声生成
+
+- name: magistral
+  title: Magistral
+  family: mistral
+  author: Mistral AI
+  date: 2025-06-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 24B
+  context: 39K
+  url: https://mistral.ai/news/magistral
+  model_url: https://huggingface.co/mistralai/Magistral-Small-2506
+  note: Reasoning
+
+- name: mai-image-2.6
+  title: MAI-Image-2.6
+  family: mai
+  author: Microsoft
+  date: 2026-08
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  variants: ["2.6", 2.6-Flash]
+  url: https://microsoft.ai/models/mai-image-2-6/
+
+- name: microsoft-lens
+  title: Lens
+  family: lens
+  author: Microsoft
+  date: 2026-05
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 3.8B DiT
+  variants: [Base, Lens, Lens-Turbo]
+  license: MIT
+  repo_url: https://github.com/microsoft/Lens
+  model_url: https://huggingface.co/microsoft/Lens
+
+- name: mimo-v2-flash
+  title: MiMo-V2-Flash
+  family: mimo
+  author: Xiaomi
+  date: 2025-12-16
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 310B
+  repo_url: https://github.com/XiaomiMiMo/MiMo-V2-Flash
+  model_url: https://huggingface.co/XiaomiMiMo/MiMo-V2-Flash
+
+- name: ming-image-0.1-design
+  title: Ming-Image-0.1-Design
+  family: ming
+  author: inclusionAI
+  date: 2026-09
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 6B
+  license: MIT
+  repo_url: https://github.com/inclusionAI/Ming-Image
+  model_url: https://huggingface.co/inclusionAI/Ming-Image-0.1-Design
+  note: UI、信息图、海报、密集文字、透明背景
+
+- name: minimax-2.5
+  title: MiniMax M2.5
+  family: minimax
+  author: MiniMax
+  date: 2026-02-12
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 230B-A10B
+  context: 200K
+  repo_url: https://github.com/MiniMax-AI/MiniMax-M2.5
+  model_url: https://huggingface.co/MiniMaxAI/MiniMax-M2.5
+  note: Linear-attention
+
+- name: minimax-2.7
+  title: MiniMax M2.7
+  family: minimax
+  author: MiniMax
+  date: 2026-03-12
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 230B-A10B
+  context: 200K
+  model_url: https://huggingface.co/MiniMaxAI/MiniMax-M2.7
+
+- name: minimax-h3
+  title: MiniMax H3 Base
+  family: minimax
+  author: MiniMax
+  date: 2026-08-03
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video, audio]
+  open: true
+  params: 33B
+  license: MiniMax H3 Community
+  url: https://www.minimax.io/news/minimax-h3-open-source
+  model_url: https://huggingface.co/MiniMaxAI/MiniMax-H3
+
+- name: minimax-m2.1
+  title: MiniMax M2.1
+  family: minimax
+  author: MiniMax
+  date: 2025-12-20
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 228B
+  repo_url: https://github.com/MiniMax-AI/MiniMax-M2.1
+  model_url: https://huggingface.co/MiniMaxAI/MiniMax-M2.1
+
+- name: ministral-3
+  title: Ministral 3
+  family: mistral
+  author: Mistral AI
+  date: 2025-10-31
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [3B, 8B, 14B]
+  model_url: https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512
+
+- name: mistral
+  title: Mistral
+  family: mistral
+  author: Mistral AI
+  date: 2023-12-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [7B, 8x7B-MoE]
+  context: 33K
+  repo_url: https://github.com/mistralai/mistral-inference
+  model_url: https://huggingface.co/mistralai/Mistral-7B-v0.1
+
+- name: mobilenet-v4
+  title: MobileNet V4
+  family: mobilenet
+  author: Google
+  date: 2024-04
+  type: vision
+  inputs: [image]
+  outputs: [embedding]
+  open: true
+  repo_url: https://github.com/tensorflow/models
+  model_url: https://huggingface.co/timm/mobilenetv4_conv_medium.e500_r256_in1k
+
+- name: mobilenet-v5
+  title: MobileNet V5
+  family: mobilenet
+  author: Google
+  date: 2025-06
+  type: vision
+  inputs: [image]
+  outputs: [embedding]
+  open: true
+  model_url: https://huggingface.co/timm/mobilenetv5_300m.gemma3n
+  note: CNN, Gemma 3n 视觉骨干
+
+- name: olmocr
+  title: olmOCR
+  family: olmocr
+  author: AllenAI
+  date: 2025-10
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 7B
+  repo_url: https://github.com/allenai/olmocr
+  model_url: https://huggingface.co/allenai/olmOCR-2-7B-1025
+
+- name: omnigen2
+  title: OmniGen2
+  family: omnigen
+  author: VectorSpaceLab
+  date: 2025-06-16
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 7B
+  repo_url: https://github.com/VectorSpaceLab/OmniGen2
+  model_url: https://huggingface.co/OmniGen2/OmniGen2
+
+- name: open-sora-plan-1.3
+  title: Open-Sora-Plan v1.3.0
+  family: open-sora
+  author: LanguageBind
+  date: 2024-09-13
+  type: video
+  inputs: [text]
+  outputs: [video]
+  open: true
+  license: MIT
+  repo_url: https://github.com/PKU-YuanGroup/Open-Sora-Plan
+  model_url: https://huggingface.co/LanguageBind/Open-Sora-Plan-v1.3.0
+
+- name: open-sora-v2
+  title: Open-Sora v2
+  family: open-sora
+  author: hpcai-tech
+  date: 2025-03-12
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  params: 11B
+  license: Apache-2.0
+  repo_url: https://github.com/hpcaitech/Open-Sora
+  model_url: https://huggingface.co/hpcai-tech/Open-Sora-v2
+
+- name: openai-o1
+  title: o1
+  family: openai-o
+  author: OpenAI
+  date: 2024-12-17
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [o1, o1-preview]
+  url: https://platform.openai.com/docs/models
+  note: Reasoning
+
+- name: openai-o3
+  title: o3
+  family: openai-o
+  author: OpenAI
+  date: 2025-01-10
+  type: llm
+  inputs: [text, image]
+  outputs: [text]
+  open: false
+  variants: [o3, o3-mini]
+  url: https://platform.openai.com/docs/models
+  note: Reasoning
+
+- name: paddleocr-vl-1.5
+  title: PaddleOCR-VL-1.5
+  family: paddleocr
+  author: Baidu
+  date: 2026-01
+  type: ocr
+  inputs: [image, pdf]
+  outputs: [text]
+  open: true
+  params: 0.9B
+  repo_url: https://github.com/PaddlePaddle/PaddleOCR
+  model_url: https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5
+
+- name: phi-3
+  title: Phi-3
+  family: phi
+  author: Microsoft
+  date: 2024-04-23
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [3.8B, 7B, 14B]
+  context: 4K / 128K
+  model_url: https://huggingface.co/microsoft/Phi-3-mini-128k-instruct
+
+- name: phi-4
+  title: Phi-4
+  family: phi
+  author: Microsoft
+  date: 2024-12
+  type: llm
+  inputs: [text, image, audio]
+  outputs: [text]
+  open: true
+  params: 14B
+  context: 128K
+  model_url: https://huggingface.co/microsoft/phi-4
+
+- name: qwen-3.5
+  title: Qwen 3.5
+  family: qwen
+  author: Alibaba
+  date: 2026-02-16
+  type: llm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  variants: [397B-A17B, 122B-A10B, 35B-A3B, 27B, 9B, 4B, 2B, 0.8B]
+  context: 262K-1M
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen3.8
+  model_url: https://huggingface.co/collections/Qwen/qwen35
+
+- name: qwen-3.6
+  title: Qwen 3.6
+  family: qwen
+  author: Alibaba
+  date: 2026-04-16
+  type: llm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  variants: [35B-A3B, 27B]
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen3.8
+  model_url: https://huggingface.co/collections/Qwen/qwen36
+
+- name: qwen-3.8
+  title: Qwen 3.8
+  family: qwen
+  author: Alibaba
+  date: 2026-08-12
+  type: llm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  variants: [2.4T-A95B, 27B]
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen3.8
+  model_url: https://huggingface.co/collections/Qwen/qwen38
+
+- name: qwen-image
+  title: Qwen-Image
+  family: qwen
+  author: Alibaba
+  date: 2025-08-04
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 20B
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen-Image
+  model_url: https://huggingface.co/Qwen/Qwen-Image
+
+- name: qwen-image-2.1
+  title: Qwen-Image-2.1
+  family: qwen
+  author: Alibaba
+  date: 2026-09-20
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 7B DiT
+  license: Qwen Research License (Non-Commercial)
+  repo_url: https://github.com/QwenLM/Qwen-Image-2.1
+  model_url: https://huggingface.co/Qwen/Qwen-Image-2.1
+  note: 统一生成与编辑，原生 2K/RGBA，最多 10 张参考图
+
+- name: qwen-image-edit
+  title: Qwen-Image-Edit
+  family: qwen
+  author: Alibaba
+  date: 2025-08-17
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  params: 20B
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen-Image
+  model_url: https://huggingface.co/Qwen/Qwen-Image-Edit
+
+- name: qwen-image-edit-2511
+  title: Qwen-Image-Edit-2511
+  family: qwen
+  author: Alibaba
+  date: 2025-12-23
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: true
+  repo_url: https://github.com/QwenLM/Qwen-Image
+  model_url: https://huggingface.co/Qwen/Qwen-Image-Edit-2511
+
+- name: qwen2
+  title: Qwen 2
+  family: qwen
+  author: Alibaba
+  date: 2024-06-07
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [0.5B, 1.5B, 7B, 57B-A14B, 72B]
+  context: 32K-128K
+  repo_url: https://github.com/QwenLM/Qwen2.5
+  model_url: https://huggingface.co/Qwen/Qwen2-7B-Instruct
+
+- name: qwen2.5
+  title: Qwen 2.5
+  family: qwen
+  author: Alibaba
+  date: 2025-01-28
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [0.5B, 1.5B, 3B, 7B, 14B, 32B, 72B]
+  context: 32K-1M
+  repo_url: https://github.com/QwenLM/Qwen2.5
+  model_url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct
+
+- name: qwen2.5-omni
+  title: Qwen2.5-Omni
+  family: qwen
+  author: Alibaba
+  date: 2025-03-26
+  type: audio
+  inputs: [text, audio, image, video]
+  outputs: [text, audio]
+  open: true
+  variants: [3B, 7B]
+  context: 32K
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen2.5-Omni
+  model_url: https://huggingface.co/Qwen/Qwen2.5-Omni-7B
+
+- name: qwen2.5-vl
+  title: Qwen2.5-VL
+  family: qwen
+  author: Alibaba
+  date: 2025-01-28
+  type: vlm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  variants: [3B, 7B, 32B, 72B]
+  context: 125K
+  repo_url: https://github.com/QwenLM/Qwen2.5-VL
+  model_url: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct
+
+- name: qwen3
+  title: Qwen 3
+  family: qwen
+  author: Alibaba
+  date: 2025-04-29
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [0.6B, 1.7B, 4B, 8B, 14B, 30B-A3B, 32B, 235B-A22B]
+  context: 40K
+  repo_url: https://github.com/QwenLM/Qwen3
+  model_url: https://huggingface.co/Qwen/Qwen3-235B-A22B
+
+- name: qwen3-2507
+  title: Qwen3 2507
+  family: qwen
+  author: Alibaba
+  date: 2025-07-23
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [Coder-480B-A35B, Coder-Flash-30B-A3B, 235B-A22B, 30B-A3B]
+  context: 256K / Yarn 1M
+  repo_url: https://github.com/QwenLM/Qwen3
+  model_url: https://huggingface.co/Qwen/Qwen3-235B-A22B-Instruct-2507
+
+- name: qwen3-embedding
+  title: Qwen3-Embedding
+  family: qwen
+  author: Alibaba
+  date: 2025-06-05
+  type: embedding
+  inputs: [text]
+  outputs: [embedding]
+  open: true
+  variants: [0.6B, 4B, 8B]
+  context: 32K
+  dim: 1024 / 2560 / 4096
+  repo_url: https://github.com/QwenLM/Qwen3-Embedding
+  model_url: https://huggingface.co/Qwen/Qwen3-Embedding-8B
+
+- name: qwen3-next
+  title: Qwen3-Next
+  family: qwen
+  author: Alibaba
+  date: 2025-09-11
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 80B-A3B
+  repo_url: https://github.com/QwenLM/Qwen3
+  model_url: https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct
+
+- name: qwen3-reranker
+  title: Qwen3-Reranker
+  family: qwen
+  author: Alibaba
+  date: 2025-06-05
+  type: reranker
+  inputs: [text]
+  outputs: [score]
+  open: true
+  variants: [0.6B, 4B, 8B]
+  context: 32K
+  repo_url: https://github.com/QwenLM/Qwen3-Embedding
+  model_url: https://huggingface.co/Qwen/Qwen3-Reranker-8B
+
+- name: qwen3-vl
+  title: Qwen3-VL
+  family: qwen
+  author: Alibaba
+  date: 2025-09-23
+  type: vlm
+  inputs: [text, image, video]
+  outputs: [text]
+  open: true
+  variants: [2B, 4B, 8B, 32B, 30B-A3B, 235B-A22B]
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen3-VL
+  model_url: https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct
+
+- name: qwen3-vl-embedding
+  title: Qwen3-VL-Embedding
+  family: qwen
+  author: Alibaba
+  date: "2025"
+  type: embedding
+  inputs: [text, image]
+  outputs: [embedding]
+  open: true
+  variants: [2B, 8B]
+  context: 32K
+  dim: 2048 / 4096
+  license: Apache-2.0
+  repo_url: https://github.com/QwenLM/Qwen3-VL-Embedding
+  model_url: https://huggingface.co/Qwen/Qwen3-VL-Embedding-8B
+
+- name: qwen3-vl-reranker
+  title: Qwen3-VL-Reranker
+  family: qwen
+  author: Alibaba
+  date: "2025"
+  type: reranker
+  inputs: [text, image]
+  outputs: [score]
+  open: true
+  variants: [2B, 8B]
+  context: 32K
+  repo_url: https://github.com/QwenLM/Qwen3-VL-Embedding
+  model_url: https://huggingface.co/Qwen/Qwen3-VL-Reranker-8B
+
+- name: qwenlong-l1
+  title: QwenLong-L1
+  family: qwen
+  author: Alibaba
+  date: 2025-05-26
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 32B
+  context: 120K
+  repo_url: https://github.com/Tongyi-Zhiwen/QwenLong-L1
+  model_url: https://huggingface.co/Tongyi-Zhiwen/QwenLong-L1-32B
+
+- name: recraft-v3
+  title: Recraft V3
+  family: recraft
+  author: Recraft
+  date: 2024-10
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: false
+  url: https://www.recraft.ai/
+
+- name: sam-1
+  title: SAM
+  family: sam
+  author: Meta
+  date: 2023-04
+  type: vision
+  inputs: [image]
+  outputs: [mask]
+  open: true
+  repo_url: https://github.com/facebookresearch/segment-anything
+  model_url: https://huggingface.co/facebook/sam-vit-huge
+
+- name: sam-2
+  title: SAM 2
+  family: sam
+  author: Meta
+  date: 2024-08
+  type: vision
+  inputs: [image, video]
+  outputs: [mask]
+  open: true
+  variants: ["2.0", "2.1"]
+  repo_url: https://github.com/facebookresearch/sam2
+  model_url: https://huggingface.co/facebook/sam2.1-hiera-large
+
+- name: sam-3
+  title: SAM 3
+  family: sam
+  author: Meta
+  date: 2025-11
+  type: vision
+  inputs: [image, video, text]
+  outputs: [mask]
+  open: true
+  repo_url: https://github.com/facebookresearch/sam3
+  model_url: https://huggingface.co/facebook/sam3
+  note: Unified segmentation, text prompts, video tracking
+
+- name: sd-1.4
+  title: Stable Diffusion 1.1-1.4
+  family: stable-diffusion
+  author: CompVis
+  date: 2022-08
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  variants: ["1.1", "1.2", "1.3", "1.4"]
+  repo_url: https://github.com/CompVis/stable-diffusion
+  model_url: https://huggingface.co/CompVis/stable-diffusion-v1-4
+
+- name: sd-1.5
+  title: Stable Diffusion 1.5
+  family: stable-diffusion
+  author: RunwayML
+  date: 2022-10
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 983M
+  repo_url: https://github.com/CompVis/stable-diffusion
+  model_url: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5
+
+- name: sd-2.1
+  title: Stable Diffusion 2.1
+  family: stable-diffusion
+  author: Stability AI
+  date: 2022-12
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  variants: ["2.0", "2.1"]
+  url: https://stability.ai/stable-image
+
+- name: sd-3.0
+  title: Stable Diffusion 3.0
+  family: stable-diffusion
+  author: Stability AI
+  date: 2024-02
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  variants: [800M, 8B]
+  repo_url: https://github.com/Stability-AI/sd3-ref
+  model_url: https://huggingface.co/stabilityai/stable-diffusion-3-medium
+
+- name: sd-3.5
+  title: Stable Diffusion 3.5
+  family: stable-diffusion
+  author: Stability AI
+  date: 2024-10-22
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  variants: [Medium-2.5B, Large-8B, Large-Turbo-8B]
+  repo_url: https://github.com/Stability-AI/sd3.5
+  model_url: https://huggingface.co/stabilityai/stable-diffusion-3.5-large
+
+- name: sdxl-1.0
+  title: SDXL 1.0
+  family: stable-diffusion
+  author: Stability AI
+  date: 2023-07
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 3.5B
+  repo_url: https://github.com/Stability-AI/generative-models
+  model_url: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0
+
+- name: sdxl-turbo
+  title: SDXL Turbo
+  family: stable-diffusion
+  author: Stability AI
+  date: 2023-11
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  repo_url: https://github.com/Stability-AI/generative-models
+  model_url: https://huggingface.co/stabilityai/sdxl-turbo
+
+- name: seed-oss-36b
+  title: Seed-OSS-36B-Instruct
+  family: seed
+  author: ByteDance
+  date: 2025-08-20
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  params: 36B
+  repo_url: https://github.com/ByteDance-Seed/seed-oss
+  model_url: https://huggingface.co/ByteDance-Seed/Seed-OSS-36B-Instruct
+
+- name: seedance-2.5
+  title: Seedance 2.5
+  family: seedance
+  author: ByteDance
+  date: 2026-07-31
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video, audio]
+  open: false
+  url: https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5
+
+- name: seedream-3.0
+  title: Seedream 3.0
+  family: seedream
+  author: ByteDance
+  date: 2025-04-16
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: false
+  url: https://seed.bytedance.com/
+
+- name: seedream-5.0-pro
+  title: Seedream 5.0 Pro
+  family: seedream
+  author: ByteDance
+  date: 2026-07-08
+  type: image
+  inputs: [text, image]
+  outputs: [image]
+  open: false
+  url: https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro
+
+- name: sface
+  title: SFace
+  family: sface
+  author: OpenCV Zoo
+  type: embedding
+  inputs: [image]
+  outputs: [embedding]
+  open: true
+  dim: "128"
+  license: Apache-2.0
+  repo_url: https://github.com/opencv/opencv_zoo
+  model_url: https://huggingface.co/opencv/face_recognition_sface
+  note: 轻量 MobileFaceNet 人脸识别向量
+
+- name: skyreels-v3
+  title: SkyReels-V3
+  family: skyreels
+  author: Skywork
+  date: 2026-01-29
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video]
+  open: true
+  variants: [R2V-14B, V2V-14B, A2V-19B]
+  license: Skywork Community
+  repo_url: https://github.com/SkyworkAI/SkyReels-V3
+  model_url: https://huggingface.co/Skywork/SkyReels-V3-R2V-14B
+
+- name: smollm2
+  title: SmolLM2
+  family: smollm
+  author: HuggingFaceTB
+  date: 2025-02-24
+  type: llm
+  inputs: [text]
+  outputs: [text]
+  open: true
+  variants: [135M, 360M, 1.7B]
+  context: 8K
+  repo_url: https://github.com/huggingface/smollm
+  model_url: https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+- name: text-embedding-3-large
+  title: text-embedding-3-large
+  family: openai-embedding
+  author: OpenAI
+  date: 2024-01-25
+  type: embedding
+  inputs: [text]
+  outputs: [embedding]
+  open: false
+  context: "8191"
+  dim: "3072"
+  url: https://platform.openai.com/docs/models
+  note: MRL
+
+- name: text-embedding-3-small
+  title: text-embedding-3-small
+  family: openai-embedding
+  author: OpenAI
+  date: 2024-01-25
+  type: embedding
+  inputs: [text]
+  outputs: [embedding]
+  open: false
+  context: "8191"
+  dim: "1536"
+  url: https://platform.openai.com/docs/models
+  note: MRL
+
+- name: veo-2
+  title: Veo 2
+  family: veo
+  author: Google
+  date: 2024-12
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: false
+  url: https://deepmind.google/models/veo/
+
+- name: veo-3
+  title: Veo 3
+  family: veo
+  author: Google
+  date: 2025-05
+  type: video
+  inputs: [text, image]
+  outputs: [video, audio]
+  open: false
+  url: https://deepmind.google/models/veo/
+
+- name: veo-3.1
+  title: Veo 3.1
+  family: veo
+  author: Google
+  date: 2026-03-31
+  type: video
+  inputs: [text, image]
+  outputs: [video, audio]
+  open: false
+  variants: [Veo 3.1, Fast, Lite]
+  url: https://blog.google/innovation-and-ai/technology/ai/veo-3-1-lite/
+
+- name: voxtral-1.0
+  title: Voxtral 1.0
+  family: mistral
+  author: Mistral AI
+  date: 2025-07-15
+  type: audio
+  inputs: [audio, text]
+  outputs: [text]
+  open: true
+  variants: [Mini-3B, Small-24B]
+  context: 32K
+  model_url: https://huggingface.co/mistralai/Voxtral-Small-24B-2507
+  note: 30min 转写 / 40min 音频理解
+
+- name: wan-2.1
+  title: Wan 2.1
+  family: wan
+  author: Wan-AI
+  date: 2025-02-25
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  variants: [1.3B, 14B]
+  license: Apache-2.0
+  repo_url: https://github.com/Wan-Video/Wan2.1
+  model_url: https://huggingface.co/Wan-AI/Wan2.1-T2V-14B
+
+- name: wan-2.2
+  title: Wan 2.2
+  family: wan
+  author: Wan-AI
+  date: 2025-07-28
+  type: video
+  inputs: [text, image]
+  outputs: [video]
+  open: true
+  variants: [TI2V-5B, T2V-A14B, I2V-A14B]
+  license: Apache-2.0
+  repo_url: https://github.com/Wan-Video/Wan2.2
+  model_url: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B
+
+- name: wan-3.0
+  title: Wan 3.0
+  family: wan
+  author: Alibaba
+  date: 2026-08
+  type: video
+  inputs: [text, image, video, audio]
+  outputs: [video, audio]
+  open: false
+  url: https://www.alibabacloud.com/help/en/model-studio/wan3-video-generation-api-reference
+
+- name: wan-dancer-14b
+  title: Wan-Dancer-14B
+  family: wan
+  author: Wan-AI
+  date: 2026-07
+  type: video
+  inputs: [text, image, audio]
+  outputs: [video]
+  open: true
+  params: 14B
+  license: Apache-2.0
+  model_url: https://huggingface.co/Wan-AI/Wan-Dancer-14B
+
+- name: yolov12
+  title: YOLOv12
+  family: yolo
+  author: Ultralytics / Community
+  date: 2025-02-19
+  type: vision
+  inputs: [image]
+  outputs: [bbox]
+  open: true
+  repo_url: https://github.com/sunsmarterjie/yolov12
+
+- name: yunet
+  title: YuNet
+  family: yunet
+  author: OpenCV Zoo / ShiqiYu
+  type: vision
+  inputs: [image]
+  outputs: [bbox]
+  open: true
+  license: MIT
+  repo_url: https://github.com/ShiqiYu/libfacedetection
+  model_url: https://huggingface.co/opencv/face_detection_yunet
+  note: 轻量毫秒级人脸检测 + 5 关键点
+
+- name: z-image
+  title: Z-Image
+  family: z-image
+  author: Tongyi-MAI
+  date: 2026-01-27
+  type: image
+  inputs: [text]
+  outputs: [image]
+  open: true
+  params: 6B DiT
+  variants: [Base, Turbo]
+  license: Apache-2.0
+  repo_url: https://github.com/Tongyi-MAI/Z-Image
+  model_url: https://huggingface.co/Tongyi-MAI/Z-Image

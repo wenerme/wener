@@ -1,0 +1,4 @@
+-- atlas:import auth_account.pg.sql
+-- atlas:import auth_session.pg.sql
+-- atlas:import auth_verification.pg.sql
+-- atlas:import access_token.pg.sql

@@ -23,7 +23,7 @@ svgo:
 	pnpm svgo ./notes/courses/cs221/assets/*.svg
 
 scan-links:
-	pnpm tsx ./scripts/cli.ts scan-links
+	pnpm tsx ./scripts/notecli/main.ts scan-links
 
 fmt-commit:
 	prettier --write $(shell git diff --name-only --diff-filter=d HEAD~1 -- "*.md")

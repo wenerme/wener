@@ -1,0 +1,7 @@
+-- atlas:import auth_role.pg.sql
+-- atlas:import auth_permission.pg.sql
+-- atlas:import auth_subject_role.pg.sql
+-- atlas:import auth_role_permission.pg.sql
+-- atlas:import entity_access_control.pg.sql
+-- atlas:import entity_access_control_policy.pg.sql
+-- atlas:import access_request.pg.sql

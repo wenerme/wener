@@ -6,7 +6,11 @@
   "author": "wener <wenermail@gmail.com>",
   "private": true,
   "bin": {
-    "wener-cli": "./scripts/cli.ts"
+    "notecli": "./scripts/notecli/main.ts",
+    "wener-cli": "./scripts/notecli/main.ts"
+  },
+  "scripts": {
+    "notecli": "tsx ./scripts/notecli/main.ts"
   },
   "devDependencies": {
     "@types/node": "^24.7.0",

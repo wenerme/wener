@@ -1,0 +1,9 @@
+-- atlas:import telegram_account.pg.sql
+-- atlas:import telegram_contact.pg.sql
+-- atlas:import telegram_chat.pg.sql
+-- atlas:import telegram_topic.pg.sql
+-- atlas:import telegram_sync_state.pg.sql
+-- atlas:import telegram_raw_update.pg.sql
+-- atlas:import telegram_message.pg.sql
+-- atlas:import telegram_message_revision.pg.sql
+-- atlas:import telegram_media.pg.sql

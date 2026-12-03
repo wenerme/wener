@@ -21,24 +21,18 @@ tags:
 - Multimodal Understanding
 - 风格、角色、姿态和多图一致性
 
-## 2026 重点模型
-
-查证截至 **2026-10-06**。重点补充 2026-02 以后的发布，同时保留 1 月的重要基线。日期优先采用官方权重发布记录；只列月份的条目不推断具体发布日。
-
-这里的“开放权重”表示可以下载并自行部署；研究许可、非商业许可和社区许可需分别看条款。表中的许可指权重，项目条目另列代码许可。规模采用作者口径，独立文本编码器、Prompt Enhancer、VAE 等不一定计入 DiT 参数量。
-
-| date | model | size | author | 权重许可 | 关注点 |
-| --- | --- | --- | --- | --- | --- |
-| 2026-09-20 | [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) | 7B DiT | Qwen | Qwen Research License，非商业 | 统一生成与编辑、原生 2K/RGBA、最多 10 张参考图、局部标注和 Mask 编辑 |
-| 2026-09 | [Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design) | 6B | inclusionAI | MIT | UI、信息图、海报、密集文字、透明背景；另有 Design-Layer 图层分解模型 |
-| 2026-07-20 | [Cosmos3-Super-Text2Image-4Step](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step) | 64B MoT | NVIDIA | OpenMDW-1.1 | 4 步蒸馏、Physical AI、合成数据；完整步数版于 05-31 发布，部署成本较高 |
-| 2026-06-22 | [Krea 2 Raw / Turbo](https://huggingface.co/krea/Krea-2-Turbo) | 12B | Krea | Krea 2 Community License | 从头训练、审美与风格多样性；Raw 用于 LoRA/后训练，Turbo 用于 8 步推理 |
-| 2026-05 | [Lens / Lens-Turbo](https://huggingface.co/microsoft/Lens) | 3.8B DiT | Microsoft | MIT | 训练效率、最高 1440×1440；Lens 为 20 步，Turbo 为 4 步，Base 为 50 步 |
-| 2026-05-08 | [HiDream-O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image) | 8B | HiDream | MIT | Pixel-level UiT，无外部 VAE 或独立文本编码器；生成、编辑、主体个性化、2K |
-| 2026-04 | [ERNIE-Image / Turbo](https://huggingface.co/baidu/ERNIE-Image) | 8B DiT | Baidu | Apache-2.0 | 中英文长文字、版式与结构化生成；SFT 为 50 步，Turbo 为 8 步，配套 Prompt Enhancer |
-| 2026-01-27 | [Z-Image](https://huggingface.co/Tongyi-MAI/Z-Image) | 6B DiT | Tongyi-MAI | Apache-2.0 | 非蒸馏基础版，50 步、负面提示词、微调与多样性；区别于 2025 年的 Turbo |
-| 2026-01-26 | [HunyuanImage-3.0-Instruct](https://huggingface.co/tencent/HunyuanImage-3.0-Instruct) | 80B MoE / 13B active | Tencent | Tencent Hunyuan Community | 原生多模态、推理与提示词增强、多图编辑；另有 Instruct-Distil |
-| 2026-01-15 | [FLUX.2 klein](https://github.com/black-forest-labs/flux2) | 4B / 9B DiT | Black Forest Labs | 4B 为 Apache-2.0；9B 为非商业许可 | 生成与多参考编辑，蒸馏版 4 步；Base 用于训练与 LoRA |
+| date       | model                                                                                          | size                 | author            | 权重许可                          | 关注点                                                                            |
+| ---------- | ---------------------------------------------------------------------------------------------- | -------------------- | ----------------- | --------------------------------- | --------------------------------------------------------------------------------- |
+| 2026-09-20 | [Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1)                                   | 7B DiT               | Qwen              | Qwen Research License，非商业     | 统一生成与编辑、原生 2K/RGBA、最多 10 张参考图、局部标注和 Mask 编辑              |
+| 2026-09    | [Ming-Image-0.1-Design](https://huggingface.co/inclusionAI/Ming-Image-0.1-Design)              | 6B                   | inclusionAI       | MIT                               | UI、信息图、海报、密集文字、透明背景；另有 Design-Layer 图层分解模型              |
+| 2026-07-20 | [Cosmos3-Super-Text2Image-4Step](https://huggingface.co/nvidia/Cosmos3-Super-Text2Image-4Step) | 64B MoT              | NVIDIA            | OpenMDW-1.1                       | 4 步蒸馏、Physical AI、合成数据；完整步数版于 05-31 发布，部署成本较高            |
+| 2026-06-22 | [Krea 2 Raw / Turbo](https://huggingface.co/krea/Krea-2-Turbo)                                 | 12B                  | Krea              | Krea 2 Community License          | 从头训练、审美与风格多样性；Raw 用于 LoRA/后训练，Turbo 用于 8 步推理             |
+| 2026-05    | [Lens / Lens-Turbo](https://huggingface.co/microsoft/Lens)                                     | 3.8B DiT             | Microsoft         | MIT                               | 训练效率、最高 1440×1440；Lens 为 20 步，Turbo 为 4 步，Base 为 50 步             |
+| 2026-05-08 | [HiDream-O1-Image](https://huggingface.co/HiDream-ai/HiDream-O1-Image)                         | 8B                   | HiDream           | MIT                               | Pixel-level UiT，无外部 VAE 或独立文本编码器；生成、编辑、主体个性化、2K          |
+| 2026-04    | [ERNIE-Image / Turbo](https://huggingface.co/baidu/ERNIE-Image)                                | 8B DiT               | Baidu             | Apache-2.0                        | 中英文长文字、版式与结构化生成；SFT 为 50 步，Turbo 为 8 步，配套 Prompt Enhancer |
+| 2026-01-27 | [Z-Image](https://huggingface.co/Tongyi-MAI/Z-Image)                                           | 6B DiT               | Tongyi-MAI        | Apache-2.0                        | 非蒸馏基础版，50 步、负面提示词、微调与多样性；区别于 2025 年的 Turbo             |
+| 2026-01-26 | [HunyuanImage-3.0-Instruct](https://huggingface.co/tencent/HunyuanImage-3.0-Instruct)          | 80B MoE / 13B active | Tencent           | Tencent Hunyuan Community         | 原生多模态、推理与提示词增强、多图编辑；另有 Instruct-Distil                      |
+| 2026-01-15 | [FLUX.2 klein](https://github.com/black-forest-labs/flux2)                                     | 4B / 9B DiT          | Black Forest Labs | 4B 为 Apache-2.0；9B 为非商业许可 | 生成与多参考编辑，蒸馏版 4 步；Base 用于训练与 LoRA                               |
 
 ### 官方项目与版本区别
 
@@ -76,12 +70,12 @@ tags:
 
 用于理解当前生成质量、编辑与服务能力；以下版本通过产品/API 提供，不列入开放权重模型表。
 
-| date | model | 关注点 | 官方来源 |
-| --- | --- | --- | --- |
-| 2026-09-08 | GPT Image 2.5 Sunburst / Flare | Sunburst 重精细编辑，Flare 重速度；T2I、多轮编辑、参考图保持 | [OpenAI 公告](https://openai.com/index/introducing-chatgpt-images-2-5/) |
-| 2026-08 / 09 | MAI-Image-2.6 / 2.6-Flash | 生成、精确编辑、不同吞吐/成本档位；区别于 MIT 的 Lens | [Microsoft 模型页](https://microsoft.ai/models/mai-image-2-6/) |
-| 2026-07-08 | Seedream 5.0 Pro | 设计理解、复杂布局、多语言文字与多图编辑 | [ByteDance 公告](https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro) |
-| 2026-02-26 | Nano Banana 2 / Gemini 3.1 Flash Image | Flash 速度、世界知识、主体一致性、图像生成与编辑 | [Google 公告](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/) |
+| date         | model                                  | 关注点                                                       | 官方来源                                                                                                                  |
+| ------------ | -------------------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| 2026-09-08   | GPT Image 2.5 Sunburst / Flare         | Sunburst 重精细编辑，Flare 重速度；T2I、多轮编辑、参考图保持 | [OpenAI 公告](https://openai.com/index/introducing-chatgpt-images-2-5/)                                                   |
+| 2026-08 / 09 | MAI-Image-2.6 / 2.6-Flash              | 生成、精确编辑、不同吞吐/成本档位；区别于 MIT 的 Lens        | [Microsoft 模型页](https://microsoft.ai/models/mai-image-2-6/)                                                            |
+| 2026-07-08   | Seedream 5.0 Pro                       | 设计理解、复杂布局、多语言文字与多图编辑                     | [ByteDance 公告](https://seed.bytedance.com/en/blog/beyond-generation-it-understands-design-introducing-seedream-5-0-pro) |
+| 2026-02-26   | Nano Banana 2 / Gemini 3.1 Flash Image | Flash 速度、世界知识、主体一致性、图像生成与编辑             | [Google 公告](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/)                                         |
 
 ### SOTA 怎么看
 
@@ -91,23 +85,23 @@ tags:
 
 ## Diffusion / Image Models
 
-| date       | model                                                 | size      | author            | notes                                 |
-| ---------- | ----------------------------------------------------- | --------- | ----------------- | ------------------------------------- |
-| 2026-01-14 | [GLM-Image](https://huggingface.co/zai-org/GLM-Image) | 9B+7B     | Z.ai              | AR + Diffusion，T2I、I2I、文字渲染    |
-| 2025-12-23 | [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) |           | Alibaba           | I2I、多图编辑                        |
-| 2025-11-26 | Z-Image-Turbo                                         | 6B        | Tongyi-MAI        | Apache-2.0，8 NFE 快速生成             |
-| 2025-11-25 | FLUX.2 dev                                            | 32B       | Black Forest Labs | FLUX Non-Commercial License，多图编辑 |
-| 2025-08-17 | Qwen-Image-Edit                                       |           | Alibaba           | 图像编辑、T2I、I2I                    |
-| 2025-08-04 | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image)  | 20B       | Alibaba           | Apache-2.0，MMDiT，T2I、Editing、Text |
-| 2025-07-16 | HiDream-E1-1                                          |           |                   | Image Editing                         |
-| 2025-06-16 | OmniGen2                                              | 7B        | VectorSpaceLab    | T2I、Editing、Composing               |
-| 2025-05-29 | FLUX.1 Kontext                                        | dev 12B   | Black Forest Labs | 上下文图像生成                        |
-| 2025-04-07 | HiDream-I1                                            | 17B       |                   | Fast / Dev / Full                     |
-| 2025-01-25 | Lumina-Image 2.0                                      | 2B        | OpenGVLab         | Apache-2.0                            |
-| 2024-10-22 | SD 3.5                                                | 2.5B / 8B | Stability AI      | turbo / large / medium                |
-| 2024-08-01 | FLUX.1                                                | 12B       | Black Forest Labs | dev / schnell                         |
-| 2023-07    | SDXL 1.0                                              | 3.5B      |                   | Stable Diffusion XL                   |
-| 2022-10    | SD 1.5                                                | 983M      | RunwayML          | Stable Diffusion                      |
+| date       | model                                                                    | size      | author            | notes                                 |
+| ---------- | ------------------------------------------------------------------------ | --------- | ----------------- | ------------------------------------- |
+| 2026-01-14 | [GLM-Image](https://huggingface.co/zai-org/GLM-Image)                    | 9B+7B     | Z.ai              | AR + Diffusion，T2I、I2I、文字渲染    |
+| 2025-12-23 | [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) |           | Alibaba           | I2I、多图编辑                         |
+| 2025-11-26 | Z-Image-Turbo                                                            | 6B        | Tongyi-MAI        | Apache-2.0，8 NFE 快速生成            |
+| 2025-11-25 | FLUX.2 dev                                                               | 32B       | Black Forest Labs | FLUX Non-Commercial License，多图编辑 |
+| 2025-08-17 | Qwen-Image-Edit                                                          |           | Alibaba           | 图像编辑、T2I、I2I                    |
+| 2025-08-04 | [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image)                     | 20B       | Alibaba           | Apache-2.0，MMDiT，T2I、Editing、Text |
+| 2025-07-16 | HiDream-E1-1                                                             |           |                   | Image Editing                         |
+| 2025-06-16 | OmniGen2                                                                 | 7B        | VectorSpaceLab    | T2I、Editing、Composing               |
+| 2025-05-29 | FLUX.1 Kontext                                                           | dev 12B   | Black Forest Labs | 上下文图像生成                        |
+| 2025-04-07 | HiDream-I1                                                               | 17B       |                   | Fast / Dev / Full                     |
+| 2025-01-25 | Lumina-Image 2.0                                                         | 2B        | OpenGVLab         | Apache-2.0                            |
+| 2024-10-22 | SD 3.5                                                                   | 2.5B / 8B | Stability AI      | turbo / large / medium                |
+| 2024-08-01 | FLUX.1                                                                   | 12B       | Black Forest Labs | dev / schnell                         |
+| 2023-07    | SDXL 1.0                                                                 | 3.5B      |                   | Stable Diffusion XL                   |
+| 2022-10    | SD 1.5                                                                   | 983M      | RunwayML          | Stable Diffusion                      |
 
 ## 常用模型与工具
 

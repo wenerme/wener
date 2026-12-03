@@ -24,6 +24,7 @@ title: 开发
 - [分布式](./distributed/README.md)
 - [测试](./testing/README.md) / [QA](./qa/README.md)
 - [构建](./build/README.md)
+- [格式化](./formatter/README.md) / [Linter](./linter/README.md)
 - [IDE](./ide/README.md)
 - [密码学](./cryptography/README.md)
 - [压缩](./compression/README.md)

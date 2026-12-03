@@ -20,11 +20,11 @@ tags:
 
 BiRefNet 有多个面向不同任务的 checkpoint。先按目标输出选择权重，再决定输入分辨率和部署方式；不能把所有 BiRefNet 权重当作同一模型。
 
-| 目标 | 官方模型入口 | 关注点 |
-| ---- | ------------ | ------ |
-| 通用前景分割 | [BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet) | 前景与背景分离，按模型卡的预处理和推理流程运行 |
-| 动态输入分辨率 | [BiRefNet_dynamic](https://huggingface.co/ZhengPeng7/BiRefNet_dynamic) | 这是单独训练的权重；查看模型卡的输入范围 |
-| 图像抠图 | [BiRefNet-matting](https://huggingface.co/ZhengPeng7/BiRefNet-matting)、[BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | 选择针对 matting 训练的权重，关注边缘和透明度输出 |
+| 目标           | 官方模型入口                                                                                                                                         | 关注点                                            |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| 通用前景分割   | [BiRefNet](https://huggingface.co/ZhengPeng7/BiRefNet)                                                                                               | 前景与背景分离，按模型卡的预处理和推理流程运行    |
+| 动态输入分辨率 | [BiRefNet_dynamic](https://huggingface.co/ZhengPeng7/BiRefNet_dynamic)                                                                               | 这是单独训练的权重；查看模型卡的输入范围          |
+| 图像抠图       | [BiRefNet-matting](https://huggingface.co/ZhengPeng7/BiRefNet-matting)、[BiRefNet_HR-matting](https://huggingface.co/ZhengPeng7/BiRefNet_HR-matting) | 选择针对 matting 训练的权重，关注边缘和透明度输出 |
 
 权重文件大小和推理显存是两项指标。下载文件的 MB 数不能直接作为显存预算；比较资源消耗时记录具体 checkpoint/revision、输入分辨率、精度和设备。官方 [Model Zoo](https://github.com/ZhengPeng7/BiRefNet#model-zoo) 提供权重与示例入口。
 

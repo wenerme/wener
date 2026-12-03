@@ -26,5 +26,9 @@ svgo:
 hello name:
     @echo "Hello, {{name}} !"
 
+# Run notecli
+notecli *args:
+    pnpm tsx ./scripts/notecli/main.ts {{args}}
+
 ls-assets:
   git ls-files | grep -v -E '.(mdx?|png|jpe?g|svg|pdf|fountain|ya?ml|sql|tikz|txt|sh)$'

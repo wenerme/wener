@@ -1,0 +1,3 @@
+-- atlas:import tenant.pg.sql
+-- atlas:import tenant_member.pg.sql
+-- atlas:import tenant_setting.pg.sql

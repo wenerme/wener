@@ -1,0 +1,3 @@
+-- atlas:import oauth_client.pg.sql
+-- atlas:import oauth_grant.pg.sql
+-- atlas:import oauth_token.pg.sql

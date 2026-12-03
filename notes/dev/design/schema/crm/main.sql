@@ -1,0 +1,14 @@
+-- atlas:import crm_account.pg.sql
+-- atlas:import crm_contact.pg.sql
+-- atlas:import crm_address.pg.sql
+-- atlas:import crm_subject.pg.sql
+-- atlas:import crm_price.pg.sql
+-- atlas:import crm_lead.pg.sql
+-- atlas:import crm_opportunity.pg.sql
+-- atlas:import crm_order.pg.sql
+-- atlas:import crm_order_product.pg.sql
+-- atlas:import crm_service_order.pg.sql
+-- atlas:import note.pg.sql
+-- atlas:import activity.pg.sql
+-- atlas:import phone_number_info.pg.sql
+-- atlas:import phone_call_record.pg.sql
