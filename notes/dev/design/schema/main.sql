@@ -1,0 +1,19 @@
+-- Root schema composition for all design/schema modules
+-- atlas:import base/main.sql
+-- atlas:import user/main.sql
+-- atlas:import tenant/main.sql
+-- atlas:import team/main.sql
+-- atlas:import auth/main.sql
+-- atlas:import rbac/main.sql
+-- atlas:import oauth/main.sql
+-- atlas:import system/main.sql
+-- atlas:import entity/main.sql
+-- atlas:import service/main.sql
+-- atlas:import channel/main.sql
+-- atlas:import device/main.sql
+-- atlas:import crm/main.sql
+-- atlas:import hub/main.sql
+-- atlas:import telegram/main.sql
+-- atlas:import wechat/main.sql
+-- atlas:import wecom/main.sql
+-- atlas:import ai/main.sql

@@ -1,0 +1,34 @@
+[private]
+@default:
+    just --list --justfile {{justfile()}}
+
+tsx := justfile_directory() + "/../../../../node_modules/.bin/tsx"
+render_script := justfile_directory() + "/scripts/render-region.ts"
+
+# Render --region include(...) blocks in SQL files
+[no-cd]
+render *paths:
+    {{tsx}} {{render_script}} {{paths}}
+
+# Alias for render
+alias tpl := render
+
+# Check all --region include(...) blocks are up-to-date
+[no-cd]
+check *paths:
+    {{tsx}} {{render_script}} --check {{paths}}
+
+# List available region templates
+list:
+    {{tsx}} {{render_script}} --list
+
+# Verify main.sql (or a specific module main.sql) via Atlas against local Docker PG or local-pg
+verify env="local" file="main.sql":
+    atlas schema inspect --env {{env}} --url "file://{{file}}" --format '{{ "{{ len .Realm.Schemas }} schema(s), {{ len (index .Realm.Schemas 0).Tables }} table(s) verified\n" }}'
+
+# Alias for verify
+alias validate := verify
+
+# Verify against a running local PostgreSQL (override url if needed)
+verify-pg dev_url="postgres://postgres:postgres@localhost:5432/dev?search_path=public&sslmode=disable" file="main.sql":
+    atlas schema inspect --dev-url "{{dev_url}}" --url "file://{{file}}" --format '{{ "{{ len .Realm.Schemas }} schema(s), {{ len (index .Realm.Schemas 0).Tables }} table(s) verified\n" }}'

@@ -16,7 +16,7 @@ tags:
 | 扩展领域 | Social Media / Community Platform | 社交媒体、社区平台             |
 | 内容分发 | Broadcasting / Pub-Sub            | 频道广播、订阅发布             |
 
-- Telegram
+- [Telegram](../../platform/telegram/README.md)
 - WhatsApp
 - Signal
   - Secure Messaging

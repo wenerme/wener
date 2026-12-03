@@ -7,7 +7,7 @@ tags:
   - Awesome
 ---
 
-# Agent 与 Coding Awesome
+# Agent
 
 Computer Agent、工具调用、编码 Agent 和 Agent 评测资源索引。
 

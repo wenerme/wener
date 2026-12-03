@@ -1,0 +1,7 @@
+-- atlas:import entity_display_order_seq.pg.sql
+-- atlas:import entity_revision.pg.sql
+-- atlas:import label.pg.sql
+-- atlas:import entity_label.pg.sql
+-- atlas:import entity_link.pg.sql
+-- atlas:import entity_comment.pg.sql
+-- atlas:import entity_note.pg.sql

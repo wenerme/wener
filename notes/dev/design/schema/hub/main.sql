@@ -1,0 +1,8 @@
+-- atlas:import hub_item.pg.sql
+-- atlas:import hub_collection.pg.sql
+-- atlas:import hub_collection_item.pg.sql
+-- atlas:import hub_item_comment.pg.sql
+-- atlas:import hub_follow.pg.sql
+-- atlas:import hub_star.pg.sql
+-- atlas:import hub_reaction.pg.sql
+-- atlas:import hub_activity.pg.sql

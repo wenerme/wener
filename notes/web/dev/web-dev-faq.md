@@ -109,7 +109,7 @@ tags:
   - [jest](./testing/jest.md) - 自动 jsdom polyfill
     - 不建议使用 - 对 TS 不友好
 - 开发工具
-  - [prettier](./prettier.md)
+  - [prettier](../../dev/formatter/prettier.md)
   - [eslint](./eslint.md)
   - WebStrom
   - [turbo](./turborepo.md) - 大型 monorepo 项目

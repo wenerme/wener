@@ -2,25 +2,32 @@
 title: Schema Design
 tags:
   - Design
+redirects:
+  - /notes/db/schema
 ---
 
 # Schema Design
 
 ## 专题
 
-- [Resource](./design-schema-resource.md) - 资源表、基础字段、扩展字段、来源字段。
-- [State](./design-schema-state.md) - `state` / `status` / `*_changed_at` / reason / 软删除。
-- [Ownership](./design-schema-ownership.md) - `created_by`、`owner_user_id`、`owner_type`、visibility、共享授权。
-- [Auth](./design-schema-auth.md) - AuthN、AuthZ、access token、permission grant、RBAC 边界。
-- [Logging](./design-schema-logging.md) - request log、audit log、append-only 分析日志、脱敏。
+- [Rule](./rule.md) - 命名、标识边界、枚举大小写、事实数据、PostgreSQL 约束与 i18n 规则。
+- [Pattern](./pattern/README.md) - CQRS（Command+Event+Message+Snapshot）、Task Lease、不可变事实数据、双轨模型与专项模式：
+  - [Resource](./pattern/resource.md) / [State](./pattern/state.md) / [Ownership](./pattern/ownership.md) / [Auth](./pattern/auth.md) / [Logging](./pattern/logging.md) / [Migration](./pattern/migration.md)
+- [Mixin](./mixin.md) - TypeScript Resource Mixins、常用列边界与 SQL `--region include(...)` 模板。
+- [Auth Schema](./auth/README.md) - 客户端用户登录认证（Better Auth 风格核心表）。
+- [RBAC & Access Control](./rbac/README.md) - 角色权限（`auth_role` / `auth_permission`）、实体级授权与申请审批流。
+- [OAuth Provider](./oauth/README.md) - 作为 OAuth 2.0 / OIDC Provider 提供第三方 Client 接入。
+- [User](./user/README.md) / [Tenant](./tenant/README.md) / [Team](./team/README.md) - 全局用户身份、多租户隔离原语（`tid`）与团队归属。
+- [System](./system/README.md) / [Service](./service/README.md) / [Entity](./entity/README.md) - 序列/配置/审计/请求日志、受管服务注册表、通用跨实体挂载（标签/关联/评论/笔记/版本）。
+- [Channel](./channel/README.md) / [Device](./device/README.md) - 统一消息渠道适配层（含内置 IM）与 IoT/受管主机（Shadow+Command+Event）。
+- [Telegram](./telegram/README.md) / [WeChat](./wechat/README.md) / [WeCom](./wecom/README.md) - 面向外部 IM 平台的保真建模与会话存档（与 `channel/` 统一层分工见 [FAQ](./schema-faq.md#channel-vs-telegram--wechat--wecom)）。
+- [CRM](./crm/README.md) / [Hub](./hub/README.md) - 客户/线索/商机/订单/通话记录与社区广场/合集/互动模型。
 - [Wode Practice](./design-schema-wode.md) - 历史 Wode PostgreSQL schema 实践参考。
-- [Migration](./design-schema-migration.md) - schema migration。
+- [FAQ](./schema-faq.md) - `tenant_id` vs `tid`、`conversation` vs `chat`、`channel` vs 外部平台模型、Enum 大小写、`xyz_name` vs `name`。
 
 :::tip Schema 设计参考
 
-- 表尽量不要前缀 - 清晰明了
-  - MySQL 额外考虑
-  - PG 支持 Schema 隔离 - 避免直接使用 public schema
+- 模块基础表优先用表前缀（`table prefix over schema`），将 PG Schema 保留给业务/租户隔离，避免直接使用 `public` schema
 - 字段尽量不要缩写
 - 尽量不要用 拼音
   - 做国内环境除外 - 例如：政企数据无法很好翻译
@@ -52,7 +59,7 @@ tags:
 :::
 
 - UUIDv7
-- [ULID](../../db/ulid.md)
+- [ULID](../../../db/ulid.md)
   - 128bit - 编码后 26 字符 - base32
   - timestamp 48bits + random 80bits
   - 有序 - 可以用于排序
@@ -150,9 +157,9 @@ a-1-b-0
 | eid           | 用于导入数据关联 - tid+eid 唯一                          |
 | cid           | 外部系统租户 ID - Colocate ID/Corp ID - tid+cid+rid 唯一 |
 | rid           | 外部系统资源 ID - Ref ID/Relative ID                     |
-| created_at    |
-| updated_at    |
-| deleted_at    |
+| created_at    |                                                          |
+| updated_at    |                                                          |
+| deleted_at    |                                                          |
 | version       | 基于版本的乐观锁                                         |
 | metadata      | 补充数据                                                 |
 | attributes    | 使用端自定义数据 - 客户端 读写                           |
@@ -163,10 +170,10 @@ a-1-b-0
 | owner_user_id | `case owner_type when 'User' then owner_id end`          |
 | owner_team_id | `case owner_type when 'Team' then owner_id end`          |
 | entity_id     | 关联任意实体                                             |
-| entity_type   |
-| created_by_id |
-| updated_by_id |
-| deleted_by_id |
+| entity_type   |                                                          |
+| created_by_id |                                                          |
+| updated_by_id |                                                          |
+| deleted_by_id |                                                          |
 | state         | 状态 - 面向系统，不可自定义                              |
 | status        | 业务状态、阶段、原因、细节 - 可自定义                    |
 
@@ -200,8 +207,6 @@ create table tpl_res
     properties          jsonb,
     attributes          jsonb,
     -- 业务 owner 信息
-    owner_id            text,
-    owner_type          text,
     owner_uid           uuid,
     owner_id            text,
     owner_type          text, -- User, Team, Department
@@ -246,7 +251,7 @@ $$
 DECLARE
     tid text := coalesce(
             nullif(current_setting('tenant.id', true), '')::text,
-            ((regexp_match(current_user, '(^|_)tenant_([^_]+)$'))[1])::text
+            ((regexp_match(current_user, '(^|_)tenant_([^_]+)$'))[2])::text
         );
 BEGIN
     IF tid IS NULL THEN
@@ -382,16 +387,15 @@ begin
   end if;
   -- trigger less default computing
   update entity_sequence
-  set sequence=sequence + 1
+  set sequence = sequence + 1, updated_at = now()
   where tid = in_tid
     and type_name = in_type_name
-    and updated_at = now()
   returning sequence into out_next;
   if out_next is null
   then
     insert into entity_sequence(tid, type_name, sequence, created_at, updated_at)
     values (in_tid, in_type_name, 1, now(), now())
-    on conflict(tid,type_name) do update set (sequence, updated_at)= (excluded.sequence + 1, excluded.updated_at)
+    on conflict(tid,type_name) do update set (sequence, updated_at)= (entity_sequence.sequence + 1, excluded.updated_at)
     returning sequence into out_next;
   end if;
   return out_next;
@@ -458,7 +462,7 @@ create table entity_label(
 
   account_id text generated always as ( case entity_type when 'Account' then entity_id end ) stored,
 
-  foreign key (account_id) references account(id),
+  foreign key (account_id) references crm_account(id)
 )
 ```
 

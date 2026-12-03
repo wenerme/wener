@@ -69,3 +69,19 @@ Client + Internal Auth Token
 - 对 Client 来说和直接请求 External Service 没区别
 - 典型服务
   - Openrouter
+
+## Accessbility of Service
+
+- RPC
+  - 例如 `POST /service/call/SERVICE/METHOD`
+- MCP
+  - 例如 `/mcp/SERVICE`
+- Code eval
+  - 例如 `services.mysql.query({sql:'select 1'})`
+- CLI
+  - 例如 `woctl svc mysql call query '{"sql":"select 1"}'`
+- Proxy
+  - 例如 `GET /service/proxy/prometheus/api/v1/query?query=up`
+  - 例如 `mysql -h myservice -P 3306 -e 'select 1'`
+  - 对大部分服务达到 `as is` 的效果，Agent 最熟悉的样子
+  - 依然保留 inspect、拦截、audit 等能力

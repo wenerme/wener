@@ -8,11 +8,14 @@ tags:
 
 :::tip What dose Observability mean?
 
-- logs - 日志
-- metrics - 指标
+You can't fix what you can't see.
+
+- logs - 日志 - 发生了什么
+- metrics - 指标 - 趋势
+- traces - 跟踪 - 一个请求链路
 - session replays - 会话重放
-- traces - 跟踪
 - errors - 错误
+- alter - 告警 - 用户感受
 
 :::
 

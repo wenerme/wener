@@ -42,6 +42,9 @@ tags:
 | Plan                   | 套餐 / 计划                | 订阅或服务的客户可选档位，例如 Free、Pro、Enterprise                       |
 | Price                  | 价格 / 定价                | 为特定服务或产品设定的单价及计价规则                                       |
 | Rate                   | 费率                       | 按单位资源、时间、请求、Token 等维度收取的价格                             |
+| Rate Card              | 费率表 / 价目表            | 按版本与生效期维护 SKU、Meter、维度与对应 Rate、阶梯和乘数规则的集合，供 Rating 查价使用 |
+| Rating Dimension       | 计价维度                   | 决定命中哪条 Rate、阶梯档位或倍率的属性（如区域、服务档位、上下文档位、峰谷时段） |
+| Rate Multiplier        | 费率乘数 / 系数            | 在 Rating 中作用于指定 Meter 基础金额的倍率修饰器，按作用域而非整单盲乘    |
 | Unit Price             | 单价                       | 某个计费单位对应的价格，例如每 GB、每分钟、每 1K Token                     |
 | List Price             | 目录价 / 标价              | 公开价目表或产品目录中的标准价格，通常是折扣前的基准价格                   |
 | Catalog Price          | 目录价                     | Catalog / Price Book 中维护的标准价格，可作为报价和折扣基准                |
@@ -66,7 +69,9 @@ tags:
 | Billing                | 计费 / 出账                | 根据计算的费用周期性生成账单（Invoice）并向客户收取款项的过程              |
 | Revenue Infrastructure | 营收基础设施               | 支撑 revenue lifecycle 的技术、数据、流程和团队等基础架构                  |
 | Churn Rate             | 流失率                     | 在特定时期内，流失的客户占总客户数的比例                                   |
-| Rating                 | 计价 / 资费计算 / 费率计算 | 执行定价规则，将 Usage 与 Pricing Policy 转换为 Charge |
+| Rating                 | 计价 / 资费计算 / 费率计算 | 执行定价规则，将 Usage 与 Pricing Policy 转换为 Charge                     |
+| Replay                 | 重放                       | 使用历史发生当时的计量事实、规则版本与价格快照，复现并验证当时算出的金额   |
+| Rerate                 | 重算                       | 保持历史计量事实不变，改用新规则、新价格或新折扣重新计算金额并产出调账差额 |
 
 ## 价格名词关系
 

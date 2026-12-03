@@ -1,0 +1,3 @@
+-- atlas:import users.pg.sql
+-- atlas:import user_setting.pg.sql
+-- atlas:import user_access_token.pg.sql

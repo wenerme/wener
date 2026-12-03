@@ -1,0 +1,11 @@
+-- atlas:import wecom_corp.pg.sql
+-- atlas:import wecom_client_agent.pg.sql
+-- atlas:import wecom_department.pg.sql
+-- atlas:import wecom_member.pg.sql
+-- atlas:import wecom_department_member.pg.sql
+-- atlas:import wecom_contact.pg.sql
+-- atlas:import wecom_chat.pg.sql
+-- atlas:import wecom_tag.pg.sql
+-- atlas:import wecom_message.pg.sql
+-- atlas:import wecom_media.pg.sql
+-- atlas:import wecom_event.pg.sql
