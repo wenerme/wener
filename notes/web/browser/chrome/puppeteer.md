@@ -70,6 +70,33 @@ var page = await browser.newPage();
 browser.wsEndpoint();
 ```
 
+## 连接已运行的 Chrome
+
+手里已有浏览器级 CDP WebSocket 地址时，可以用 `puppeteer-core` 直接连接。把服务返回的完整地址保存为环境变量 `CDP_URL`。该地址可能带访问凭据，避免把它写入代码或日志。
+
+安装 `puppeteer-core`，然后将示例保存为 `list-pages.mjs` 并运行 `node list-pages.mjs`。
+
+```js
+import puppeteer from 'puppeteer-core';
+
+const browserWSEndpoint = process.env.CDP_URL;
+if (!browserWSEndpoint) throw new Error('CDP_URL is required');
+
+const browser = await puppeteer.connect({
+  browserWSEndpoint,
+  defaultViewport: null,
+});
+
+try {
+  const pages = await browser.pages();
+  console.log(pages.length);
+} finally {
+  await browser.disconnect();
+}
+```
+
+`disconnect()` 会断开 Puppeteer，并保留 Chrome 和已打开的标签页。需要结束整个浏览器时才使用 `close()`。连接托管的 Chrome 时，浏览器的运行时长和恢复方式由服务管理。参考 [Puppeteer 的浏览器管理文档](https://pptr.dev/guides/browser-management#connecting-to-a-running-browser) 和 [Cloudbrowser 的 WSS 连接示例](https://cloudbrowser.tv/docs/connections)。
+
 ## browser
 
 - ~/.cache/puppeteer/chrome
