@@ -17,12 +17,12 @@ tags:
 - **字段尽量不缩写**（`created_at` 优于 `ctime`），除全库提升为系统原语的固定短名：`id`、`uid`、`tid`、`sid`、`eid`、`cid`、`rid`。
 - **避免裸用 `name` 作为展示名**：
   - `name` 保留给作用域内唯一、稳定、人类可读的标识（类似 [Google AIP-122](https://google.aip.dev/122) 资源名或 `key`）。
-  - 面向界面展示的名称明确使用 `title`、`display_name`、`full_name`、`login_name` 或带主语的宽表列（如 `sender_name`、`conversation_name`）。
+  - 面向界面展示的名称明确使用 `title`、`display_name`、`full_name`、`login_name` 或带主语的宽表列（如 `sender_name`、`chat_name`）。
 - **枚举值统一 `PascalCase`**：内部领域枚举（`state`、`status`、`visibility`、`direction`、`role`、`*_type`）统一使用 `PascalCase`（如 `Active`、`DeliveryUnknown`、`Direct`、`Inbound`），保持 DB 值与代码 Enum/类型定义 1:1 对齐；仅 `key`/`slug`/`scope` 与外部协议标准值（ISO 4217、BCP 47、MIME、HTTP method）保持其原生格式。
 
 ## 主键与标识边界
 
-- **所有业务表统一带标准主键 `id`**：使用有序带前缀随机 ID `<type_tag>_<UUIDv7|ULID>`（如 `usr_...`、`chmsg_...`、`chnst_...`、`devst_...`），下划线连接方便双击选中；不用自增 ID 作为主外键。即使是严格 1:1 的伴生状态表（如 `channel_state`、`device_state`、`ai_agent_session_state`），也统一保留标准 `id` 主键并用 `unique (<parent>_id)` 约束 1:1 关系，以保持 ORM、通用工具与 API 实体形态完全一致（仅极少数底层多对多关联表或序列表例外，如 `auth_role_permission`、`channel_message_seq`）。
+- **所有业务表统一带标准主键 `id`**：使用有序带前缀随机 ID `<type_tag>_<UUIDv7|ULID>`（如 `usr_...`、`chmsg_...`、`dev_...`），下划线连接方便双击选中；不用自增 ID 作为主外键。严格 1:1 的伴生表也保留标准 `id` 主键，通过 `unique (<parent>_id)` 表达关系（仅极少数底层多对多关联表或序列表例外，如 `auth_role_permission`、`channel_message_seq`）。
 - **租户隔离列**：全库多租户 + RLS 架构统一用 `tid`（放在 `id` region 内，配合 `default current_tenant_id()`）；同库不混用 `tid` 与 `tenant_id`。跨租户动作列保留完整名（如 `source_tenant_id`、`target_tenant_id`）。
 - **外部映射边界**：
   - `eid`：单一旧系统/外部系统迁移对账 ID，独立于多渠道关联。
@@ -35,10 +35,11 @@ tags:
 - **时间统一用 `timestamptz`**：避免无时区 `timestamp` 导致的时区漂移；业务语义为日期的列通过列名表达（如 `start_date`）。
 - **充分利用原生能力**：稳定闭集枚举加 `CHECK (... in (...))`；表级唯一键、外键、`generated always as (...) stored`（多态外键与派生归属列如 `owner_user_id` / `owner_team_id`）及条件索引优先落在 DB 层。
 - **归属与多态关联**：
-  - 固定归属单个用户用 `user_id`；可在用户/团队/部门间转移用 `owner_type` + `owner_id`（可展开 `owner_user_id` / `owner_team_id` 生成列建外键）。
-  - 通用跨实体挂载用 `entity_type` + `entity_id`（如 `entity_link`、`entity_label`、`entity_comment`、`entity_note`）。
+  - 固定归属单个用户用 `user_id`。可转移归属用 `owner_type` + `owner_id`，按表校验允许的类型，两列一起填写或留空。需要派生 ID 时用 `include(owner, generated)`。[Schema Mixin](./mixin.md#owner)
+  - 通用跨实体挂载用 `entity_type` + `entity_id`（如 `entity_link`、`entity_label`、`entity_comment`、`entity_attribute`；可独立存在的通用对象如 `note` 保留可空关联）。
+  - 内部 ID 带类型前缀且全局唯一。按对象查找时索引用 `owner_id`、`entity_id` 等，不为配对而添加 `*_type`。有租户过滤时保留 `tid`；按类型查列表、ID 仅在类型内唯一或约束需要类型时，再将类型纳入对应索引或约束。
 - **状态与版本独立**：`state`（系统生命周期）、`status`（业务阶段）与 `revision`（乐观锁/同步版本号）正交拆分，不相互绑死。
-- **事实数据表（Immutable Fact / Record）**：`phone_call_record`、`sms_record`、`http_request_log`、`audit_event`、`ai_model_usage`、`channel_event` 等用于追踪已发生不可变事实的表，遵循 append-only 原则——保留发生时刻的关键快照与 `raw` 原始载荷，禁止覆盖重写历史事实；后续补挂的业务外键（如 `contact_id`、`lead_id`）使用可空 `on delete set null`，详述见 [Schema Pattern](./pattern/README.md#immutable-fact--record-模式不可变事实数据)。
+- **事实数据表（Immutable Fact / Record）**：`phone_call_record`、`sms_record`、`http_request_log`、`audit_log`、`ai_model_usage`、`channel_event` 等按 append-only 原则保留发生时的关键快照。外部归档可保留 `raw`，审计日志保存脱敏摘要。后续补挂的业务外键（如 `contact_id`、`lead_id`）使用可空 `on delete set null`。[Schema Pattern](./pattern/README.md#immutable-fact--record-模式不可变事实数据)
 
 ## 服务分层与文件组织
 

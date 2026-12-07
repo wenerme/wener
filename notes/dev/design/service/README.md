@@ -5,7 +5,15 @@ tags:
 
 # 服务
 
+- [Service Catalog](./design-service-catalog.md)
 - [Channel Service](./channel.md)
+- [Subscription Service](./subscription.md)
+- [Model Service](./model.md#model-service)
+- [Model Router](./model-router.md)
+- [Workspace Service](./workspace.md)
+- [Workflow Service](./workflow.md)
+- [Agent Service](./agent.md)
+- [Browser Service](./browser.md)
 
 ## 功能特性 {#features}
 

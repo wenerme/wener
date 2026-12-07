@@ -6,8 +6,9 @@ create table if not exists ai_model
   --endregion
 
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
   provider_id         text   references ai_model_provider (id),
 
@@ -20,6 +21,7 @@ create table if not exists ai_model
   apis                text[] not null default '{}',
   context_window      bigint,
   max_tokens          bigint,
+  capabilities        jsonb  not null default '{}'::jsonb check (check_json_object(capabilities)),
   config              jsonb  not null default '{}'::jsonb,
 
   --region include(visibility)

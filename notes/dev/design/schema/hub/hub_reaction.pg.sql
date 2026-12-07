@@ -7,7 +7,7 @@ create table if not exists hub_reaction
   --region include(user)
   user_id text not null references users (id) on delete cascade,
   --endregion
-  --region include(fields, entity_type, entity_id)
+  --region include(entity, required)
   entity_type text not null,
   entity_id   text not null,
   --endregion

@@ -1,4 +1,4 @@
--- Append-oriented inbound event inbox projected into conversation/contact/message read models
+-- Append-oriented inbound event inbox projected into chat/contact/message read models
 create table if not exists channel_event
 (
   --region include(id, prefix=chev)
@@ -6,16 +6,16 @@ create table if not exists channel_event
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  channel_id               text        not null references channel (id),
-  conversation_id          text        references channel_conversation (id),
-  sender_contact_id        text        references channel_contact (id),
-  external_id              text,
-  external_conversation_id text        not null,
-  conversation_type        text        not null check (conversation_type in ('Direct', 'Group', 'Channel')),
-  external_message_id      text,
-  external_sender_id       text,
-  external_thread_id       text,
-  external_timestamp       timestamptz,
+  channel_id         text        not null references channel (id),
+  chat_id            text        references channel_chat (id) on delete set null,
+  sender_contact_id  text        references channel_contact (id),
+  external_id        text,
+  external_chat_id   text        not null,
+  chat_type          text        not null check (chat_type in ('Direct', 'Group', 'Channel')),
+  external_message_id text,
+  external_sender_id text,
+  external_thread_id text,
+  external_timestamp timestamptz,
 
   direction                text        not null default 'Inbound' check (direction in ('Inbound', 'Outbound')),
   type                     text        not null,

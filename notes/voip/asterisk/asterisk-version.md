@@ -1,6 +1,8 @@
 ---
 id: version
 title: Asterisk 版本
+tags:
+  - Version
 ---
 
 # Asterisk Version
@@ -29,7 +31,7 @@ title: Asterisk 版本
 [asterisk 13]: #asterisk-13
 [asterisk 11]: #asterisk-11
 [asterisk 10]: #asterisk-10
-[asterisk 1.8]: #asterisk-1.8
+[asterisk 1.8]: #asterisk-18-1
 
 ```bash
 # 获取给的版本源码

@@ -1,4 +1,4 @@
--- Phone number carrier, geo location, and contact history metadata
+-- Shared display and lookup information for a canonical E.164 number
 create table if not exists phone_number_info
 (
   --region include(id, prefix=pninfo, eid)
@@ -8,11 +8,9 @@ create table if not exists phone_number_info
   --endregion
 
   --region basic
-  phone_number        text           not null unique,
-  salutation          text,
-  display_name        text,
-  full_name           text,
-  provider_type       text,
+  phone_number  text not null unique check (check_phone_number(phone_number, require_e164 => true)),
+  display_name  text, -- shared directory name, never copied from a personal address book
+  provider_type text,
   --endregion basic
 
   --region location
@@ -27,21 +25,6 @@ create table if not exists phone_number_info
   last_checked_at     timestamptz,
   location_updated_at timestamptz,
   --endregion location
-
-  --region relation
-  first_contact_at    timestamptz,
-  first_entity_type   text,
-  first_entity_id     text,
-  last_contact_at     timestamptz,
-  last_entity_type    text,
-  last_entity_id      text,
-  contact_count       integer        not null default 0,
-  --endregion relation
-
-  --region include(fields, tags, notes)
-  tags  text[] not null default '{}',
-  notes text,
-  --endregion
 
   --region include(state, Active, Disabled, Archived, status, status_default=Active)
   state                text not null default 'Active' check (state in ('Active', 'Disabled', 'Archived')),

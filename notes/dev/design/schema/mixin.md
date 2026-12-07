@@ -92,14 +92,16 @@ interface UserResource {
   userId: string; // DB: user_id，通常外键关联 users(id)
 }
 
-/** 可归属资源（可在 User / Team / Department 间分配、认领、转移） */
-interface OwnableResource {
+type OwnerType = 'User' | 'Team' | 'ServiceAccount';
+
+/** 可在多个主体间转移的资源 */
+interface OwnableResource<T extends string = OwnerType> {
   ownerId?: string;
-  ownerType?: 'User' | 'Team' | 'Department' | (string & {});
+  ownerType?: T;
   // 可选：按 ownerType 展开的具体归属列，便于建外键与索引
-  ownerUserId?: string;
-  ownerTeamId?: string;
-  ownerDepartmentId?: string;
+  readonly ownerUserId?: string;
+  readonly ownerTeamId?: string;
+  readonly ownerServiceAccountId?: string;
 }
 
 /** 可见性控制（默认可见范围，细粒度共享另走 grant 表） */
@@ -186,3 +188,74 @@ interface VersionedResource {
 -- 生成内容,方便重复修改和设计定义
 --endregion
 ```
+
+### 标识与租户 {#id}
+
+`include(id, tid)` 默认生成必填的 `tid`，由 `current_tenant_id()` 提供默认值。允许平台级记录的表用 `include(id, tid, !tid_required)`，使 `tid` 可空且不设默认值，写入方显式提供已知租户。非空 `tid` 仍引用 `tenant(id)`，随租户删除；需要省略外键时用 `!tid_fk`。
+
+### 幂等键 {#idempotency}
+
+`include(idempotency)` 生成可空的 `idempotency_key text`。`required` 添加 `NOT NULL`，`unique` 添加单列 `UNIQUE`。按渠道、设备等范围去重时，在表上写组合唯一约束或部分唯一索引。
+
+```sql
+--region include(idempotency, required)
+idempotency_key text not null,
+--endregion
+
+unique (channel_id, idempotency_key)
+```
+
+去重作用域、重复请求的返回语义与 HTTP 映射见 [Idempotency Key](./pattern/idempotency.md)。
+
+### 错误字段 {#error}
+
+`include(error)` 生成三个可空的 `text` 列。
+
+| field | for |
+| --- | --- |
+| `error_code` | 供程序判断的具体错误码 |
+| `error_type` | 归类错误，如 `RateLimit` 或 `Timeout` |
+| `error_message` | 供排查的可读错误摘要 |
+
+两列错误摘要及 `delivery_error_*` 等专用错误字段在各表中直接声明。
+
+### 正文 {#content}
+
+`include(content)` 生成 `format`、`text`、`markdown`、`html`、`content`（`jsonb`）。`format` 标明哪一种表达是信息最完整的源格式（默认 `PlainText`，常见如 `Markdown`、`Html`、`Json`，也支持 `ProseMirror`、`Lexical` 等自定义结构化格式，默认不锁死闭集枚举；需要限制时通过 `values` 指定 `CHECK`）。其他列可按需保存派生的纯文本检索兜底或渲染结果。可用 `!markdown`、`!html`、`!json` 省略不需要的列，`required` 要求至少一列正文非空。
+
+### 实体引用 {#entity}
+
+`include(entity)` 生成可空的 `entity_type` 和 `entity_id`。`required` 使两列必填。需要限制类型时，用位置参数或 `values` 指定允许的值。
+
+```sql
+--region include(entity, required, CrmAccount, CrmContact)
+entity_type text not null check (entity_type in ('CrmAccount', 'CrmContact')),
+entity_id   text not null,
+--endregion
+```
+
+### 资源归属 {#owner}
+
+`include(owner)` 生成 `owner_type` 和 `owner_id`。默认类型为 `User`、`Team`、`ServiceAccount`，由 `CHECK` 校验。两列一起填写或留空，`required` 使两列必填。指定允许类型时，任选一种写法 `include(owner, User, Team)` 或 `include(owner, values="User|Team")`。
+
+`generated` 按允许的类型展开生成列。也可用 `user`、`team`、`service_account` 单独启用对应列。
+
+| 类型 | 生成列 | 引用 |
+| --- | --- | --- |
+| `User` | `owner_user_id` | `users(id)` |
+| `Team` | `owner_team_id` | `team(id)` |
+| `ServiceAccount` | `owner_service_account_id` | `service_account(id)` |
+
+```sql
+--region include(owner, generated, User, Team)
+owner_type    text check (owner_type in ('User', 'Team')),
+owner_id      text,
+owner_user_id text generated always as (case when owner_type = 'User' then owner_id end) stored references users (id),
+owner_team_id text generated always as (case when owner_type = 'Team' then owner_id end) stored references team (id),
+check ((owner_type is null) = (owner_id is null)),
+--endregion
+```
+
+### 敏感度 {#sensitivity}
+
+`include(fields, sensitivity)` 生成可空的 `sensitivity`，允许 `Public`、`Internal`、`Confidential`、`Restricted`。审计表用它保存调用方提供的级别。资源表的 `include(visibility, sensitivity)` 使用同一组值，默认 `Internal`。

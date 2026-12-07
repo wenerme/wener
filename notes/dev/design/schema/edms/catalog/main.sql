@@ -1,0 +1,3 @@
+-- atlas:import edms_catalog.pg.sql
+-- atlas:import edms_record.pg.sql
+-- atlas:import edms_record_file.pg.sql

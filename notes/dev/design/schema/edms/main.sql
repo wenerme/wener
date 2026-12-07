@@ -1,0 +1,2 @@
+-- atlas:import catalog/main.sql
+-- atlas:import explorer/main.sql

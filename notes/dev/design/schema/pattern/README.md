@@ -13,6 +13,7 @@ tags:
 - [Ownership](./ownership.md) - `created_by`、`owner_user_id`、`owner_type`、visibility、共享授权。
 - [Auth](./auth.md) - AuthN、AuthZ、access token、permission grant、RBAC 边界。
 - [Logging](./logging.md) - request log、audit log、append-only 分析日志、脱敏。
+- [Idempotency Key](./idempotency.md) - HTTP 请求头、Command / Run 受理去重、重试与重放。
 - [Migration](./migration.md) - fact schema 与 migration schema。
 
 ## CQRS
@@ -38,7 +39,7 @@ Data Plane (不可变原始事实)
                         ├──────────────────────────────────────────┐
                         ▼                                          ▼
 Read Model (信息提取大宽表)                                 State / Snapshot (当前态物化)
-  *_message (免 join 快照 + 双序 + flags + 多格式正文)        channel_state / device_state / ai_agent_session_state
+  *_message (免 join 快照 + 双序 + flags + 多格式正文)        channel.snapshot / device.snapshot / ai_agent_session.runtime
 ```
 
 ### 场景
@@ -74,7 +75,7 @@ Read Model (信息提取大宽表)                                 State / Snaps
 
 ## Immutable Fact / Record 模式（不可变事实数据）
 
-典型代表：`phone_call_record`、`sms_record`、`http_request_log`、`audit_event`、`ai_model_usage`、`ai_mcp_usage`、`channel_event`、`device_event`、`device_telemetry_sample`。
+典型代表：`phone_call_record`、`sms_record`、`http_request_log`、`audit_log`、`ai_model_usage`、`ai_mcp_usage`、`channel_event`、`device_event`、`device_telemetry_sample`。
 
 - **核心语义**：追踪「在某个时间点已经发生的客观事实」，写入后原则上**只追加、不覆盖**（append-only）。
 - **快照优于纯外键**：事实表必须保留发生时刻的关键快照字段（例如通话时的号码、归属地、计费单价、调用的模型名与 token 计数、完整 `raw` 回调载荷），不能因为后续联系人改名、价格调整或记录删除而篡改历史事实。
@@ -90,7 +91,7 @@ Read Model (信息提取大宽表)                                 State / Snaps
 
 ## 通用跨实体挂载模式（`entity_*`）
 
-跨业务域复用的辅助能力统一收口在 [`entity/`](../entity/README.md)（`entity_link`、`entity_label`、`entity_comment`、`entity_note`、`entity_revision`）与 [`rbac/`](../rbac/README.md)（`entity_access_control`）：
+跨业务域复用的辅助能力统一收口在 [`entity/`](../entity/README.md)（`entity_link`、`entity_label`、`entity_comment`、`entity_attribute`、`entity_revision`、`note`）与 [`rbac/`](../rbac/README.md)（`entity_access_control`）：
 
 - 通过 `(entity_type, entity_id)` 多态定位目标实体（`entity_type` 采用 `PascalCase`，如 `CrmAccount`、`CrmLead`、`ChannelConversation`）。
 - 对需要数据库级强参照完整性的热点目标类型，利用 PostgreSQL `generated always as (case when entity_type = '...' then entity_id end) stored references ...` 补充条件外键，兼顾扩展性与约束力。

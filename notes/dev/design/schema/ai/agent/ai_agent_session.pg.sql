@@ -10,9 +10,17 @@ create table if not exists ai_agent_session
   user_id text not null references users (id) on delete restrict,
   --endregion
   template_id             text        references ai_agent_template (id) on delete set null, -- optional informational source template
-  agent_type              text, -- external agent type
 
-  channel_conversation_id text        references channel_conversation (id),
+  --region adapter
+  agent_type              text, -- registered adapter key; null uses the default adapter
+  runtime_mode            text        not null default 'Native' check (runtime_mode in ('Native', 'External', 'StoreOnly')),
+  history_source          text        not null default 'Platform' check (history_source in ('Platform', 'Runtime')),
+  runtime_scope           text, -- stable namespace of the adapter binding
+  runtime_session_id      text, -- session ID within the binding, not the current process or run ID
+  checkpoint              jsonb       check (check_json_object(checkpoint)), -- durable adapter state or reference
+  --endregion adapter
+
+  channel_chat_id         text        references channel_chat (id),
   channel_thread_id       text,
 
   --region include(fields, title, description)
@@ -36,6 +44,15 @@ create table if not exists ai_agent_session
   closed_by               text,
   closed_at               timestamptz,
 
+  --region runtime
+  presence                text        check (presence in ('Online', 'Expired', 'Offline')), -- null until observed
+  presence_reason         text,
+  last_seen_at            timestamptz, -- last runtime heartbeat
+  runtime                 jsonb       not null default '{}'::jsonb, -- latest runtime snapshot
+  runtime_revision        bigint      not null default 0,
+  capabilities            text[]      not null default '{}', -- capabilities declared by the adapter or reported by the runtime
+  --endregion runtime
+
   --region include(fields, revision, metadata)
   revision bigint not null default 1,
   metadata jsonb  not null default '{}'::jsonb,
@@ -50,6 +67,11 @@ create table if not exists ai_agent_session
   --region include(meta)
   attributes jsonb not null default '{}'::jsonb,
   properties jsonb not null default '{}'::jsonb,
-  extensions jsonb not null default '{}'::jsonb
+  extensions jsonb not null default '{}'::jsonb,
   --endregion
+
+  check (runtime_mode <> 'External' or runtime_scope is not null),
+  check (runtime_scope is null or agent_type is not null),
+  check (runtime_session_id is null or runtime_scope is not null),
+  unique (user_id, agent_type, runtime_scope, runtime_session_id)
 );

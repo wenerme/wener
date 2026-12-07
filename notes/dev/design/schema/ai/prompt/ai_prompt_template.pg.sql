@@ -1,12 +1,12 @@
 -- AI Prompt template entity or owner copy
-create table if not exists ai_prompt
+create table if not exists ai_prompt_template
 (
   --region include(id, prefix=aip)
   id  text primary key default gen_type_id('aip'),
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  source_entity_id       text        references ai_prompt (id),
+  source_entity_id       text        references ai_prompt_template (id),
   source_entity_revision bigint,
   name                   text        not null,
   variant                text        not null default '',
@@ -38,8 +38,9 @@ create table if not exists ai_prompt
   --endregion
 
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
 
   --region include(state)

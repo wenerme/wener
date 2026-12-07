@@ -16,7 +16,7 @@ tags:
 | | `auth_permission` | 权限定义，带稳定 `key` 与结构化策略 `rule jsonb` |
 | | `auth_subject_role` | 多态主体（`User` / `Team` / `ServiceAccount` / `Token`）绑定角色，撤销即物理删除 |
 | | `auth_role_permission` | 角色与权限关联，撤销即物理删除 |
-| **实体级授权 & 审批** | `entity_access_control` | 实体级 allow grant：`(entity_type, entity_id)` × `(User\|Team)` × `action`（`read` / `use` / `manage`），通过生成列加 `users` / `team` 外键 |
+| **实体级授权 & 审批** | `entity_access_control` | 实体级 allow grant：`(entity_type, entity_id)` × `(User\|Team\|ServiceAccount)` × `action`（`read` / `use` / `manage`），通过生成列加 `users` / `team` / `service_account` 外键 |
 | | `entity_access_control_policy` | 实体默认策略：发现 / 读取 / 使用 / 申请的默认可见范围与最大授权时长 |
 | | `access_request` | 权限申请审批流：`Pending → Approved / Rejected / Cancelled / Expired`，审批通过后绑定生成的 `grant_id` |
 

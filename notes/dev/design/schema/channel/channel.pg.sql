@@ -1,4 +1,4 @@
--- External or built-in messaging channel configuration and receiver policy (runtime state lives in 1:1 channel_state)
+-- Messaging channel configuration, receiver policy, and observed runtime state
 create table if not exists channel
 (
   --region include(id, prefix=chn)
@@ -7,8 +7,9 @@ create table if not exists channel
   --endregion
 
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
   type                text        not null,
   --region include(fields, title)
@@ -21,6 +22,24 @@ create table if not exists channel
   --region include(state)
   state text not null default 'Active' check (state in ('Active', 'Disabled', 'Archived')),
   --endregion
+
+  --region connection
+  connection_state    text        not null default 'Offline' check (connection_state in ('Offline', 'Connecting', 'Online', 'Degraded', 'Error')),
+  lease_owner         text,       -- receiver instance holding the lease
+  lease_expires_at    timestamptz,
+  connected_at        timestamptz,
+  last_seen_at        timestamptz,
+  last_event_at       timestamptz,
+  last_error_at       timestamptz,
+  last_error_code     text,
+  last_error_message  text,
+  --endregion connection
+
+  --region snapshot
+  runtime_revision    bigint      not null default 0, -- CAS revision for receiver state and snapshots
+  cursor              jsonb       not null default '{}'::jsonb, -- receiver checkpoint
+  snapshot            jsonb       not null default '{}'::jsonb, -- observed account profile and capabilities
+  --endregion snapshot
 
   --region include(fields, revision, metadata)
   revision bigint not null default 1,

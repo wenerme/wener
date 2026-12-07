@@ -9,11 +9,11 @@ create table if not exists channel_message
   --region location
   channel_id                text   not null references channel (id),
   channel_type              text,
-  conversation_id           text   not null references channel_conversation (id),
-  conversation_type         text   check (conversation_type in ('Direct', 'Group', 'Channel')),
-  conversation_name         text,
-  thread_id                 text,   -- internal thread / sub-topic grouping id within conversation (built-in IM & unified routing)
-  sequence                  bigint, -- per-conversation monotonic timeline sequence
+  chat_id                   text   not null references channel_chat (id),
+  chat_type                 text   check (chat_type in ('Direct', 'Group', 'Channel')),
+  chat_name                 text,
+  thread_id                 text,   -- internal discussion thread within the chat
+  sequence                  bigint, -- writer-assigned per-chat sequence; null until on the timeline
   channel_sequence          bigint, -- per-channel commit-order sequence for Inbound messages
   --endregion location
 
@@ -35,9 +35,9 @@ create table if not exists channel_message
   --endregion relation
 
   --region external
-  external_conversation_id  text,
+  external_chat_id          text,
   external_message_id       text,
-  external_thread_id        text,   -- upstream thread or forum topic id within conversation
+  external_thread_id        text,   -- upstream thread identifier within the chat
   external_message_group_id text,   -- album / media group id (e.g. Telegram media_group_id / grouped_id)
   external_sender_id        text,   -- upstream sender id
   external_reply_to_id      text,   -- upstream replied message id
@@ -80,7 +80,7 @@ create table if not exists channel_message
   --endregion
 
   unique (channel_id, channel_sequence),
-  unique (conversation_id, sequence)
+  unique (chat_id, sequence)
 );
 
 create or replace trigger trg_channel_message_sequence

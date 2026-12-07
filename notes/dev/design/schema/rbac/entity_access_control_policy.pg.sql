@@ -6,7 +6,7 @@ create table if not exists entity_access_control_policy
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  --region include(fields, entity_type, entity_id)
+  --region include(entity, required)
   entity_type text not null,
   entity_id   text not null,
   --endregion

@@ -3,5 +3,5 @@
 -- atlas:import system_setting.pg.sql
 -- atlas:import key_value.pg.sql
 -- atlas:import object_meta.pg.sql
--- atlas:import audit_event.pg.sql
+-- atlas:import audit_log.pg.sql
 -- atlas:import http_request_log.pg.sql

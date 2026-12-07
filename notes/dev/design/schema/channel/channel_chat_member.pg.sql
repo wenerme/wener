@@ -1,11 +1,11 @@
-create table if not exists channel_conversation_member
+create table if not exists channel_chat_member
 (
   --region include(id, prefix=chcm)
   id  text primary key default gen_type_id('chcm'),
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  conversation_id       text        not null references channel_conversation (id) on delete cascade,
+  chat_id               text        not null references channel_chat (id) on delete cascade,
   contact_id            text        not null references channel_contact (id),
   role                  text        not null default 'Member' check (role in ('Owner', 'Admin', 'Member', 'Bot', 'Unknown')),
   --region include(state, Active, Left, Removed, Unknown)
@@ -28,5 +28,5 @@ create table if not exists channel_conversation_member
   deleted_at timestamptz,
   --endregion
 
-  unique (conversation_id, contact_id)
+  unique (chat_id, contact_id)
 );

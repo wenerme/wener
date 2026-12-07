@@ -18,8 +18,9 @@ create table if not exists crm_price
   currency                        text           not null default 'CNY',
 
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
 
   --region include(audit)

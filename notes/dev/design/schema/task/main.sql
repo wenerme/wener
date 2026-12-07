@@ -1,0 +1,3 @@
+-- atlas:import task.pg.sql
+-- atlas:import task_schedule.pg.sql
+-- atlas:import task_run.pg.sql

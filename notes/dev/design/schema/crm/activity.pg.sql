@@ -37,7 +37,7 @@ create table if not exists activity
   note_id              text        generated always as (case when activity_type = 'Note' then activity_id end) stored references note (id),
   --endregion relation
 
-  --region include(fields, entity_type, entity_id)
+  --region include(entity, required)
   entity_type text not null,
   entity_id   text not null,
   --endregion

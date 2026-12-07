@@ -1,5 +1,7 @@
 ---
 title: Nextcloud 版本
+tags:
+  - Version
 ---
 
 # Nextcloud 版本

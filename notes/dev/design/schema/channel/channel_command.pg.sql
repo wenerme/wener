@@ -6,13 +6,15 @@ create table if not exists channel_command
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  channel_id               text        not null references channel (id),
-  conversation_id          text        not null references channel_conversation (id),
-  idempotency_key          text        not null,
-  type                     text        not null default 'Send' check (type in ('Send', 'Edit', 'Delete', 'Typing', 'React', 'Unreact')),
+  channel_id           text        not null references channel (id),
+  chat_id              text        not null references channel_chat (id),
+  --region include(idempotency, required)
+  idempotency_key text not null,
+  --endregion
+  type                 text        not null default 'Send' check (type in ('Send', 'Edit', 'Delete', 'Typing', 'React', 'Unreact')),
 
-  external_conversation_id text        not null,
-  conversation_type        text        not null check (conversation_type in ('Direct', 'Group', 'Channel')),
+  external_chat_id     text        not null,
+  chat_type            text        not null check (chat_type in ('Direct', 'Group', 'Channel')),
   thread_id                text,
   external_thread_id       text,
   content                  jsonb,

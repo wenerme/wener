@@ -6,7 +6,8 @@ tags:
 
 # Team Schema
 
-`team/` 承载组织内的**协作团队与成员归属**，作为资源归属主体（`owner_type = 'Team'`）与实例授权主体（`entity_access_control.subject_type = 'Team'`）的一等公民。
+- 协作团队
+- 成员归属
 
 ## 设计思路
 
@@ -16,7 +17,7 @@ tags:
 
 ## 表清单
 
-| 表 | 职责 |
-| --- | --- |
-| `team` | 团队主体（`key`、`title`、`owner_id`、`state`、`revision`、审计与三层 `meta`） |
+| 表            | 职责                                                                                                        |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `team`        | 团队主体（`key`、`title`、`owner_id`、`state`、`revision`、审计与三层 `meta`）                              |
 | `team_member` | 团队与 `users(id)` 的多对多成员关系（`unique (team_id, user_id)`、`role`、`display_name`、`display_order`） |

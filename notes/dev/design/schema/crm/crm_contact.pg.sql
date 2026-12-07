@@ -59,10 +59,12 @@ create table if not exists crm_contact
   --endregion
 
   --region include(owner, generated)
-  owner_type    text,
-  owner_id      text,
-  owner_user_id text generated always as (case when owner_type = 'User' then owner_id end) stored references users (id),
-  owner_team_id text generated always as (case when owner_type = 'Team' then owner_id end) stored references team (id),
+  owner_type               text check (owner_type in ('User', 'Team', 'ServiceAccount')),
+  owner_id                 text,
+  owner_user_id            text generated always as (case when owner_type = 'User' then owner_id end) stored references users (id),
+  owner_team_id            text generated always as (case when owner_type = 'Team' then owner_id end) stored references team (id),
+  owner_service_account_id text generated always as (case when owner_type = 'ServiceAccount' then owner_id end) stored references service_account (id),
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
 
   --region include(audit, user)

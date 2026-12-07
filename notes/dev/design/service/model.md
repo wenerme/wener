@@ -15,7 +15,7 @@ tags:
 
 ## 接口约定
 
-- 按调用方要完成的操作命名。上游路由、鉴权和请求编码属于 Adapter；换协议不应该要求调用方重写业务输入。
+- 按调用方要完成的操作命名。[Model Router](./model-router.md) 选择 Provider、Account 和端点；Adapter 负责对应协议的鉴权和请求编码。换协议不应该要求调用方重写业务输入。
 - `input` 使用 `XyzRequest` 表达业务输入，`options` 放调用控制，例如 `signal?: AbortSignal`。取消要传到上游请求和流读取；取消等待不代表上游操作已经撤销。
 - 一次性结果返回 `Promise<Result>`；流式结果返回 `AsyncIterable<Part>`。如果是同一操作的两种消费方式，复用请求类型，用两个方法区分返回契约，不用 `stream: boolean` 切换返回类型。
 - 在边界校验运行时数据。共享类型只承诺可稳定映射的字段；缺少能力时明确报错，不静默换协议或丢弃调用方约束。
@@ -143,6 +143,7 @@ interface IModelProviderRegistry {
 
 - 预设的函数调用相关功能配置
 - 例如系统里有 10 个需要用模型调用的地方,但是这种能力代码层面只是调用,系统层面需要支持配置
+- `systemPromptTemplate` 是模板正文，不是 [`ai_prompt_template`](../schema/ai/prompt/README.md) 的 ID。需要 System Prompt 的调用，由业务调用方用当次输入和运行时上下文渲染模板，再把渲染结果传给 Model Service。
 
 ```ts
 type ModelFunctionConf = {

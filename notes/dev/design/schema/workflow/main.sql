@@ -1,0 +1,4 @@
+-- atlas:import workflow.pg.sql
+-- atlas:import workflow_revision.pg.sql
+-- atlas:import workflow_run.pg.sql
+-- atlas:import workflow_effect.pg.sql

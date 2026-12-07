@@ -36,8 +36,9 @@ create table if not exists ai_agent_template
   --endregion
 
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
 
   --region include(state)

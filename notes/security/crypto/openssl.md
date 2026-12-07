@@ -275,4 +275,3 @@ The root certificate is not in the local database of trusted root certificates. 
 ```bash
 openssl s_client -servername wener.me -connect wener.me:443
 ```
-</content>

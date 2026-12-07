@@ -40,9 +40,9 @@ create table logging(
   request_id text,
   session_id text,
   user_id text,
+  actor_type text,
   actor_id text,
-  operator_id text,
-  tenant_id text,
+  tid text,
   env text,
   service text,
   operation text,
@@ -66,7 +66,7 @@ create table logging(
 - 用 `created_at` 表示日志写入时间。
 - 用 `event_time` / `occurred_at` 表示外部事件发生时间。
 - 用 `trace_id`、`request_id` 关联请求链路。
-- 用 `actor_id` 表示认证主体，用 `operator_id` 表示代操作人，用 `user_id` 表示业务目标用户或有效用户。
+- 审计表用 `actor_type` / `actor_id` 记录实际执行者，用 `user_id` 记录有效用户。
 
 ## Request Log
 
@@ -122,50 +122,9 @@ create table request_log (
 
 ## Audit Log
 
-Audit Log 面向业务行为：
+操作粒度、字段分组和身份归属见 [System Schema · Audit Log](../system/README.md#audit-log)。
 
-```sql
-create table audit_log (
-  id text primary key,
-  created_at timestamptz not null default now(),
-
-  trace_id text,
-  request_id text,
-
-  user_id text,
-  actor_id text,
-  operator_id text,
-  tenant_id text,
-
-  service text,
-  operation text,
-  action text not null,
-  category text,
-
-  target_type text,
-  target_id text,
-  target_name text,
-
-  result text not null, -- success | error | denied
-  status_code int,
-  duration_ms bigint,
-
-  error bool not null default false,
-  error_code text,
-  error_type text,
-  error_message text,
-
-  request_summary jsonb,
-  response_summary jsonb,
-  metadata jsonb
-);
-```
-
-Audit Log 应记录：
-
-```text
-谁 在什么时候 通过什么服务 对什么资源 做了什么 结果如何
-```
+业务变更和成功审计可在同一事务追加。拒绝和业务回滚需要留痕时，在业务事务外记录最终结果。应用写入权限限于 `INSERT`，维护角色按保留周期清理。
 
 不要记录：
 
@@ -218,6 +177,7 @@ redactObject()
 - 按时间分区：day/month。
 - 设置 retention：例如 30/90/180 天。
 - 热数据在 OLTP/日志系统，冷数据归档到对象存储。
+- **不在业务 DB 层强行模拟 WORM**：热库里的 `audit_log` 保持与业务表一致的标准结构（支持 `tags` / `metadata` 事后打标、隐私清理与留存删除），通过服务层和 DB Role 控制写入/修改/删除边界；强不可变合规归档应流式写入外部不可变存储（如 Object Lock / SIEM / 独立冷库），避免扭曲整体 Schema Pattern。
 - 高写入日志可先进入队列/日志系统，再异步落库。
 
 PG 示例：
@@ -245,15 +205,7 @@ create index idx_request_log_rpc on request_log (rpc_service, rpc_method, create
 create index idx_request_log_http_status on request_log (http_response_status_code, created_at desc);
 ```
 
-Audit Log：
-
-```sql
-create index idx_audit_log_created_at on audit_log (created_at desc);
-create index idx_audit_log_user on audit_log (user_id, created_at desc);
-create index idx_audit_log_action on audit_log (action, created_at desc);
-create index idx_audit_log_target on audit_log (target_type, target_id, created_at desc);
-create index idx_audit_log_trace on audit_log (trace_id);
-```
+Audit Log 按 `tid` 查询时间线，可用 `(occurred_at, id)` 倒序分页。有效用户、执行者、目标、请求 ID 和 trace ID 各有查询索引。[audit_log 索引](../system/audit_log.pg.sql)
 
 ## 数据库边界
 

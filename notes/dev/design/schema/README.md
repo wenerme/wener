@@ -17,13 +17,19 @@ redirects:
 - [Auth Schema](./auth/README.md) - 客户端用户登录认证（Better Auth 风格核心表）。
 - [RBAC & Access Control](./rbac/README.md) - 角色权限（`auth_role` / `auth_permission`）、实体级授权与申请审批流。
 - [OAuth Provider](./oauth/README.md) - 作为 OAuth 2.0 / OIDC Provider 提供第三方 Client 接入。
-- [User](./user/README.md) / [Tenant](./tenant/README.md) / [Team](./team/README.md) - 全局用户身份、多租户隔离原语（`tid`）与团队归属。
+- [User](./user/README.md) / [Tenant](./tenant/README.md) / [Team](./team/README.md) / [Service Account](./service-account/README.md) - 全局用户身份、多租户隔离原语（`tid`）、团队归属与非人类一等主体（Agent / Worker / Bot）。
 - [System](./system/README.md) / [Service](./service/README.md) / [Entity](./entity/README.md) - 序列/配置/审计/请求日志、受管服务注册表、通用跨实体挂载（标签/关联/评论/笔记/版本）。
+- [Workspace](./workspace/README.md) - 工作区归属、组织树与共享权限。
+- [Task](./task/README.md) - 通用后台任务定义、执行与调度。
+- [Workflow](./workflow/README.md) - 代码工作流发布、长时间运行与外部调用回执。
+- [EDMS](./edms/README.md) - 档案著录、电子文件挂接与浏览检索。
+- [Model](./ai/model/README.md) / [Prompt](./ai/prompt/README.md) / [MCP](./ai/mcp/README.md) / [Agent](./ai/agent/README.md) / [Context](./ai/context/README.md) - 模型网关、提示词执行、工具接入、Agent 运行与 AI Context 上下文工作台。
 - [Channel](./channel/README.md) / [Device](./device/README.md) - 统一消息渠道适配层（含内置 IM）与 IoT/受管主机（Shadow+Command+Event）。
+- [Subscription](./subscription/README.md) - 从来源对象订阅消息或系统事件，经筛选后向目标对象投递 JSON。
 - [Telegram](./telegram/README.md) / [WeChat](./wechat/README.md) / [WeCom](./wecom/README.md) - 面向外部 IM 平台的保真建模与会话存档（与 `channel/` 统一层分工见 [FAQ](./schema-faq.md#channel-vs-telegram--wechat--wecom)）。
 - [CRM](./crm/README.md) / [Hub](./hub/README.md) - 客户/线索/商机/订单/通话记录与社区广场/合集/互动模型。
 - [Wode Practice](./design-schema-wode.md) - 历史 Wode PostgreSQL schema 实践参考。
-- [FAQ](./schema-faq.md) - `tenant_id` vs `tid`、`conversation` vs `chat`、`channel` vs 外部平台模型、Enum 大小写、`xyz_name` vs `name`。
+- [FAQ](./schema-faq.md) - 核心主体（`User`/`Team`/`ServiceAccount`/Agent）、`tenant_id` vs `tid`、`conversation` vs `chat`、`channel` vs 外部平台模型、Enum 大小写、`xyz_name` vs `name`。
 
 :::tip Schema 设计参考
 
@@ -166,9 +172,10 @@ a-1-b-0
 | properties    | 服务端自定义数据 - 客户端 只读                           |
 | extensions    | 内部扩展数据 - 客户端 不可见                             |
 | owner_id      | 所有者                                                   |
-| owner_type    | User, Team, Department, Organization                     |
-| owner_user_id | `case owner_type when 'User' then owner_id end`          |
-| owner_team_id | `case owner_type when 'Team' then owner_id end`          |
+| owner_type    | 默认 User、Team、ServiceAccount，可按表约束               |
+| owner_user_id            | `case owner_type when 'User' then owner_id end`           |
+| owner_team_id            | `case owner_type when 'Team' then owner_id end`           |
+| owner_service_account_id | `case owner_type when 'ServiceAccount' then owner_id end` |
 | entity_id     | 关联任意实体                                             |
 | entity_type   |                                                          |
 | created_by_id |                                                          |
