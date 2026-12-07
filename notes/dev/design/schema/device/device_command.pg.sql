@@ -9,7 +9,9 @@ create table if not exists device_command
   --region target
   device_id            text        not null references device (id),
   operation_id         text        not null unique,
-  idempotency_key      text,
+  --region include(idempotency)
+  idempotency_key text,
+  --endregion
   association_epoch    bigint      not null check (association_epoch >= 0),
   sequence             bigint      not null check (sequence >= 0),
   type                 text        not null, -- e.g. ConfigSync, OtaUpdate, Exec, Reboot, UiAction
@@ -20,12 +22,14 @@ create table if not exists device_command
   execution_status     text        not null default 'Pending' check (execution_status in ('Pending', 'Running', 'Succeeded', 'Failed', 'Cancelled')),
   request              jsonb       not null default '{}'::jsonb,
   result               jsonb,
-  delivery_error_type  text,
-  delivery_error_code  text,
+  delivery_error_code    text,
+  delivery_error_type    text,
   delivery_error_message text,
-  error_type           text,
-  error_code           text,
-  error_message        text,
+  --region include(error)
+  error_code    text,
+  error_type    text,
+  error_message text,
+  --endregion
   --endregion lifecycle
 
   --region claim

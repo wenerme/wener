@@ -13,8 +13,11 @@
 -- atlas:import check_json_object.func.pg.sql
 -- atlas:import check_key.func.pg.sql
 -- atlas:import check_locale.func.pg.sql
+-- atlas:import check_path.func.pg.sql
+-- atlas:import check_phone_number.func.pg.sql
 -- atlas:import check_slug.func.pg.sql
 -- atlas:import check_text.func.pg.sql
 -- atlas:import check_timezone.func.pg.sql
 -- atlas:import check_url.func.pg.sql
+-- atlas:import verify_json_schema.func.pg.sql
 -- atlas:import table_size.view.pg.sql

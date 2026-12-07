@@ -8,8 +8,9 @@ create table if not exists object_meta
 
   namespace   text        not null,
   --region include(owner)
-  owner_type text,
+  owner_type text check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text,
+  check ((owner_type is null) = (owner_id is null)),
   --endregion
 
   filename    text        not null,

@@ -5,7 +5,7 @@ create table if not exists entity_revision
   id text primary key default gen_type_id('entrev'),
   --endregion
 
-  --region include(fields, entity_type, entity_id)
+  --region include(entity, required)
   entity_type text not null,
   entity_id   text not null,
   --endregion

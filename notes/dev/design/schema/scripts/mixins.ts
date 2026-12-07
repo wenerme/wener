@@ -38,6 +38,13 @@ function sqlIn(values: string[]): string {
 const STATE_FLAGS = new Set(['state_meta', 'status', 'status_user', 'check']);
 const STATUS_FLAGS = new Set(['reason', 'changed_at', 'changed_by', 'meta', 'check', 'nullable']);
 const VISIBILITY_FLAGS = new Set(['sensitivity', 'check']);
+const SENSITIVITY_CHECK = "check (sensitivity in ('Public', 'Internal', 'Confidential', 'Restricted'))";
+const OWNER_TARGETS: { type: string; flag: string; column: string; table?: string }[] = [
+  { type: 'User', flag: 'user', column: 'owner_user_id', table: 'users' },
+  { type: 'Team', flag: 'team', column: 'owner_team_id', table: 'team' },
+  { type: 'ServiceAccount', flag: 'service_account', column: 'owner_service_account_id', table: 'service_account' },
+];
+const OWNER_FLAGS = new Set(['required', 'generated', ...OWNER_TARGETS.map(({ flag }) => flag)]);
 
 function resolveEnumSpec(
   it: MixinContext,
@@ -88,6 +95,7 @@ export const COMMON_FIELDS: Record<string, ColumnDef> = {
   parent_id: ['parent_id', 'text'],
   entity_type: ['entity_type', 'text', 'not null'],
   entity_id: ['entity_id', 'text', 'not null'],
+  sensitivity: ['sensitivity', 'text', SENSITIVITY_CHECK],
 };
 
 export const MIXINS: Record<string, MixinRenderer> = {
@@ -116,8 +124,9 @@ export const MIXINS: Record<string, MixinRenderer> = {
       cols.push(['uid', 'uuid', `not null default ${uidFn} unique`]);
     }
     if (hasTid) {
-      const tidRef = it.include('tid_fk', true) ? ' references tenant (id) on delete cascade' : '';
-      cols.push(['tid', 'text', `not null default current_tenant_id()${tidRef}`]);
+      const tidNullability = it.include('tid_required', true) ? 'not null default current_tenant_id()' : '';
+      const tidRef = it.include('tid_fk', true) ? 'references tenant (id) on delete cascade' : '';
+      cols.push(['tid', 'text', [tidNullability, tidRef].filter(Boolean).join(' ')]);
     }
     if (it.need('sid', false)) {
       const seq = typeof it.seq === 'string' ? it.seq : prefix;
@@ -128,6 +137,50 @@ export const MIXINS: Record<string, MixinRenderer> = {
     }
     if (it.need('vendor', false)) {
       cols.push(['cid', 'text'], ['rid', 'text']);
+    }
+    return cols;
+  },
+
+  idempotency(it) {
+    const constraints: string[] = [];
+    if (it.need('required', false)) constraints.push('not null');
+    if (it.need('unique', false)) constraints.push('unique');
+    return [['idempotency_key', 'text', constraints.join(' ')]];
+  },
+
+  error() {
+    return [
+      ['error_code', 'text'],
+      ['error_type', 'text'],
+      ['error_message', 'text'],
+    ];
+  },
+
+  content(it) {
+    const formatValues = it.values !== undefined ? parseValues(it.values, []) : [];
+    const formatDef = typeof it.default === 'string' && it.default ? it.default : 'PlainText';
+    const formatCheck = it.include('check', true) && formatValues.length > 0
+      ? ` check (format in (${sqlIn(formatValues)}))`
+      : '';
+    const cols: Array<ColumnDef | string> = [
+      ['format', 'text', `not null default '${formatDef}'${formatCheck}`],
+      ['text', 'text'],
+    ];
+    const valueCols = ['text'];
+    if (it.include('markdown', true)) {
+      cols.push(['markdown', 'text']);
+      valueCols.push('markdown');
+    }
+    if (it.include('html', true)) {
+      cols.push(['html', 'text']);
+      valueCols.push('html');
+    }
+    if (it.include('content', true) && it.include('json', true)) {
+      cols.push(['content', 'jsonb']);
+      valueCols.push('content');
+    }
+    if (it.need('required', false)) {
+      cols.push(`check (${valueCols.map((col) => `${col} is not null`).join(' or ')}),`);
     }
     return cols;
   },
@@ -196,6 +249,19 @@ export const MIXINS: Record<string, MixinRenderer> = {
     return [['user_id', 'text', constraint]];
   },
 
+  entity(it) {
+    const required = it.need('required', false) ? 'not null' : '';
+    const positional = it.flags.filter((flag) => flag !== 'required' && flag !== 'check');
+    const types = parseValues(it.values, positional);
+    const typeCheck = it.include('check', true) && types.length > 0
+      ? `check (entity_type in (${sqlIn(types)}))`
+      : '';
+    return [
+      ['entity_type', 'text', [required, typeCheck].filter(Boolean).join(' ')],
+      ['entity_id', 'text', required],
+    ];
+  },
+
   customer(it) {
     const req = it.need('required', false) ? 'not null' : undefined;
     const cols: ColumnDef[] = [
@@ -220,25 +286,33 @@ export const MIXINS: Record<string, MixinRenderer> = {
   },
 
   owner(it) {
-    const req = it.need('required', false) ? 'not null' : undefined;
-    const cols: ColumnDef[] = [
-      ['owner_type', 'text', req],
-      ['owner_id', 'text', req],
+    const positional = it.flags.filter((flag) => !OWNER_FLAGS.has(flag));
+    const values = it.values;
+    if (values !== undefined && positional.length > 0) {
+      throw new Error('include(owner) expects positional owner types or values="User|Team", one form at a time');
+    }
+    if (Array.isArray(values) && values.some((value) => typeof value !== 'string' || value.trim() === '')) {
+      throw new Error('include(owner) values must contain only non-empty owner type strings');
+    }
+    const types = values === undefined
+      ? (positional.length > 0 ? positional : OWNER_TARGETS.map(({ type }) => type))
+      : parseValues(values, []).map((type) => type.trim());
+    if (types.length === 0) throw new Error('include(owner) requires at least one allowed owner type');
+
+    const required = it.need('required', false);
+    const typeCheck = `check (owner_type in (${sqlIn(types)}))`;
+    const cols: Array<ColumnDef | string> = [
+      ['owner_type', 'text', required ? `not null ${typeCheck}` : typeCheck],
+      ['owner_id', 'text', required ? 'not null' : undefined],
     ];
-    if (it.need('generated', false) || it.need('user', false)) {
-      cols.push([
-        'owner_user_id',
-        'text',
-        "generated always as (case when owner_type = 'User' then owner_id end) stored references users (id)",
-      ]);
+    const generated = it.need('generated', false);
+    for (const { type, flag, column, table } of OWNER_TARGETS) {
+      if (!types.includes(type) || !it.need(flag, generated)) continue;
+      const reference = table ? ` references ${table} (id)` : '';
+      const expression = `case when owner_type = ${sqlIn([type])} then owner_id end`;
+      cols.push([column, 'text', `generated always as (${expression}) stored${reference}`]);
     }
-    if (it.need('generated', false) || it.need('team', false)) {
-      cols.push([
-        'owner_team_id',
-        'text',
-        "generated always as (case when owner_type = 'Team' then owner_id end) stored references team (id)",
-      ]);
-    }
+    if (!required) cols.push('check ((owner_type is null) = (owner_id is null)),');
     return cols;
   },
 
@@ -252,10 +326,8 @@ export const MIXINS: Record<string, MixinRenderer> = {
     const cols: ColumnDef[] = [['visibility', 'text', `not null default '${def}'${checkClause}`]];
     if (it.need('sensitivity', false)) {
       const sDef = typeof it.sensitivity_default === 'string' ? it.sensitivity_default : 'Internal';
-      const sCheck = it.include('check', true)
-        ? " check (sensitivity in ('Public', 'Internal', 'Confidential', 'Restricted'))"
-        : '';
-      cols.push(['sensitivity', 'text', `not null default '${sDef}'${sCheck}`]);
+      const sCheck = it.include('check', true) ? ` ${SENSITIVITY_CHECK}` : '';
+      cols.push(['sensitivity', 'text', `not null default ${sqlIn([sDef])}${sCheck}`]);
     }
     return cols;
   },

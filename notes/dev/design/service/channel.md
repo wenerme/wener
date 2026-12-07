@@ -23,8 +23,19 @@ Channel Service 统一管理渠道接入、会话和消息。业务调用方读�
 - Channel - 接入实例，一个账号
 - Conversation / Chat - 一个聊天 - direct, group
 - Session - 一个会话,可能和 chat, conversation 是一样的
-- Thread - 一个会话内的消息分组
-- Topic - 特殊的聊天形式,类似论坛
+- Thread - 会话中的一串讨论，平台可用独立频道或根消息标识它。
+- Topic - 可寻址的话题分区。部分平台也用 topic 指会话简介。
+
+### Topic、Thread 与 Reply {#topic-thread-reply}
+
+| 平台                  | 消息发到哪里                                                                                                                               | 回复如何表示                                                                                                                                                                                                                                                                |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Telegram 论坛群       | Bot API 用 `chat_id` 和 `message_thread_id` 选论坛话题。MTProto 中，非 General 话题的 ID 等于创建话题的服务消息 ID，General 的 ID 为 `1`。 | 在同一话题内，用 `reply_parameters.message_id` 指定要回复的消息。[Forum topics](https://core.telegram.org/api/forum) · [sendMessage](https://core.telegram.org/bots/api#sendmessage)                                                                                        |
+| Telegram 频道私信     | 一个 monoforum 中，每位用户对应一个 topic。Bot API 用 `direct_messages_topic_id` 选这个收件位置。                                          | 同一 topic 内还支持消息线程，两种 ID 有独立含义。[Direct messages to channels](https://core.telegram.org/api/monoforum)                                                                                                                                                     |
+| Discord Forum / Media | 每个帖子都是 thread channel。`parent_id` 指向论坛或媒体频道，后续消息发往帖子的 channel ID。                                               | 在帖子内回复某条消息时，`message_reference.message_id` 指向被回复消息。`applied_tags` 是帖子的分类标签。[Threads](https://docs.discord.com/developers/topics/threads) · [Message](https://docs.discord.com/developers/resources/message#message-reference-object)           |
+| Slack                 | `channel` 选会话，`thread_ts` 选根消息。会话的 `topic` 是可编辑的说明文字。                                                                | 同一串回复使用根消息的 `ts`。即使回复的是讨论中某人的发言，单凭 `thread_ts` 也只能定位到根消息。[chat.postMessage](https://docs.slack.dev/reference/methods/chat.postMessage/) · [conversations.setTopic](https://docs.slack.dev/reference/methods/conversations.setTopic/) |
+
+例如向 Telegram 论坛的「发布」话题发一条新通知，只需选中该话题。回复同话题里昨天的公告，投递位置相同，另带公告的消息 ID。统一层需要支持按话题收发和筛选时，可在 `Message`、`SendMessageRequest`、`ListMessageRequest` 增加可选的 `topicId`，由 Adapter 映射上游 ID。`threadId` 和 `replyToMessageId` 各自保留。只有需要列举、改名或关闭话题时，再考虑独立的话题资源。
 
 ## 收发
 
@@ -45,9 +56,7 @@ type Page<T> = { items: readonly T[]; beforeCursor?: string };
 type Channel = { id: string; platform: string; name?: string };
 type Conversation = { id: string; channelId: string; title?: string };
 
-type MessagePart =
-  | { type: 'text'; text: string }
-  | { type: 'image'; attachmentId: string };
+type MessagePart = { type: 'text'; text: string } | { type: 'image'; attachmentId: string };
 
 type Message = {
   id: string;
@@ -57,10 +66,7 @@ type Message = {
   replyToMessageId?: string;
   content: readonly MessagePart[];
   createdAt: string;
-} & (
-  | { direction: 'inbound' }
-  | { direction: 'outbound'; deliveryStatus: 'pending' | 'sent' | 'failed' }
-);
+} & ({ direction: 'inbound' } | { direction: 'outbound'; deliveryStatus: 'pending' | 'sent' | 'failed' });
 
 type GetChannelRequest = { channelId: string };
 type ListConversationRequest = PageRequest & { channelId?: string };

@@ -8,7 +8,7 @@ create table if not exists entity_label
   --endregion
 
   label_id text not null references label (id) on delete cascade,
-  --region include(fields, entity_type, entity_id)
+  --region include(entity, required)
   entity_type text not null,
   entity_id   text not null,
   --endregion

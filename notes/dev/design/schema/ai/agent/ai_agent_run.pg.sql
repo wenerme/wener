@@ -35,9 +35,11 @@ create table if not exists ai_agent_run
   cached_write_tokens bigint      not null default 0,
 
   trace_id            text,
-  error_code          text,
-  error_type          text,
-  error_message       text,
+  --region include(error)
+  error_code    text,
+  error_type    text,
+  error_message text,
+  --endregion
   cancel_requested_by text,
   cancel_requested_at timestamptz,
   started_at          timestamptz,

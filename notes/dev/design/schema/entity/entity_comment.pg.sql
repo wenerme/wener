@@ -1,4 +1,4 @@
--- Internal collaboration comment attached to any business entity; supports threaded replies via parent_id
+-- Comments on supported entities, with replies scoped to the same target
 create table if not exists entity_comment
 (
   --region include(id, prefix=entcm, eid)
@@ -8,18 +8,22 @@ create table if not exists entity_comment
   --endregion
 
   --region relation
-  --region include(fields, entity_type, entity_id)
-  entity_type text not null,
+  --region include(entity, required, HubItem)
+  entity_type text not null check (entity_type in ('HubItem')),
   entity_id   text not null,
   --endregion
-  parent_id      text references entity_comment (id),
+  hub_item_id    text generated always as (case when entity_type = 'HubItem' then entity_id end) stored,
+  parent_id      text,
   author_user_id text not null references users (id) on delete restrict,
   --endregion relation
 
-  --region content
-  body           text not null,
-  markdown       text,
-  content        jsonb,
+  --region content include(content, required)
+  format   text not null default 'PlainText',
+  text     text,
+  markdown text,
+  html     text,
+  content  jsonb,
+  check (text is not null or markdown is not null or html is not null or content is not null),
   --endregion content
 
   --region include(state, Active, Hidden, Deleted)
@@ -37,6 +41,12 @@ create table if not exists entity_comment
   deleted_by_id text,
   created_at    timestamptz not null default current_timestamp,
   updated_at    timestamptz not null default current_timestamp,
-  deleted_at    timestamptz
+  deleted_at    timestamptz,
   --endregion
+
+  -- The composite key lets the reply FK enforce the same target for parent and child.
+  unique (entity_type, entity_id, id),
+  foreign key (entity_type, entity_id, parent_id) references entity_comment (entity_type, entity_id, id)
 );
+
+create index if not exists entity_comment_hub_item_idx on entity_comment (hub_item_id) where hub_item_id is not null;

@@ -48,6 +48,7 @@ tags:
 - [volcengine/OpenViking](https://github.com/volcengine/OpenViking)
   - AGPL-3.0, Python
   - 面向 AI Agent 的开源 Context Database，通过虚拟文件系统（`viking://`）统一管理 Resource、Memory 与 Skill，支持 L0/L1/L2 分层加载
+  - [OpenViking 的内容存储与向量索引](./openviking.md)
 - [datahub-project/datahub](https://github.com/datahub-project/datahub)
   - Apache-2.0, Python
   - 元数据与数据目录平台，衍生出面向 AI Agent 的 DataHub Context Platform 与 Context Hub

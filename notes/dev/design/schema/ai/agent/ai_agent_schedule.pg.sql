@@ -13,7 +13,7 @@ create table if not exists ai_agent_schedule
 
   --region target
   --region include(owner, required)
-  owner_type text not null,
+  owner_type text not null check (owner_type in ('User', 'Team', 'ServiceAccount')),
   owner_id   text not null,
   --endregion
   run_as_user_id        text        not null references users (id) on delete restrict,

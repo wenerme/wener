@@ -1,10 +1,13 @@
 -- atlas:import model/ai_model_provider.pg.sql
 -- atlas:import model/ai_model.pg.sql
 -- atlas:import model/ai_model_price.pg.sql
+-- atlas:import model/ai_model_task.pg.sql
 -- atlas:import model/ai_model_usage.pg.sql
+-- atlas:import mcp/ai_mcp_template.pg.sql
 -- atlas:import mcp/ai_mcp.pg.sql
 -- atlas:import mcp/ai_mcp_usage.pg.sql
--- atlas:import prompt/ai_prompt.pg.sql
+-- atlas:import prompt/ai_prompt_template.pg.sql
 -- atlas:import prompt/ai_prompt_run.pg.sql
 -- atlas:import skill/ai_skill.pg.sql
 -- atlas:import agent/main.sql
+-- atlas:import context/main.sql

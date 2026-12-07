@@ -12,11 +12,12 @@ create table if not exists access_request
   --endregion target
 
   --region subject
-  subject_type       text not null check (subject_type in ('User', 'Team')),
-  subject_id         text not null,
-  user_subject_id    text generated always as (case when subject_type = 'User' then subject_id end) stored references users (id) on delete restrict,
-  team_subject_id    text generated always as (case when subject_type = 'Team' then subject_id end) stored references team (id) on delete restrict,
-  requester_user_id  text not null references users (id) on delete restrict,
+  subject_type               text not null check (subject_type in ('User', 'Team', 'ServiceAccount')),
+  subject_id                 text not null,
+  user_subject_id            text generated always as (case when subject_type = 'User' then subject_id end) stored references users (id) on delete restrict,
+  team_subject_id            text generated always as (case when subject_type = 'Team' then subject_id end) stored references team (id) on delete restrict,
+  service_account_subject_id text generated always as (case when subject_type = 'ServiceAccount' then subject_id end) stored references service_account (id) on delete restrict,
+  requester_user_id          text not null references users (id) on delete restrict,
   --endregion subject
 
   --region request
@@ -57,7 +58,7 @@ create table if not exists access_request
   extensions jsonb not null default '{}'::jsonb,
   --endregion
 
-  check (num_nonnulls(user_subject_id, team_subject_id) = 1),
+  check (num_nonnulls(user_subject_id, team_subject_id, service_account_subject_id) = 1),
   check (
     (state = 'Pending' and reviewer_user_id is null and decided_at is null and grant_id is null)
       or (state = 'Approved' and reviewer_user_id is not null and decided_at is not null and grant_id is not null)

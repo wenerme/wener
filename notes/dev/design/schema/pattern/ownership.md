@@ -19,8 +19,9 @@ Ownership 描述“资源归谁管理、谁可以默认访问、谁创建/修改
 | `deleted_by_id` | 谁删除                          | 审计          |
 | `owner_id`      | 资源当前所有者                  | 可以用于权限  |
 | `owner_type`    | owner 类型                      | 可以用于权限  |
-| `owner_user_id` | owner 为 user 时的生成/冗余字段 | 方便查询/授权 |
-| `owner_team_id` | owner 为 team 时的生成/冗余字段 | 方便查询/授权 |
+| `owner_user_id`            | owner 为 user 时的生成/冗余字段            | 方便查询/授权 |
+| `owner_team_id`            | owner 为 team 时的生成/冗余字段            | 方便查询/授权 |
+| `owner_service_account_id` | owner 为 service_account 时的生成/冗余字段 | 方便查询/授权 |
 
 :::warning
 
@@ -42,6 +43,8 @@ owner_user_id text
 
 ### 多态 owner
 
+当前 SQL 草案使用 `include(owner)` 校验类型及归属列的完整性，`generated` 按表声明的类型展开生成列。[Schema Mixin](../mixin.md#owner)
+
 如果资源可能归属于用户、团队、组织、部门：
 
 ```sql
@@ -54,10 +57,13 @@ owner_id text
 ```sql
 owner_user_id text generated always as (
   case owner_type when 'User' then owner_id end
-) stored,
+) stored references users (id),
 owner_team_id text generated always as (
   case owner_type when 'Team' then owner_id end
-) stored
+) stored references team (id),
+owner_service_account_id text generated always as (
+  case owner_type when 'ServiceAccount' then owner_id end
+) stored references service_account (id)
 ```
 
 PG 也可以用 expression index：
@@ -69,7 +75,7 @@ create index idx_resource_owner_user
 
 ### 系统资源
 
-系统内置资源可以使用：
+表显式允许 `System` 时，系统内置资源可记录以下归属。
 
 ```text
 owner_type = 'System'

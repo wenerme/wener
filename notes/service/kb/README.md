@@ -7,6 +7,7 @@ title: KB
 - KB - Knowledge Base - 知识库
 - [Awesome](./kb-awesome.md)
 - [FAQ](./kb-faq.md)
+- [OpenViking](./openviking.md) - Agent 知识库的内容存储与检索
 - 相关
   - [Wiki / PKM](../wiki/README.md)
   - [EDMS / 档案管理](../edms/README.md)

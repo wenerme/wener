@@ -1,9 +1,9 @@
 -- atlas:import channel.pg.sql
--- atlas:import channel_state.pg.sql
 -- atlas:import channel_contact.pg.sql
--- atlas:import channel_conversation.pg.sql
--- atlas:import channel_conversation_member.pg.sql
+-- atlas:import channel_chat.pg.sql
+-- atlas:import channel_chat_member.pg.sql
 -- atlas:import channel_event.pg.sql
 -- atlas:import channel_command.pg.sql
 -- atlas:import channel_message_seq.pg.sql
 -- atlas:import channel_message.pg.sql
+-- atlas:import channel_chat_user_state.pg.sql

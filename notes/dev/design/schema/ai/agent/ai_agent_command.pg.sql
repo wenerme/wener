@@ -11,7 +11,9 @@ create table if not exists ai_agent_command
   expected         jsonb,
 
   actor_user_id    text        references users (id) on delete restrict,
-  idempotency_key  text        not null unique,
+  --region include(idempotency, required, unique)
+  idempotency_key text not null unique,
+  --endregion
 
   type             text        not null check (type in ('Send', 'Abort', 'Compact', 'Update', 'Shutdown')),
   delivery         text        check (delivery in ('FollowUp', 'Steer')),

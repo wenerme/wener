@@ -16,9 +16,11 @@ create table if not exists ai_agent_message_part
   tool_name         text,
   tool_input        jsonb,
   tool_output       jsonb,
-  error_code        text,
-  error_type        text,
-  error_message     text,
+  --region include(error)
+  error_code    text,
+  error_type    text,
+  error_message text,
+  --endregion
   media_type        text,
   filename          text,
   url               text,

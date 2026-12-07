@@ -14,22 +14,25 @@ create table if not exists http_request_log
   pathname         text    not null,
   url              text    not null,
   query            jsonb   default '{}'::jsonb,
-  request_headers  jsonb   default '{}'::jsonb,
-  request_payload  jsonb,
-  request_body     bytea,
-  response_headers jsonb   default '{}'::jsonb,
-  response_payload jsonb,
-  response_body    bytea,
+
+  -- Request
+  request_content_type text,
+  request_headers      jsonb default '{}'::jsonb,
+  request_payload      jsonb,
+  request_body         bytea,
 
   -- Response
-  content_type     text,
-  content_length   int,
-  ok               boolean,
-  status_code      int,
-  status_text      text,
+  response_content_type text,
+  response_headers      jsonb default '{}'::jsonb,
+  response_payload      jsonb,
+  response_body         bytea,
+  content_length        int,
+  ok                    boolean,
+  status_code           int,
+  status_text           text,
 
   -- Misc
-  duration         int,
+  duration_ms      bigint  check (duration_ms >= 0),
   hit              int     not null default 0,
   attributes       jsonb   default '{}'::jsonb
 );

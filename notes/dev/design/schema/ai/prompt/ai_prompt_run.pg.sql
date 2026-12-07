@@ -6,12 +6,12 @@ create table if not exists ai_prompt_run
   uid uuid not null default gen_random_uuid() unique,
   --endregion
 
-  prompt_id             text        not null references ai_prompt (id) on delete restrict,
-  prompt_revision       bigint      not null,
+  template_id           text        not null references ai_prompt_template (id) on delete restrict,
+  template_revision     bigint      not null,
   --region include(user, on_delete=restrict)
   user_id text not null references users (id) on delete restrict,
   --endregion
-  prompt_snapshot       jsonb       not null,
+  template_snapshot     jsonb       not null,
 
   model                 text        not null,
   input                 jsonb       not null default '{}'::jsonb,
@@ -26,9 +26,11 @@ create table if not exists ai_prompt_run
   output_files          jsonb       not null default '[]'::jsonb,
 
   trace_id              text,
-  error_code            text,
-  error_type            text,
-  error_message         text,
+  --region include(error)
+  error_code    text,
+  error_type    text,
+  error_message text,
+  --endregion
   execution_id          uuid        unique,
   execution_deadline_at timestamptz,
   started_at            timestamptz,

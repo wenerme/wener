@@ -1,6 +1,5 @@
 -- atlas:import device_firmware.pg.sql
 -- atlas:import device.pg.sql
--- atlas:import device_state.pg.sql
 -- atlas:import device_instance.pg.sql
 -- atlas:import device_command.pg.sql
 -- atlas:import device_event.pg.sql

@@ -8,9 +8,9 @@ create table if not exists ai_mcp_usage
 
   request_id             text,
   trace_id               text,
-  mcp_id                 text,
-  source_entity_id       text,
-  source_entity_revision bigint,
+  mcp_id                 text, -- MCP instance used for this invocation
+  template_id            text,
+  template_revision      bigint,
   mcp_name               text,
   tool_name              text            not null,
   agent_id               text,
