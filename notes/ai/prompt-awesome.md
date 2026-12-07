@@ -48,7 +48,7 @@ tags:
   - https://github.com/Aider-AI/aider/issues/3362
   - https://github.com/chrisdias/vscode-promptboost/blob/main/src/promptBoost.ts
 - https://prompthero.com/
-- https://stablediffusionweb.com/prompts
+- https://yeri.ai/prompts
 - https://www.promptrepo.net/explore
 - https://promptingpixels.com/
 
