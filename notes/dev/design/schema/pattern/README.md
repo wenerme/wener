@@ -14,6 +14,7 @@ tags:
 - [Auth](./auth.md) - AuthN、AuthZ、access token、permission grant、RBAC 边界。
 - [Logging](./logging.md) - request log、audit log、append-only 分析日志、脱敏。
 - [Idempotency Key](./idempotency.md) - HTTP 请求头、Command / Run 受理去重、重试与重放。
+- [Schedule](./schedule.md) - 触发规则、时区、到期游标和业务投递。
 - [Migration](./migration.md) - fact schema 与 migration schema。
 
 ## CQRS

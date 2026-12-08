@@ -12,23 +12,23 @@ title: MaaS Tool Call
 
 ## ToolChoice
 
-| 值 | 说明 |
-| --- | --- |
-| `auto` | 自动选择是否使用工具 |
-| `required` / `any` | 必须使用工具；OpenAI 常用 `required`，Anthropic 常用 `any` |
-| `tool` / forced function | 强制使用指定工具 |
-| `none` | 不使用工具 |
+| 值                       | 说明                                                       |
+| ------------------------ | ---------------------------------------------------------- |
+| `auto`                   | 自动选择是否使用工具                                       |
+| `required` / `any`       | 必须使用工具；OpenAI 常用 `required`，Anthropic 常用 `any` |
+| `tool` / forced function | 强制使用指定工具                                           |
+| `none`                   | 不使用工具                                                 |
 
 ## Provider 差异
 
-| 语义 | OpenAI Responses | OpenAI Chat Completions | Anthropic Messages | Google |
-| --- | --- | --- | --- | --- |
-| 工具定义 | `tools[].type=function` | `tools[].function` | `tools[]` + `input_schema` | `functionDeclaration` |
-| assistant tool call | `output[]` item: `type=function_call` | assistant message `tool_calls[]` | assistant `content[]` block: `type=tool_use` | model `functionCall` part |
-| tool call ID | `call_id` 用于回传结果；`id` 是 response item id | `tool_calls[].id` | `tool_use.id` | function call 通常依赖 name/part 结构，按接口确认 |
-| tool result | input item `type=function_call_output` + `call_id` | `role=tool` message + `tool_call_id` | `role=user` message 中 `tool_result.tool_use_id` | function response part |
-| 并行控制 | `parallel_tool_calls` | `parallel_tool_calls` | `disable_parallel_tool_use` | 需按模型/接口能力确认 |
-| 并行结果形状 | 多个 `function_call_output` input item | 多条 `role=tool` message | 一个 user message 内多个 `tool_result` block | 多个 function response part |
+| 语义                | OpenAI Responses                                   | OpenAI Chat Completions              | Anthropic Messages                               | Google                                            |
+| ------------------- | -------------------------------------------------- | ------------------------------------ | ------------------------------------------------ | ------------------------------------------------- |
+| 工具定义            | `tools[].type=function`                            | `tools[].function`                   | `tools[]` + `input_schema`                       | `functionDeclaration`                             |
+| assistant tool call | `output[]` item: `type=function_call`              | assistant message `tool_calls[]`     | assistant `content[]` block: `type=tool_use`     | model `functionCall` part                         |
+| tool call ID        | `call_id` 用于回传结果；`id` 是 response item id   | `tool_calls[].id`                    | `tool_use.id`                                    | function call 通常依赖 name/part 结构，按接口确认 |
+| tool result         | input item `type=function_call_output` + `call_id` | `role=tool` message + `tool_call_id` | `role=user` message 中 `tool_result.tool_use_id` | function response part                            |
+| 并行控制            | `parallel_tool_calls`                              | `parallel_tool_calls`                | `disable_parallel_tool_use`                      | 需按模型/接口能力确认                             |
+| 并行结果形状        | 多个 `function_call_output` input item             | 多条 `role=tool` message             | 一个 user message 内多个 `tool_result` block     | 多个 function response part                       |
 
 ## ID 规则
 
@@ -185,12 +185,12 @@ title: MaaS Tool Call
 
 ```ts
 type ToolCall = {
-  id: string;              // 内部稳定 ID，映射 OpenAI call_id/tool_call_id 或 Anthropic tool_use.id
-  providerId?: string;     // 原始 provider 的 item id，例如 OpenAI Responses output item id
+  id: string; // 内部稳定 ID，映射 OpenAI call_id/tool_call_id 或 Anthropic tool_use.id
+  providerId?: string; // 原始 provider 的 item id，例如 OpenAI Responses output item id
   name: string;
-  arguments: unknown;      // OpenAI arguments JSON string parse 后、Anthropic input 原样
-  rawArguments?: string;   // 保留 OpenAI 原始 arguments string，便于调试
-  index?: number;          // streaming/output 顺序
+  arguments: unknown; // OpenAI arguments JSON string parse 后、Anthropic input 原样
+  rawArguments?: string; // 保留 OpenAI 原始 arguments string，便于调试
+  index?: number; // streaming/output 顺序
 };
 
 type ToolResult = {
@@ -202,13 +202,13 @@ type ToolResult = {
 
 ### Provider 映射
 
-| 内部字段 | OpenAI Responses | OpenAI Chat Completions | Anthropic |
-| --- | --- | --- | --- |
-| `ToolCall.id` | `function_call.call_id` | `tool_calls[].id` | `tool_use.id` |
-| `ToolCall.providerId` | `function_call.id` | 可同 `id` 或留空 | 可同 `id` 或留空 |
-| `ToolCall.name` | `function_call.name` | `tool_calls[].function.name` | `tool_use.name` |
-| `ToolCall.arguments` | parse `function_call.arguments` | parse `function.arguments` | `tool_use.input` |
-| `ToolResult.toolCallId` | `function_call_output.call_id` | `tool.tool_call_id` | `tool_result.tool_use_id` |
+| 内部字段                | OpenAI Responses                | OpenAI Chat Completions      | Anthropic                 |
+| ----------------------- | ------------------------------- | ---------------------------- | ------------------------- |
+| `ToolCall.id`           | `function_call.call_id`         | `tool_calls[].id`            | `tool_use.id`             |
+| `ToolCall.providerId`   | `function_call.id`              | 可同 `id` 或留空             | 可同 `id` 或留空          |
+| `ToolCall.name`         | `function_call.name`            | `tool_calls[].function.name` | `tool_use.name`           |
+| `ToolCall.arguments`    | parse `function_call.arguments` | parse `function.arguments`   | `tool_use.input`          |
+| `ToolResult.toolCallId` | `function_call_output.call_id`  | `tool.tool_call_id`          | `tool_result.tool_use_id` |
 
 ### 转换规则
 
@@ -254,12 +254,3 @@ type ToolResult = {
 - Tool call 缓存实际缓存的是 schema、描述等 prompt 前缀内容。
 - 修改 tool schema、名称、描述会影响 prompt cache 命中。
 - Anthropic 文档指出修改 `tool_choice` 会影响缓存；OpenAI 文档也说明函数定义会进入上下文并计费，schema 变化可能影响缓存/延迟。
-
-## 参考
-
-- `skills/openai-docs/references/guides/function-calling.md`
-- `skills/openai-sdk-python/references/chat.md`
-- `skills/openai-sdk-python/references/conversations.md`
-- `skills/anthropic-docs/references/agents-and-tools/tool-use/handle-tool-calls.md`
-- `skills/anthropic-docs/references/agents-and-tools/tool-use/implement-tool-use.md`
-- `skills/anthropic-docs/references/agents-and-tools/tool-use/troubleshooting-tool-use.md`

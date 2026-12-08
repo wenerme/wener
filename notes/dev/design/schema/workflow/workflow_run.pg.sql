@@ -8,18 +8,20 @@ create table if not exists workflow_run
   --endregion
 
   --region invocation
-  workflow_id          text not null,
-  workflow_revision_id text not null,
-  run_as_type          text not null check (run_as_type in ('User', 'ServiceAccount')),
-  run_as_id            text not null,
-  trigger_type         text not null default 'Manual' check (trigger_type in ('Manual', 'Api', 'Schedule', 'Event', 'Internal')),
-  trigger_id           text,
-  trace_id             text,
+  workflow_id               text not null,
+  workflow_revision_id      text not null,
+  run_as_type               text not null check (run_as_type in ('User', 'ServiceAccount')),
+  run_as_id                 text not null,
+  run_as_user_id            text generated always as (case when run_as_type = 'User' then run_as_id end) stored references users (id),
+  run_as_service_account_id text generated always as (case when run_as_type = 'ServiceAccount' then run_as_id end) stored references service_account (id),
+  trigger_type              text not null default 'Manual' check (trigger_type in ('Manual', 'Api', 'Schedule', 'Event', 'Internal')),
+  trigger_id                text,
+  trace_id                  text,
   --region include(idempotency, required)
   idempotency_key text not null,
   --endregion
-  request_sha256       text not null check (request_sha256 collate "C" ~ '^[0-9a-f]{64}$'),
-  input                jsonb not null,
+  request_sha256            text not null check (request_sha256 collate "C" ~ '^[0-9a-f]{64}$'),
+  input                     jsonb not null,
   --endregion invocation
 
   --region engine

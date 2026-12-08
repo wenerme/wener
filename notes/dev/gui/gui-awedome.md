@@ -6,6 +6,8 @@ tags:
 
 # GUI Awesome
 
+- [Qt](./qt.md) - Qt Widgets、Qt Quick 与 Qt 6 CMake 示例。
+- [uGFX](./ugfx.md) - 嵌入式显示、输入驱动和 GUI 控件。
 - [slint-ui/slint](https://github.com/slint-ui/slint)
   - GPLv3, C++, Rust, JS
 - [lvgl/lvgl](https://github.com/lvgl/lvgl)

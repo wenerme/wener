@@ -148,6 +148,33 @@ export const MIXINS: Record<string, MixinRenderer> = {
     return [['idempotency_key', 'text', constraints.join(' ')]];
   },
 
+  schedule(it) {
+    const timezone = typeof it.timezone === 'string' && it.timezone ? it.timezone : 'UTC';
+    const strict = it.include('strict', true);
+    const cols: Array<ColumnDef | string> = [
+      ['kind', 'text', "not null check (kind in ('Once', 'Interval', 'Cron', 'RRule'))"],
+      ['run_at', 'timestamptz'],
+      ['interval_seconds', 'integer', 'check (interval_seconds > 0)'],
+      ['anchor_at', 'timestamptz'],
+      ['cron', 'text', strict ? "check (btrim(cron) <> '')" : undefined],
+      ['rrule', 'text', strict ? "check (btrim(rrule) <> '')" : undefined],
+    ];
+    if (it.need('exdates', false)) {
+      cols.push(['exdates', 'timestamptz[]', "not null default '{}'"]);
+    }
+    cols.push(['timezone', 'text', `not null default ${sqlIn([timezone])}${strict ? ' check (check_timezone(timezone))' : ''}`]);
+    if (strict) {
+      cols.push(
+        "check ((kind = 'Once') = (run_at is not null)),",
+        "check ((kind = 'Interval') = (interval_seconds is not null)),",
+        "check ((kind in ('Interval', 'RRule')) = (anchor_at is not null)),",
+        "check ((kind = 'Cron') = (cron is not null)),",
+        "check ((kind = 'RRule') = (rrule is not null)),",
+      );
+    }
+    return cols;
+  },
+
   error() {
     return [
       ['error_code', 'text'],

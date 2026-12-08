@@ -13,6 +13,12 @@ title: PromQL
 - 参考
   - [Rate then sum, never sum then rate](https://www.robustperception.io/rate-then-sum-never-sum-then-rate)
 
+## Syntax
+
+选择器、时间修饰符、聚合和向量匹配见 [DSL / PromQL](../../../../languages/dsl/promql.md#syntax)。
+
+## Examples
+
 ```promql
 # 指标
 node_cpu_seconds_total
@@ -42,7 +48,6 @@ sum(unifiVapNumStations * on(unifiVapIndex,instance) group_left(unifiVapEssId) u
 # 但 grafana 不能全文匹配 https://github.com/grafana/grafana/issues/11418
 label_replace(unifiIfMac, "unifiLabel", "$0", "unifiIfMac", ".+")
 ```
-
 
 ```sql
 -- Histogram

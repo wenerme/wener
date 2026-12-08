@@ -38,29 +38,29 @@ kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/v3
 
 ## 版本表
 
-| version | GA date | latest patch | status | notes |
-| ------- | ------- | ------------ | ------ | ----- |
-| [Argo CD 3.4](#argo-cd-34) | 2026-05-05 | v3.4.3 | Supported | Teams Workflows、Application filters、Hydrator UI |
-| [Argo CD 3.3](#argo-cd-33) | 2026-02-02 | v3.3.11 | Supported | Source Hydrator Git Notes、AppSet CRD SSA 注意 |
-| [Argo CD 3.2](#argo-cd-32) | 2025-11-03 | v3.2.12 | Supported | Hydrator non-root path、Kustomize version in source |
-| [Argo CD 3.1](#argo-cd-31) | 2025-08-04 | v3.1.16 | EOL | OCI support、SSA stabilization |
-| [Argo CD 3.0](#argo-cd-30) | 2025-05-06 | v3.0.23 | EOL | v3 major；RBAC/metrics/repo config/tracking 变化 |
-| [Argo CD 2.14](#argo-cd-214) | 2025-02-03 | v2.14.21 | EOL | 最后 2.x minor；Global Sync Timeout、Deletion Protection |
-| [Argo CD 2.13](#argo-cd-213) | 2024-11-04 | v2.13.9 | EOL | Multi-source GA、ApplicationSet preview |
-| [Argo CD 2.12](#argo-cd-212) | 2024-08-05 | v2.12.13 | EOL | Multi-source 增强 |
-| [Argo CD 2.11](#argo-cd-211) | 2024-05-06 | v2.11.14 | EOL | manifest-generate-paths |
-| [Argo CD 2.10](#argo-cd-210) | 2024-02-05 | v2.10.20 | EOL | Apps in Any Namespace、PKCE、OIDC |
-| [Argo CD 2.9](#argo-cd-29) | 2023-11-06 | v2.9.22 | EOL | 新增扩展能力与 UI/CLI 改进 |
-| [Argo CD 2.8](#argo-cd-28) | 2023-08-07 | v2.8.21 | EOL | 多源应用进入 Beta、ApplicationSet 改进 |
-| [Argo CD 2.7](#argo-cd-27) | 2023-05-01 | v2.7.18 | EOL | UI/SSO/notifications 改进 |
-| [Argo CD 2.6](#argo-cd-26) | 2023-02-06 | v2.6.15 | EOL | 多源应用 Alpha、插件 sidecar |
-| [Argo CD 2.5](#argo-cd-25) | 2022-10-25 | v2.5.22 | EOL | Applications in any namespace Alpha |
-| [Argo CD 2.4](#argo-cd-24) | 2022-06-10 | v2.4.28 | EOL | ApplicationSet 进入核心安装 |
-| [Argo CD 2.3](#argo-cd-23) | 2022-03-06 | v2.3.17 | EOL | cli/appset/notifications 改进 |
-| [Argo CD 2.2](#argo-cd-22) | 2021-12-14 | v2.2.16 | EOL | Applicationset、Kustomize、Helm 改进 |
-| [Argo CD 2.1](#argo-cd-21) | 2021-08-20 | v2.1.16 | EOL | Project scoped repo/cluster、GnuPG |
-| [Argo CD 2.0](#argo-cd-20) | 2021-04-07 | v2.0.5 | EOL | UI redesign、Lua health checks |
-| [Argo CD 1.8](#argo-cd-18) | 2020-12-09 | v1.8.7 | EOL | Helm 3、Git LFS、Kustomize 3.8 |
+| version                      | GA date    | latest patch | status    | notes                                                    |
+| ---------------------------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
+| [Argo CD 3.4](#argo-cd-34)   | 2026-05-05 | v3.4.3       | Supported | Teams Workflows、Application filters、Hydrator UI        |
+| [Argo CD 3.3](#argo-cd-33)   | 2026-02-02 | v3.3.11      | Supported | Source Hydrator Git Notes、AppSet CRD SSA 注意           |
+| [Argo CD 3.2](#argo-cd-32)   | 2025-11-03 | v3.2.12      | Supported | Hydrator non-root path、Kustomize version in source      |
+| [Argo CD 3.1](#argo-cd-31)   | 2025-08-04 | v3.1.16      | EOL       | OCI support、SSA stabilization                           |
+| [Argo CD 3.0](#argo-cd-30)   | 2025-05-06 | v3.0.23      | EOL       | v3 major；RBAC/metrics/repo config/tracking 变化         |
+| [Argo CD 2.14](#argo-cd-214) | 2025-02-03 | v2.14.21     | EOL       | 最后 2.x minor；Global Sync Timeout、Deletion Protection |
+| [Argo CD 2.13](#argo-cd-213) | 2024-11-04 | v2.13.9      | EOL       | Multi-source GA、ApplicationSet preview                  |
+| [Argo CD 2.12](#argo-cd-212) | 2024-08-05 | v2.12.13     | EOL       | Multi-source 增强                                        |
+| [Argo CD 2.11](#argo-cd-211) | 2024-05-06 | v2.11.14     | EOL       | manifest-generate-paths                                  |
+| [Argo CD 2.10](#argo-cd-210) | 2024-02-05 | v2.10.20     | EOL       | Apps in Any Namespace、PKCE、OIDC                        |
+| [Argo CD 2.9](#argo-cd-29)   | 2023-11-06 | v2.9.22      | EOL       | 新增扩展能力与 UI/CLI 改进                               |
+| [Argo CD 2.8](#argo-cd-28)   | 2023-08-07 | v2.8.21      | EOL       | 多源应用进入 Beta、ApplicationSet 改进                   |
+| [Argo CD 2.7](#argo-cd-27)   | 2023-05-01 | v2.7.18      | EOL       | UI/SSO/notifications 改进                                |
+| [Argo CD 2.6](#argo-cd-26)   | 2023-02-06 | v2.6.15      | EOL       | 多源应用 Alpha、插件 sidecar                             |
+| [Argo CD 2.5](#argo-cd-25)   | 2022-10-25 | v2.5.22      | EOL       | Applications in any namespace Alpha                      |
+| [Argo CD 2.4](#argo-cd-24)   | 2022-06-10 | v2.4.28      | EOL       | ApplicationSet 进入核心安装                              |
+| [Argo CD 2.3](#argo-cd-23)   | 2022-03-06 | v2.3.17      | EOL       | cli/appset/notifications 改进                            |
+| [Argo CD 2.2](#argo-cd-22)   | 2021-12-14 | v2.2.16      | EOL       | Applicationset、Kustomize、Helm 改进                     |
+| [Argo CD 2.1](#argo-cd-21)   | 2021-08-20 | v2.1.16      | EOL       | Project scoped repo/cluster、GnuPG                       |
+| [Argo CD 2.0](#argo-cd-20)   | 2021-04-07 | v2.0.5       | EOL       | UI redesign、Lua health checks                           |
+| [Argo CD 1.8](#argo-cd-18)   | 2020-12-09 | v1.8.7       | EOL       | Helm 3、Git LFS、Kustomize 3.8                           |
 
 ## 维护策略
 

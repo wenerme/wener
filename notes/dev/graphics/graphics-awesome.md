@@ -12,6 +12,7 @@ tags:
   - 2D graphics library - Skia、Cairo
   - 3D rendering engine - OGRE
   - UI framework / game engine - window、input、rendering、layout、asset
+- [Declarative Graphics](./graphics-declarative.md) - 场景树、动画时间轴、指令回放与 Display List。
 
 ## Graphics API
 
@@ -34,7 +35,7 @@ tags:
   - SDL 官方资料只概括为用于 Valve catalog 和许多 Humble Bundle games；不要据此推导所有 Valve 游戏或任意使用 SDL 间接依赖的游戏都由 SDL 直接驱动。
 - SDL2
   - 仍有广泛生态；新项目应同时评估 SDL3 migration 成本和所需 binding/library 支持。
-- SDL3
+- [SDL3](./sdl3.md)
   - 增加 SDL_GPU、properties、camera、storage 等 API，并重做 audio API 等 subsystem。
   - SDL_GPU 提供类似 Metal/Vulkan/Direct3D 12 风格的跨平台 modern 3D graphics 和 compute abstraction。
 
@@ -42,7 +43,7 @@ tags:
 
 - SDL
   - 覆盖范围最广，还提供 audio、gamepad、filesystem/platform 等 subsystem。
-- GLFW
+- [GLFW](./glfw.md)
   - 聚焦 window、OpenGL/OpenGL ES context、Vulkan surface、input 和 event；不是 renderer。
 - SFML
   - 提供 window、graphics、audio、network 等较高层 multimedia API。

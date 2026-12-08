@@ -7,6 +7,8 @@ tags:
 
 - Decision Model / 决策模型
 - Classifer Model / 分类模型
+- Structured Inference Model / 结构化推断模型
+- Semantic Query
 - type
   - choice / 选择
     - 归类与分流
@@ -14,6 +16,19 @@ tags:
     - 程度评估与分级
   - noul / 是否
     - 单一事实确认
+  - box - 定位
+    - 在哪里
+  - point
+  - bbox
+- Decision - noul/choice/score/rank
+- Refression - number/range
+- Grounding - poin/box/mask/span (text span)/interval (video,audio)
+- Extraction - field/entity/relation
+- Representation - embedding
+- 参考
+  - https://system-one.dev/
+    - https://system-one.dev/en/models/clairic
+      - 支持 text, number, date, time, datetime, duration, list. estimate, forecast
 
 ```json
 {

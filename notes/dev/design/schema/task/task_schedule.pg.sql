@@ -15,18 +15,24 @@ create table if not exists task_schedule
   title text not null default '',
   --endregion
 
-  --region timing
-  kind                  text        not null check (kind in ('Once', 'Interval', 'Cron', 'RRule')),
-  run_at                timestamptz,
-  interval_seconds      integer     check (interval_seconds > 0),
-  anchor_at             timestamptz, -- fixed interval anchor or RRULE DTSTART
-  cron                  text        check (btrim(cron) <> ''),
-  rrule                 text        check (btrim(rrule) <> ''), -- RFC 5545 recurrence rule
-  timezone              text        not null default 'UTC' check (check_timezone(timezone)),
+  --region include(schedule)
+  kind             text    not null check (kind in ('Once', 'Interval', 'Cron', 'RRule')),
+  run_at           timestamptz,
+  interval_seconds integer check (interval_seconds > 0),
+  anchor_at        timestamptz,
+  cron             text    check (btrim(cron) <> ''),
+  rrule            text    check (btrim(rrule) <> ''),
+  timezone         text    not null default 'UTC' check (check_timezone(timezone)),
+  check ((kind = 'Once') = (run_at is not null)),
+  check ((kind = 'Interval') = (interval_seconds is not null)),
+  check ((kind in ('Interval', 'RRule')) = (anchor_at is not null)),
+  check ((kind = 'Cron') = (cron is not null)),
+  check ((kind = 'RRule') = (rrule is not null)),
+  --endregion
+
   misfire_policy        text        not null default 'Skip' check (misfire_policy in ('Skip', 'RunOnce')),
   misfire_grace_seconds integer     not null default 120 check (misfire_grace_seconds >= 0),
   next_run_at           timestamptz,
-  --endregion timing
 
   --region include(state, Active, Paused, Completed, Archived)
   state text not null default 'Active' check (state in ('Active', 'Paused', 'Completed', 'Archived')),
@@ -48,11 +54,6 @@ create table if not exists task_schedule
 
   unique (tid, task_id, id),
   foreign key (tid, task_id) references task (tid, id),
-  check ((kind = 'Once') = (run_at is not null)),
-  check ((kind = 'Interval') = (interval_seconds is not null)),
-  check ((kind in ('Interval', 'RRule')) = (anchor_at is not null)),
-  check ((kind = 'Cron') = (cron is not null)),
-  check ((kind = 'RRule') = (rrule is not null)),
   check (state <> 'Active' or next_run_at is not null)
 );
 

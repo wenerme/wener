@@ -1,5 +1,7 @@
 ---
 title: Accounting
+redirects:
+  - /notes/dev/design/design-accounting
 ---
 
 # Accounting

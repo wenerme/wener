@@ -1,6 +1,9 @@
 ---
+title: CRM
 tags:
   - CRM
+redirects:
+  - /notes/dev/design/design-crm
 ---
 
 # CRM

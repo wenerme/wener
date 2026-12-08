@@ -1,6 +1,5 @@
 ---
 title: MaaS Spec FAQ
----
 tags:
   - FAQ
 ---
@@ -29,14 +28,14 @@ tags:
 
 ## role 差异
 
-| role | OpenAI | Anthropic |
-| --- | --- | --- |
-| `developer` | 支持 | 通常需要映射到 system / instruction |
-| `system` | 支持 | 支持 system 参数/块 |
-| `user` | 支持 | 支持 |
-| `assistant` | 支持 | 支持 |
-| `tool` | 新版工具结果 role | 通常使用 user role tool result block |
-| `function` | 旧版 function calling | 不使用 |
+| role        | OpenAI                | Anthropic                            |
+| ----------- | --------------------- | ------------------------------------ |
+| `developer` | 支持                  | 通常需要映射到 system / instruction  |
+| `system`    | 支持                  | 支持 system 参数/块                  |
+| `user`      | 支持                  | 支持                                 |
+| `assistant` | 支持                  | 支持                                 |
+| `tool`      | 新版工具结果 role     | 通常使用 user role tool result block |
+| `function`  | 旧版 function calling | 不使用                               |
 
 ## Thinking / Reasoning
 

@@ -16,7 +16,7 @@ tags:
 
 - 入队时用调用输入或计划输入覆盖 `default_input` 中同名的顶层字段，校验并冻结 `input`、`handler`、`task_revision` 和 `max_attempts`。`task_snapshot` 保存这次所用的定义配置，包括输入输出 schema；不靠当前定义解释旧记录，也不把密钥存入快照。
 - `scheduled_for` 是计划时刻，`available_at` 是最早可被 worker 认领的时间。调度器在同一事务锁定计划、按 `(tid, schedule_id, scheduled_for)` 去重入队、推进 `next_run_at`。处理完最后一个时点（如一次性计划或有限 RRULE）后，清空 `next_run_at` 并将计划设为 `Completed`，不表示 run 已完成。
-- `Once` 用 `run_at`，`Interval` 从 `anchor_at` 起算，`Cron` 按 `timezone` 解释。`RRule` 用 RFC 5545 规则值（如 `FREQ=WEEKLY;BYDAY=MO`），以 `anchor_at` 为 `DTSTART`，按 `timezone` 展开。表达式校验和夏令时行为由调度器处理。
+- 触发规则和 `RRule` 的 `DTSTART` / `timezone` 语义见 [Schedule Pattern](../pattern/schedule.md)。
 - 超出 `misfire_grace_seconds` 的错过时点按 `Skip` 跳过，或用 `RunOnce` 只补最近一次错过的时点。
 - 创建或修改计划时，校验操作者有权在当前 `tid` 委托该 `ServiceAccount` 使用指定任务和输入，并登记批准的 `task_revision`。修改定义时同事务推进 `task.revision`。入队事务锁定并检查对应定义；版本不符则暂停计划，须重新授权后恢复，不自动采用新的 handler 或默认输入。
 - 手动或事件入队可用 `idempotency_key` 去重。写入方应给外部键加调用主体命名空间，重复请求先检查授权和输入是否一致，再返回原 run。计划暂停或归档不再产生新 run，已入队的 run 不被静默删除。

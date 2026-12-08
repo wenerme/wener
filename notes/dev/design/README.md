@@ -13,9 +13,14 @@ tags:
 :::
 
 - [服务](./service/README.md)
-  - [CRM](./design-crm.md)
+  - [CMS](./cms/README.md)
+  - [CRM](./crm/README.md)
   - [ERP](./erp/README.md) - ERP 建模
+- [Accounting](./accounting/README.md) - 账簿、余额与记账术语。
+- [Auth](./auth/README.md) - 资源访问、服务身份与授权。
+- [Builder](./builder/README.md) - 声明式模型、代码执行和低代码构建。
 - [数据库 Schema 设计](./schema/README.md) - 数据库设计基本原则
+- [Workflow Design](./workflow/README.md) - Durable Workflow、代码与节点图、执行引擎。
 - [QoS](./design-qos.md) - Quality of Service、traffic conditioning、policing、shaping
 - [Quota](./design-quota.md) - 额度、限流、rate limiter
 - Architecture

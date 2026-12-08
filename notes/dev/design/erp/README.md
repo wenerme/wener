@@ -8,9 +8,9 @@ tags:
 :::tip Seealso
 
 - [Design API](../api/README.md)
-- [Design Auth](../design-auth.md)
+- [Design Auth](../auth/README.md)
 - [Design Schema](../design-schema.md)
-- [Design CRM](../design-crm.md)
+- [Design CRM](../crm/README.md)
 - [Design Service](../design-service.md)
 
 :::
