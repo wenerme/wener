@@ -17,22 +17,36 @@ tags:
 
 | SpringBoot     | Release    | Note     |
 | -------------- | ---------- | -------- |
+| SpringBoot 4.2 | 2026-11-19 | Framework 7.1 |
+| SpringBoot 4.1 | 2026-06-10 | Framework 7.0 |
+| SpringBoot 4.0 | 2025-11-20 | Java 17+、Framework 7.0 |
+| SpringBoot 3.5 | 2025-05-22 | Framework 6.2.7 |
+| SpringBoot 3.4 | 2024-11-21 | Framework 6.2.0 |
+| SpringBoot 3.3 | 2024-05-23 | Framework 6.1.8 |
+| SpringBoot 3.2 | 2023-11-23 | Framework 6.1.1 |
+| SpringBoot 3.1 | 2023-05-18 | Framework 6.0.9 |
 | SpringBoot 3.0 | 2022-11-24 | Java 17+ |
-| SpringBoot 2.7 | 2022-05-19 |
-| SpringBoot 2.6 | 2021-11-19 |
-| SpringBoot 2.5 | 2021-05-22 |
-| SpringBoot 2.4 | 2020-11-12 |
-| SpringBoot 2.3 | 2020-05-15 |
-| SpringBoot 2.2 | 2019-10-16 |
-| SpringBoot 2.1 | 2018-10-30 |
-| SpringBoot 2.0 | 2018-03-01 |
+| SpringBoot 2.7 | 2022-05-19 | |
+| SpringBoot 2.6 | 2021-11-19 | |
+| SpringBoot 2.5 | 2021-05-22 | |
+| SpringBoot 2.4 | 2020-11-12 | |
+| SpringBoot 2.3 | 2020-05-15 | |
+| SpringBoot 2.2 | 2019-10-16 | |
+| SpringBoot 2.1 | 2018-10-30 | |
+| SpringBoot 2.0 | 2018-03-01 | |
 
 | Spring Framework     | Release    | Note     |
 | -------------------- | ---------- | -------- |
+| Spring Framework 7.1 | 2026-11-19 | Boot 4.2 基线 |
+| Spring Framework 7.0 | 2025-11-13 | Jakarta EE 11 基线 |
+| Spring Framework 6.2 | 2024-11-14 | Boot 3.4、3.5 基线 |
+| Spring Framework 6.1 | 2023-11-16 | Boot 3.2、3.3 基线 |
 | Spring Framework 6.0 | 2022-11-16 | Java 17+ |
 | Spring Framework 5.0 | 2017-09-28 |          |
 | Spring Framework 4.0 | 2013-12-12 |          |
 
+- [Spring Boot 版本发布索引](https://github.com/spring-projects/spring-boot/releases)
+- [Spring Framework 版本发布索引](https://github.com/spring-projects/spring-framework/releases)
 - https://github.com/spring-projects
 - https://github.com/spring-projects-experimental
 - [org.springframework/spring-core](https://mvnrepository.com/artifact/org.springframework/spring-core)
@@ -40,6 +54,9 @@ tags:
 - [org.springframework.cloud/spring-cloud-starter](https://mvnrepository.com/artifact/org.springframework.cloud/spring-cloud-starter)
 
 ## SpringBoot
+
+- 4.0 拆分自动配置和测试模块。升级时检查 starter、测试依赖及 import。Jackson 3 为默认实现，多数包名从 `com.fasterxml.jackson` 迁到 `tools.jackson`，`jackson-annotations` 例外。[4.0 迁移指南](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide)
+- 正式版记录：[Boot 4.2](https://github.com/spring-projects/spring-boot/releases/tag/v4.2.0)、[Boot 4.1](https://github.com/spring-projects/spring-boot/releases/tag/v4.1.0)、[Framework 7.1](https://github.com/spring-projects/spring-framework/releases/tag/v7.1.0)、[Framework 7.0](https://github.com/spring-projects/spring-framework/releases/tag/v7.0.0)
 
 ### SpringBoot 3.0
 

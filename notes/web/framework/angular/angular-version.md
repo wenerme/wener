@@ -7,6 +7,12 @@ title: Angular Version
 - [CHANGELOG](https://github.com/angular/angular/blob/master/CHANGELOG.md)
 - [Angular Release Schedule](https://github.com/angular/angular/blob/master/docs/RELEASE_SCHEDULE.md)
 
+## 22
+
+- 2026-06-03 发布，当前稳定系列为 22.3，补丁为 [22.3.2](https://github.com/angular/angular/releases/tag/v22.3.2)。
+- v22 起主版本改为年度发布，通常提供 12 个月 Active 和 12 个月 LTS。v21 为 LTS，v20 及更早版本已结束支持。见 [Release Schedule](https://angular.dev/reference/releases)。
+- 升级按主版本逐级执行 `ng update`，先按 [Version Compatibility](https://angular.dev/reference/versions) 核对 Node.js、TypeScript 和 RxJS。
+
 ## Next
 
 - https://update.angular.io/

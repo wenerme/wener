@@ -13,7 +13,7 @@ tags:
 | [Yarn v2](#yarn-v2) |
 | [Yarn v1](#yarn-v1) |
 
-- Node.js >=16.10 corepack
+- Node.js v25 起不再随发行版提供 Corepack，使用 Corepack 的环境需显式安装。[Node.js v25.0.0](https://nodejs.org/en/blog/release/v25.0.0)
 
 :::caution
 
@@ -24,6 +24,9 @@ tags:
 :::
 
 ## Yarn v4
+
+- 稳定版 [4.19.0](https://github.com/yarnpkg/berry/releases/tag/%40yarnpkg/cli/4.19.0)（2026-11-21）。
+- Yarn 4 起要求 Node.js 18+。以 `package.json` 的 `packageManager` 固定 Yarn 版本，并同步调整 CI；从 Classic 升级时可用 `nodeLinker: node-modules` 保持 `node_modules` 布局。[4.0 发布说明](https://yarnpkg.com/blog/release/4.0) · [迁移指南](https://yarnpkg.com/migration/guide)
 
 ## Yarn v3
 

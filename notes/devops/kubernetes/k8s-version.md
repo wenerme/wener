@@ -19,10 +19,11 @@ tags:
 
 | version                            | release    | latest patch | status      | EOL        |
 | ---------------------------------- | ---------- | ------------ | ----------- | ---------- |
-| [Kubernetes 1.36](#kubernetes-136) | 2026-04-22 | 1.36.1       | Active      | 2027-06-28 |
-| [Kubernetes 1.35](#kubernetes-135) | 2025-12-17 | 1.35.5       | Active      | 2027-02-28 |
-| [Kubernetes 1.34](#kubernetes-134) | 2025-08-27 | 1.34.8       | Active      | 2026-10-27 |
-| [Kubernetes 1.33](#kubernetes-133) | 2025-04-23 | 1.33.12      | Maintenance | 2026-06-28 |
+| [Kubernetes 1.37](#kubernetes-137) | 2026-08-26 | 1.37.3       | Active      | 2027-10-28 |
+| [Kubernetes 1.36](#kubernetes-136) | 2026-04-22 | 1.36.7       | Active      | 2027-06-28 |
+| [Kubernetes 1.35](#kubernetes-135) | 2025-12-17 | 1.35.11      | Maintenance | 2027-02-28 |
+| [Kubernetes 1.34](#kubernetes-134) | 2025-08-27 | 1.34.13      | EOL         | 2026-10-27 |
+| [Kubernetes 1.33](#kubernetes-133) | 2025-04-23 | 1.33.13      | EOL         | 2026-06-28 |
 | [Kubernetes 1.32](#kubernetes-132) | 2024-12-11 | 1.32.13      | EOL         | 2026-02-28 |
 | [Kubernetes 1.31](#kubernetes-131) | 2024-08-13 | 1.31.14      | EOL         | 2025-11-11 |
 | [Kubernetes 1.30](#kubernetes-130) | 2024-04-17 | 1.30.14      | EOL         | 2025-07-15 |
@@ -90,6 +91,13 @@ tags:
 [cronjobcontrollerv2]: ./k8s-features.md#CronJobControllerV2
 [ipv6dualstack]: ./k8s-features.md#IPv6DualStack
 [statefulsetautodeletepvc]: ./k8s-features.md#StatefulSetAutoDeletePVC
+
+## Kubernetes 1.37
+
+- [Release](https://github.com/kubernetes/kubernetes/releases/tag/v1.37.0)，[补丁与支持状态](https://kubernetes.io/releases/)
+- `SELinuxMount` GA，默认开启。启用 SELinux 的集群升级前应检查已有工作负载的 [卷标签兼容性](https://kubernetes.io/blog/2026/04/22/breaking-changes-in-selinux-volume-labeling/)。
+- Pod Certificates、ClusterTrustBundle GA。PodCertificateRequest `v1` 移除了 `PKIXPublicKey` 和 `ProofOfPossession`，仍使用这两个字段的客户端需更新。
+- 从较早版本使用 kubeadm 升级时，逐个 minor 升级。升级前核对组件的 version skew 和 [1.37 Changelog](https://github.com/kubernetes/kubernetes/blob/master/CHANGELOG/CHANGELOG-1.37.md)。
 
 ## Kubernetes 1.36
 

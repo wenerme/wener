@@ -24,24 +24,40 @@ tags:
 
 | version      | date       | blog      |
 | ------------ | ---------- | --------- |
+| [NextJS 16]  | 2025-10-22 | [next-16] |
+| [NextJS 15]  | 2024-10-21 | [next-15] |
 | [NextJS 14]  | 2023-10-26 | [next-14] |
 | [NextJS 13]  | 2022-10-26 | [next-13] |
-| [NextJS 12]  | 2021-11-27 | [next-12] |
+| [NextJS 12]  | 2021-10-26 | [next-12] |
 | [NextJS 11]  | 2021-06-16 | [next-11] |
 | [NextJS 10]  | 2020-10-27 | [next-10] |
-| [NextJS 9.5] | 2020-7-28  |
+| [NextJS 9.5] | 2020-07-28 | |
 
+[next-16]: https://nextjs.org/blog/next-16
+[next-15]: https://nextjs.org/blog/next-15
 [next-14]: https://nextjs.org/blog/next-14
 [next-13]: https://nextjs.org/blog/next-13
 [next-12]: https://nextjs.org/blog/next-12
 [next-11]: https://nextjs.org/blog/next-11
 [next-10]: https://nextjs.org/blog/next-10
-[nextjs 14]: #NextJS-14
-[nextjs 13]: #NextJS-13
-[nextjs 12]: #NextJS-12
-[nextjs 11]: #NextJS-11
-[nextjs 10]: #NextJS-10
-[nextjs 9.5]: #NextJS-95
+[nextjs 16]: #nextjs-16
+[nextjs 15]: #nextjs-15
+[nextjs 14]: #nextjs-14
+[nextjs 13]: #nextjs-13
+[nextjs 12]: #nextjs-12
+[nextjs 11]: #nextjs-11
+[nextjs 10]: #nextjs-10
+[nextjs 9.5]: #nextjs-95
+
+## NextJS 16
+
+- [16.5](https://nextjs.org/blog/next-16-5) - 2026-12-02。`use cache: remote` 可跨部署复用缓存，Go Route Handlers 仍为实验功能。
+- Node.js 最低 20.9，Turbopack 成为 `next dev` 和 `next build` 的默认打包器。自定义 Webpack 配置可先用 `--webpack` 保留。
+- `params`、`searchParams`、`cookies()`、`headers()` 和 `draftMode()` 移除了同步兼容入口。`middleware` 约定弃用，新约定为 `proxy`。见 [升级指南](https://nextjs.org/docs/app/guides/upgrading/version-16)。
+
+## NextJS 15
+
+- `fetch` 和 GET Route Handlers 默认不缓存，依赖旧缓存行为时需显式启用。请求 API 开始迁移到异步访问。见 [Next.js 15](https://nextjs.org/blog/next-15)。
 
 ## NextJS 14
 

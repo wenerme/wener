@@ -9,6 +9,9 @@ tags:
 
 # Ubuntu Version
 
+- 26.10 是当前常规版，安全维护至 2027-07。26.04 LTS 的标准安全维护至 2031-05，24.04 LTS 可直接升级到 26.04 LTS。[发布周期](https://ubuntu.com/about/release-cycle)
+- 24.04 LTS 升到 26.04 LTS 时，GA 和 HWE 通用内核都会切换到 7.0。升级前确认第三方内核模块兼容性。[LTS 升级变化](https://documentation.ubuntu.com/release-notes/26.04/summary-for-lts-users/)
+
 - LTS
   - 5 年 支持
   - 2 年 发布
@@ -27,6 +30,7 @@ tags:
 
 | LTS Version                  | Date       | Kernel |
 | ---------------------------- | ---------- | ------ |
+| Ubuntu 26.04 Resolute Raccoon | 2026-04-23 | 7.0    |
 | Ubuntu 24.04                 | 2024-04-25 | 6.8    |
 | Ubuntu 22.04 Jammy Jellyfish | 2022-04-21 | 5.15   |
 | Ubuntu 20.04 Focal Fossa     | 2020-04-23 | 5.4    |

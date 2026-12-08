@@ -8,6 +8,20 @@ tags:
 
 - [Changelogs](https://doc.powerdns.com/authoritative/changelog/index.html)
 
+- [官方软件源与支持状态](https://repo.powerdns.com/)
+
+## Authoritative Server 5.1
+
+- 从 4.9 升级需先核对 5.0 的 LMDB schema 变更。升级到 schema 6 后无法直接回退，先备份数据库。[升级指南](https://doc.powerdns.com/authoritative/upgrading.html)
+
+## Recursor 5.4
+
+- 5.4 支持为 Web 服务配置多个监听地址与 TLS。旧式配置迁到 YAML，仍需沿用旧语法时显式启用 `--enable-old-settings`。[升级指南](https://doc.powerdns.com/recursor/upgrade.html)
+
+## dnsdist 2.1
+
+- 使用 `dnsdist.yml` 时检查配置目录中是否还留有 `dnsdist.lua`，升级后该文件也会被加载。[升级指南](https://www.dnsdist.org/upgrade_guide.html)
+
 ## 4.5
 
 - rrtype CSYNC, NID, L32, L64, LP

@@ -7,10 +7,25 @@ tags:
 
 | version                 | date       |
 | ----------------------- | ---------- |
+| [Citus v14](#citus-v14) | 2026-02-17 |
+| [Citus v13](#citus-v13) | 2025-02-06 |
+| [Citus v12](#citus-v12) | 2023-07-18 |
 | [Citus v11](#citus-v11) | 2022-06-15 |
 | [Citus v10](#citus-v10) | 2021-02-16 |
 
 - https://www.citusdata.com/updates/
+- v12–v14 表项采用官方发布公告日期。[v12](https://www.citusdata.com/blog/2023/07/18/citus-12-schema-based-sharding-for-postgres/) · [v13](https://github.com/citusdata/citus/releases/tag/v13.0.1) · [v14](https://www.citusdata.com/blog/2026/02/17/distribute-postgresql-18-with-citus-14/)
+
+## Citus v14
+
+- v14.0 支持 PostgreSQL 18.1。升级 PostgreSQL 前先确认目标 Citus 包覆盖 coordinator 和 worker。
+- v14.4 保留经 Citus 13.6 的扩展升降级路径，并恢复部分 columnar 扩展脚本。依赖 columnar 的集群应单独验证回滚路径。
+- [v14.0](https://github.com/citusdata/citus/releases/tag/v14.0.0) · [v14.4](https://github.com/citusdata/citus/releases/tag/v14.4.1)
+
+## Citus v13
+
+- v13.0 支持 PostgreSQL 17.2。
+- [v13.0 Release Notes](https://github.com/citusdata/citus/releases/tag/v13.0.1)
 
 ## Citus v12
 

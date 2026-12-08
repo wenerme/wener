@@ -6,13 +6,48 @@ tags:
 
 # Chrome Version
 
+- [Chromium Dash][Chrome 159] 的 Windows、macOS Stable 在 2026-12-02 已记录 `159.0.8154.59`；截至 2026-12-07，Linux Stable 仍为 158。Web 平台变化见 [Chrome Status](https://chromestatus.com/roadmap)。
+- 124 起的 `date` 采用 [Chromium Dash](https://chromiumdash.appspot.com/schedule) 的桌面 Stable 排期，不等同于各平台首次推送日期。123 及以前为精选记录。
+
 | version                   | date       | notes                                             |
 | ------------------------- | ---------- | ------------------------------------------------- |
-| [Chrome 131](#chrome-131) |            | Direct Sockets API                                |
-| [Chrome 130](#chrome-130) | 2024-10-09 |
-| [Chrome 125](#chrome-125) | 2024-05-08 | css anchor                                        |
-| [Chrome 123](#chrome-123) |            | WebSocketStream                                   |
-| [Chrome 123](#chrome-123) |            | css field-sizing                                  |
+| [Chrome 159]             | 2026-12-08 | Windows、macOS 已提前推送 |
+| Chrome 158               | 2026-11-17 | |
+| Chrome 157               | 2026-11-03 | |
+| Chrome 156               | 2026-10-20 | |
+| Chrome 155               | 2026-10-06 | |
+| Chrome 154               | 2026-09-22 | |
+| Chrome 153               | 2026-09-08 | |
+| Chrome 152               | 2026-08-25 | |
+| Chrome 151               | 2026-07-28 | |
+| Chrome 150               | 2026-06-30 | |
+| Chrome 149               | 2026-06-02 | |
+| Chrome 148               | 2026-05-05 | |
+| Chrome 147               | 2026-04-07 | |
+| Chrome 146               | 2026-03-10 | |
+| [Chrome 145](#chrome-145) | 2026-02-10 | Remote Debugging |
+| Chrome 144               | 2026-01-13 | |
+| Chrome 143               | 2025-12-02 | |
+| Chrome 142               | 2025-10-28 | |
+| Chrome 141               | 2025-09-30 | |
+| Chrome 140               | 2025-09-02 | |
+| Chrome 139               | 2025-08-05 | |
+| Chrome 138               | 2025-06-24 | |
+| [Chrome 137](#chrome-137) | 2025-05-27 | CSS `if()`、`reading-flow` |
+| [Chrome 136](#chrome-136) | 2025-04-29 | Explicit Compile Hints、WebRTC HEVC |
+| [Chrome 135](#chrome-135) | 2025-04-01 | `Float16Array` |
+| [Chrome 134](#chrome-134) | 2025-03-04 | 自定义 `<select>` |
+| [Chrome 133](#chrome-133) | 2025-02-04 | 多个 import maps |
+| [Chrome 132](#chrome-132) | 2025-01-14 | `anchor-size()` 可用于 inset 和 margin |
+| [Chrome 131](#chrome-131) | 2024-11-12 | Direct Sockets API                                |
+| [Chrome 130](#chrome-130) | 2024-10-15 | |
+| [Chrome 129](#chrome-129) | 2024-09-17 | |
+| [Chrome 128](#chrome-128) | 2024-08-20 | |
+| [Chrome 127](#chrome-127) | 2024-07-23 | |
+| Chrome 126               | 2024-06-11 | |
+| [Chrome 125](#chrome-125) | 2024-05-14 | css anchor                                        |
+| [Chrome 124](#chrome-124) | 2024-04-16 | |
+| [Chrome 123](#chrome-123) |            | WebSocketStream、css field-sizing                 |
 | [Chrome 122](#chrome-122) |            | zstd                                              |
 | [Chrome 121](#chrome-121) |            | EditContext                                       |
 | [Chrome 120](#chrome-120) | 2023-12-29 |                                                   |
@@ -26,41 +61,42 @@ tags:
 | [Chrome 112](#chrome-112) |            |                                                   |
 | [Chrome 111](#chrome-111) |            |                                                   |
 | [Chrome 110](#chrome-110) |            | `<popup>`                                         |
-| [Chrome 109](#chrome-109) |
-| [Chrome 108](#chrome-108) |
-| [Chrome 107](#chrome-107) |
-| [Chrome 106](#chrome-106) |
+| [Chrome 109](#chrome-109) |            | |
+| [Chrome 108](#chrome-108) |            | |
+| [Chrome 107](#chrome-107) |            | |
+| [Chrome 106](#chrome-106) |            | |
 | [Chrome 105](#chrome-105) | 2022-08-30 | Container Query, :has, import.meta.resolve, HEVC  |
-| [Chrome 104](#chrome-104) |            |
+| [Chrome 104](#chrome-104) |            | |
 | [Chrome 103](#chrome-103) |            | Local Font Access                                 |
 | [Chrome 102](#chrome-102) | 2022-05-24 | DNS HTTPS, Navigation                             |
-| [Chrome 101](#chrome-101) |            |
-| [Chrome 100](#chrome-100) | 2022-03-29 |
+| [Chrome 101](#chrome-101) |            | |
+| [Chrome 100](#chrome-100) | 2022-03-29 | |
 | [Chrome 99](#chrome-99)   |            | OPFS, @layer                                      |
-| [Chrome 98](#chrome-98)   |
-| [Chrome 97](#chrome-97)   |
-| [Chrome 96](#chrome-96)   |
-| [Chrome 95](#chrome-95)   | 2021-09-20 |
-| [Chrome 94](#chrome-94)   |
-| [Chrome 93](#chrome-93)   |
-| [Chrome 92](#chrome-92)   |
-| [Chrome 91](#chrome-91)   |
-| [Chrome 90](#chrome-90)   | 2021-02-28 |
-| [Chrome 89](#chrome-89)   |            |
-| [Chrome 88](#chrome-88)   |            |
-| [Chrome 87](#chrome-87)   |            |
+| [Chrome 98](#chrome-98)   |            | |
+| [Chrome 97](#chrome-97)   |            | |
+| [Chrome 96](#chrome-96)   |            | |
+| [Chrome 95](#chrome-95)   | 2021-09-20 | |
+| [Chrome 94](#chrome-94)   |            | |
+| [Chrome 93](#chrome-93)   |            | |
+| [Chrome 92](#chrome-92)   |            | |
+| [Chrome 91](#chrome-91)   |            | |
+| [Chrome 90](#chrome-90)   | 2021-02-28 | |
+| [Chrome 89](#chrome-89)   |            | |
+| [Chrome 88](#chrome-88)   |            | |
+| [Chrome 87](#chrome-87)   |            | |
 | [Chrome 86](#chrome-86)   | 2020-10-06 | File System Access API                            |
-| [Chrome 86](#chrome-86)   |            |
-| [Chrome 85](#chrome-85)   |            |
-| [Chrome 84](#chrome-84)   |            |
-| [Chrome 83](#chrome-83)   |            |
-| [Chrome 81](#chrome-81)   |            |
-| [Chrome 80](#chrome-80)   | 2019-12-05 |
-| [Chrome 70](#chrome-70)   | 2018-08-29 | AV1                                               |
-| [Chrome 60](#chrome-60)   | 2017-05-23 |
-| [Chrome 49](#chrome-49)   | 2016-03-02 | last Windows XP, Vista; Mac OS X 10.6, 10.7, 10.8 |
-| [Chrome 28](#chrome-28)   | 2013-07-09 | Blink                                             |
-| Chrome 1                  | 2008-12-11 |
+| [Chrome 85](#chrome-85)   |            | |
+| [Chrome 84](#chrome-84)   |            | |
+| [Chrome 83](#chrome-83)   |            | |
+| [Chrome 81](#chrome-81)   |            | |
+| [Chrome 80](#chrome-80)   | 2019-12-05 | |
+| Chrome 70                | 2018-08-29 | AV1                                               |
+| Chrome 60                | 2017-05-23 | |
+| Chrome 49                | 2016-03-02 | last Windows XP, Vista; Mac OS X 10.6, 10.7, 10.8 |
+| Chrome 28                | 2013-07-09 | Blink                                             |
+| Chrome 1                 | 2008-12-11 | |
+
+[Chrome 159]: https://chromiumdash.appspot.com/releases?channel=Stable
 
 - 基本一年 8-10 个版本, 大约 30 天一个版本
 - https://chromestatus.com/features

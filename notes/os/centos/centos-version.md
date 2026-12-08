@@ -5,6 +5,11 @@ tags:
 
 # CentOS 版本
 
+## CentOS Stream
+
+- Stream 10 维护至 2030-05-31，Stream 9 维护至 2027-05-31。[官方生命周期](https://www.centos.org/download/)
+- Stream 持续交付同代 RHEL 后续更新的上游内容。CentOS Linux 是 RHEL 的下游重建版，8 已于 2021-12-31 EOL，7 已于 2024-06-30 EOL。[发行模式与 EOL](https://www.centos.org/cl-vs-cs/)
+
 ## CentOS 8
 
 - 内核 4.18+

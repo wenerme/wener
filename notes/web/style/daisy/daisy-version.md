@@ -7,6 +7,11 @@ tags:
 
 - https://daisyui.com/docs/changelog/
 
+## DaisyUI v5.8
+
+- 稳定版 [5.8.3](https://github.com/saadeghi/daisyui/releases/tag/v5.8.3) - 2026-11-26。
+- 5.8 补齐部分 `prefers-reduced-motion` 处理，`join` 容器可集中设置圆角。5.6 新增 OTP、Megamenu 和支持 HTML popover 的 Modal。见 [Changelog](https://daisyui.com/docs/changelog/)。
+
 ## DaisyUI v5
 
 **Breaking Changes**

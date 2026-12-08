@@ -6,10 +6,35 @@ tags:
 
 # NPM Version
 
+- 2026-12-07 `npm@latest` 为 12.2.3。[npm Registry dist-tags](https://registry.npmjs.org/-/package/npm/dist-tags)
+
 | version           | date |
 | ----------------- | ---- |
-| [NPM v8](#npm-v8) |
-| [NPM v7](#npm-v7) |
+| [NPM v12](#npm-v12) | 2026-07-08 |
+| [NPM v11](#npm-v11) | 2024-12-16 |
+| [NPM v10](#npm-v10) | 2023-08-31 |
+| [NPM v9](#npm-v9) | 2022-10-19 |
+| [NPM v8](#npm-v8) | |
+| [NPM v7](#npm-v7) | |
+
+## NPM v12
+
+- 12.2.3 要求 Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`。升级前检查 CI 镜像中的 Node.js 小版本。[package.json](https://github.com/npm/cli/blob/v12.2.3/package.json)
+- `npm view --json` 始终返回数组。升级前检查 CI 中解析单个对象或标量的脚本。
+- CycloneDX SBOM 采用 `package.json` 中的包名，根组件和别名依赖的 `name`、`bom-ref`、`purl` 可能变化。[v12.0.0](https://github.com/npm/cli/releases/tag/v12.0.0)
+
+## NPM v11
+
+- 发布预发布版本时需显式指定 dist-tag，例如 `npm publish --tag next`。
+- `--ignore-scripts` 覆盖所有生命周期脚本，包括 `prepare`。依赖 `prepare` 生成产物的发布流程需单独安排构建。[v11.0.0](https://github.com/npm/cli/releases/tag/v11.0.0)
+
+## NPM v10
+
+- 10.0.0 要求 Node.js `^18.17.0 || >=20.5.0`。升级前检查 CI 镜像的 Node.js 版本。[package.json](https://github.com/npm/cli/blob/v10.0.0/package.json)
+
+## NPM v9
+
+- 9.0.0 要求 Node.js `^14.17.0 || ^16.13.0 || >=18.0.0`。从 npm 8 升级时需先迁出 Node.js 12。[package.json](https://github.com/npm/cli/blob/v9.0.0/package.json)
 
 ## NPM v8
 

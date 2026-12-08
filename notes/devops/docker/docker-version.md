@@ -20,11 +20,23 @@ tags:
 
 | version       | date       |
 | ------------- | ---------- |
+| [docker 29.0.0](#docker-29) | [2025-11-10](https://docs.docker.com/engine/release-notes/29/#2900) |
+| [docker 28.0.0](#docker-28) | [2025-02-19](https://docs.docker.com/engine/release-notes/28/#2800) |
 | docker 27.0.1 | 2024-06-24 |
 | docker 26.0.0 | 2024-03-20 |
 | docker 25.0.0 | 2024-01-19 |
 | docker 24.0.0 | 2023-05-16 |
 | docker 23.0.0 | 2023-02-01 |
+
+## Docker 29
+
+- 全新安装默认使用 containerd image store。已有主机切换存储后，旧存储中的镜像和容器不会出现在新存储的列表里，迁移前确认如何保留数据。
+- [Engine 29 Release Notes](https://docs.docker.com/engine/release-notes/29/)
+
+## Docker 28
+
+- bridge 网络的防火墙规则有调整。升级前后复测端口发布、直接路由及自定义 `DOCKER-USER` 规则。
+- [Engine 28 Release Notes](https://docs.docker.com/engine/release-notes/28/)
 
 ## Docker 27
 - `docker image push --platform`

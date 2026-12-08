@@ -21,6 +21,7 @@ tags:
 
 | version | date | latest | status / EOL | notes |
 | ------- | ---- | ------ | ------------ | ----- |
+| [HAProxy 3.5](#haproxy-35) | 2026-12-02 | 3.5.0 | stable, 2028-Q1 | HTTP decompression, Early Hints, dynamic backends |
 | [HAProxy 3.4](#haproxy-34) | 2026-06-03 | 3.4.0 | LTS, 2031-Q2 | dynamic backends, QMux, ACME dns-persist-01, OpenTelemetry |
 | [HAProxy 3.3](#haproxy-33) | 2025-11-26 | 3.3.10 | stable, 2027-Q1 | QUIC backend, persistent stats, ACME, Kernel TLS, ECH |
 | [HAProxy 3.2](#haproxy-32) | 2025-05-28 | 3.2.19 | LTS, 2030-Q2 | ACME/SSL management, CPU scalability, QUIC performance |
@@ -40,7 +41,13 @@ tags:
 - 不建议新上 3.1/2.9/2.7/2.5 等已 unmaintained stable branch。
 - 2.4/2.2 等旧 LTS 已到或接近 EOL，应规划迁移。
 - 使用 QUIC/HTTP3、ACME、OpenTelemetry、dynamic backend 等新能力时，优先看 3.4+。
-- 当前开发分支为 3.5-dev，预计进入下一个 stable cycle；生产不要使用 dev 分支。
+- 3.5 为 stable 分支，当前开发分支为 3.6-dev。生产环境请选用稳定分支。[官方分支列表](https://www.haproxy.org/)
+
+## HAProxy 3.5
+
+- 增加 HTTP 解压缩、Early Hints 和动态 backend 能力。
+- 启用解压缩时，复核与其他 HTTP filter 的顺序以及解压后的缓冲区开销。
+- [3.5 changelog](https://www.haproxy.org/download/3.5/src/CHANGELOG)
 
 ## HAProxy 3.4
 

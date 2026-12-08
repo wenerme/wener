@@ -19,7 +19,7 @@ tags:
 
 | ver                | date   | EOL        | macOS                   | Windows                                |
 | ------------------ | ------ | ---------- | ----------------------- | -------------------------------------- |
-| [Go 1.27](#go-127) | 2026-8 |
+| [Go 1.27](#go-127) | 2026-8 | 2027-08    | macOS 13+               |                                        |
 | [Go 1.26](#go-126) | 2026-2 | 2027-02    | macOS 12+               | 移除 32-bit windows/arm                |
 | [Go 1.25](#go-125) | 2025-8 | 2026-08    | macOS 12+               | 最后包含 32-bit windows/arm            |
 | [Go 1.24](#go-124) | 2025-2 | 2026-02-10 | macOS 11+               | 32-bit windows/arm 标记 broken         |
@@ -49,16 +49,16 @@ tags:
 
 ## Go 1.27
 
+- 2026-08-19 正式发布，macOS 最低版本升至 13 Ventura。[Release Notes](https://go.dev/doc/go1.27)
 - 语言
   - 方法支持 generic
   - struct 内部 struct 初始化的字段可以直接写
   - 方法支持类型推导
 - 包
-  - encoding/json/v2
-  - encoding/json/jsontext
-  - crypto/mldsa
-  - uuid
-  - simd
+  - `encoding/json/v2`、`encoding/json/jsontext` 成为正式包。旧 `encoding/json` 默认切到新实现，升级时回归验证依赖的 JSON 行为，可临时用 `GOEXPERIMENT=nojsonv2` 回退。
+  - `crypto/mldsa`
+  - `uuid`
+  - `simd` 仍为实验功能，需 `GOEXPERIMENT=simd`。
 
 ## Go 1.26
 

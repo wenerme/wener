@@ -5,6 +5,9 @@ tags:
 
 # MUSL 版本
 
+- 1.2.6 - March 20, 2026
+  - 修正 `pwrite` 在 `O_APPEND` 文件上的行为。旧内核缺少 `RWF_NOAPPEND` 时会返回错误，依赖此组合的应用应检查错误处理。
+  - 32 位 `qsort` 和 GB18030 `iconv` 用户仍须检查上游公告及发行版补丁覆盖。
 - 1.2.5 - February 29, 2024
   - 增加 loongarch64, riscv32
 - 1.2.4 - May 1, 2023

@@ -6,6 +6,9 @@ tags:
 
 # Linux Releases
 
+- 截至 2026-12-07，[kernel.org](https://www.kernel.org/) 的 mainline 为 7.4-rc6，当前正式 stable 为 7.3.8。
+- 上游 longterm 维护 6.18、6.12、6.6、6.1，5.15 和 5.10 已 EOL。发行版的内核包支持期限以发行版公告为准。
+
 :::tip
 
 - 一般年底的最后一个版本会变成 LTS

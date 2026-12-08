@@ -28,8 +28,8 @@ tags:
 | ES2023  | [ECMAScript 2023](#ecmascript-2023) | 2023 |                              |
 | ES2024  | [ECMAScript 2024](#ecmascript-2024) | 2024 |                              |
 | ES2025  | [ECMAScript 2025](#ecmascript-2025) | 2025 | Stage 4 proposals for 2025   |
-| ES2026  | [ECMAScript 2026](#ecmascript-2026) | 2026 | draft / expected publication |
-| ES.Next | [Next](#next)                       |      | 下一个版本                   |
+| ES2026  | [ECMAScript 2026](#ecmascript-2026) | 2026 | ECMA-262 第 17 版，正式发布  |
+| ES.Next | [Next](#next)                       |      | ECMAScript 2027 草案         |
 
 ## Runtime Target
 
@@ -138,6 +138,7 @@ tags:
 
 ## Next
 
+- TC39 编辑草案当前标为 ECMAScript 2027。以下 Stage 4 提案预计纳入 2027 年度版。[编辑草案](https://tc39.es/ecma262/) · [Finished Proposals](https://github.com/tc39/proposals/blob/main/finished-proposals.md)
 - Temporal - ES2027 expected
   - `Temporal.PlainDate`
   - `Temporal.PlainTime`
@@ -173,7 +174,7 @@ await using conn = await openConnection();
 
 ## ECMAScript 2026
 
-- 当前为 draft / Expected Publication Year 2026；最终以 TC39 finished proposals 和 ECMA-262 发布版本为准。
+- ECMA-262 第 17 版于 2026 年 6 月正式发布。[Ecma 官方标准页](https://ecma-international.org/publications-and-standards/standards/ecma-262/)
 - Upsert
   - `Map.prototype.getOrInsert`
   - `Map.prototype.getOrInsertComputed`

@@ -13,13 +13,15 @@ tags:
   - Node 版本 <-> 模块版本
   - https://github.com/nodejs/Release
 - [发布周期](https://nodejs.org/en/about/releases)
-  - 每 6 个月一个大版本
-  - 偶数版本为 LTS - 支持 30 个月
+  - v26 及以前采用每半年发大版本、偶数版本进入 LTS 的规则。
+  - v27 起每年发布一个大版本，每个大版本都会进入 LTS。v27 当前为 Alpha，正式版排定于 2027-04-22。[官方发布计划](https://github.com/nodejs/Release/blob/main/schedule.json)
+  - 2026-12-07：v26 为 Active LTS，v24 和 v22 为 Maintenance LTS，v25 和 v20 已 EOL。[官方支持状态](https://nodejs.org/en/about/previous-releases)
 - 参考
   - v8 [js/wasm 特性](https://v8.dev/features)
 
 | ver                           | Active LTS | EOL        | v8 ver   |
 | ----------------------------- | ---------- | ---------- | -------- |
+| [Node v26 LTS](#node-v26-lts) | 2026-10-28 | 2029-04-30 | v8 v14.6 |
 | [Node v24 LTS](#node-v24-lts) | 2025-10-28 | 2028-04-30 | v8 v13.6 |
 | [Node v22 LTS](#node-v22-lts) | 2024-10-29 | 2027-04-30 | v8 v12.4 |
 | [Node v20 LTS](#node-v20-lts) | 2023-10-24 | 2026-04-30 | v8 v11.3 |
@@ -62,6 +64,15 @@ tags:
 
 [node:sqlite]: https://nodejs.org/api/sqlite.html
 [node:test]: https://nodejs.org/api/test.html
+
+## Node v26 LTS
+
+- Lithium，已核实的 LTS 版本为 [v26.14.0](https://nodejs.org/en/blog/release/v26.14.0)（2026-11-30）。
+- V8 14.6，默认启用 `Temporal`。Undici 升级至 8.0，升级时回归测试依赖内置 `fetch` 的代码。[v26.0.0](https://nodejs.org/en/blog/release/v26.0.0)
+
+## Node v25
+
+- 已 EOL。自 v25 起 Node.js 停止随发行版分发 Corepack，依赖 `corepack` 的开发环境和 CI 需显式安装。[v25.0.0](https://nodejs.org/en/blog/release/v25.0.0)
 
 ## Node v24 LTS
 

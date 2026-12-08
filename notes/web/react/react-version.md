@@ -47,6 +47,10 @@ tags:
 
 ## React 19
 
+- React 19.3 - 2026-09-09。新增 View Transitions、Fragment Refs、`browser()` 和 Trusted Types 支持。稳定补丁为 19.3.1。见 [React Blog](https://react.dev/blog) 和 [npm registry](https://registry.npmjs.org/react/latest)。
+- React 19.2 - 新增 `<Activity>` 和 `useEffectEvent`。见 [React 19.2](https://react.dev/blog/2025/10/01/react-19-2)。
+- 从 18 升级需启用新版 JSX transform，并将旧的 `ReactDOM.render` 和 `ReactDOM.hydrate` 迁到 `createRoot` 和 `hydrateRoot`。见 [React 19 Upgrade Guide](https://react.dev/blog/2024/04/25/react-19-upgrade-guide)。
+
 - React Compiler
   - 自动 memo
   - ~~React.lazy~~

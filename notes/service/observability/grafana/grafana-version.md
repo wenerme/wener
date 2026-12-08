@@ -10,6 +10,7 @@ title: Grafana Version
 
 | Version         | Release Date |
 | --------------- | ------------ |
+| [Grafana v13.3](#grafana-v133) | 2026-10-27 |
 | [Grafana v13.0] | 2026-04-14   |
 | [Grafana v12.0] | 2025-05-05   |
 | [Grafana v11.0] | 2024-05-14   |
@@ -17,6 +18,11 @@ title: Grafana Version
 | [Grafana v9.0]  | 2022-06-14   |
 | [Grafana v8.0]  | 2021-06-09   |
 | [Grafana v7.0]  | 2020-05-18   |
+
+## Grafana v13.3
+
+- Alerting API 的 `AlertRule`、`RecordingRule` 和 `RuleSequence` 升至 `v1beta1`。使用这些资源的自动化需核对 API 版本。[发布说明](https://github.com/grafana/grafana/releases/tag/v13.3.0)
+- 从旧大版本升级时按 [13.0 升级指南](https://grafana.com/docs/grafana/latest/upgrade-guide/upgrade-v13.0/) 检查 dashboard 和 API 集成。Legacy API 在 13.0 仍可用，官方计划在未来的大版本移除。
 
 ## Grafana v13.0
 

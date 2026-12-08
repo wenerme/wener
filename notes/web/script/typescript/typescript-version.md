@@ -6,14 +6,14 @@ tags:
 
 # TypeScript Version
 
-- 当前 npm `typescript@latest`: 6.0.x
-- TypeScript 7.0 是 Go/native compiler 方向，通过 `@typescript/native-preview` / `tsgo` 预览
+- 2026-12-07 `typescript@latest` 为 7.0.2，7.1 仍在预发布渠道。[npm Registry dist-tags](https://registry.npmjs.org/-/package/typescript/dist-tags)
+- TypeScript 7.0 正式版通过 `typescript` 包提供 Go 原生编译器，正式命令为 `tsc`。
 - TypeScript 6.0 是迁移到 7.0 前的过渡版本，集中调整现代默认值和废弃旧选项
 - TypeScript 5.x 是当前大量项目的稳定基线；Node/ESM、bundler、declaration emit、strictness 相关变化较多
 
 | version                          | date       | notes                                   |
 | -------------------------------- | ---------- | --------------------------------------- |
-| [TypeScript 7.0](#typescript-70) | 2026-03-23 | native-preview / tsgo                   |
+| [TypeScript 7.0](#typescript-70) | 2026-07-08 | Go 原生编译器、`tsc`                    |
 | [TypeScript 6.0](#typescript-60) | 2026-03-23 | 7.0 过渡、现代默认值、旧选项废弃        |
 | [TypeScript 5.9](#typescript-59) | 2025-07-31 | `node20`、`import defer`、tsconfig init |
 | [TypeScript 5.8](#typescript-58) | 2025-02-28 | `node18`、`erasableSyntaxOnly`          |
@@ -33,18 +33,11 @@ tags:
 
 ## TypeScript 7.0
 
-- Beta
-- Go/native compiler 预览，命令为 `tsgo`
-- npm 包：`@typescript/native-preview`
-- 目标
-  - 显著提升 type-check、project references、language service 性能
-  - 支持与 `typescript` 包并行安装，便于对比 `tsc` 与 `tsgo`
-- 使用
+- Go 原生编译器提高类型检查和构建性能，正式包中通过 `tsc` 调用。
 
 ```bash
-npm install -D @typescript/native-preview
-npx tsgo --version
-npx tsgo --project tsconfig.json
+npm install -D typescript@7.0.2
+npx tsc --project tsconfig.json
 ```
 
 - 并行与控制
@@ -53,13 +46,14 @@ npx tsgo --project tsconfig.json
   - 支持 single-threaded mode 便于排障和稳定复现
 - 迁移关注
   - 7.0 不支持 TypeScript 6.0 中已经废弃的旧选项
-  - 先在 6.0 下清理 deprecation，再尝试 `tsgo`
-  - 预览阶段不应直接替代生产 CI 的唯一类型检查器，建议双跑对比
+  - 先用 6.0 清理已废弃选项，再对比 7.0 的诊断和输出。
+  - 依赖旧 JavaScript Compiler API 的工具可暂用 `@typescript/typescript6`，并通过 `tsc6` 与 7.0 的 `tsc` 并行验证。
+  - `esModuleInterop` 和 `allowSyntheticDefaultImports` 不能设为 `false`。
 
 ---
 
-- https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/
-- https://devblogs.microsoft.com/typescript/announcing-typescript-native-previews/
+- https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/
+- https://github.com/microsoft/TypeScript/releases/tag/v7.0.2
 
 ## TypeScript 6.0
 

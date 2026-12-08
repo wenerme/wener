@@ -7,20 +7,35 @@ tags:
 
 | version        | date       |
 | -------------- | ---------- |
-| [ArangoDB 3.9] | 2021-02-15 |
+| [ArangoDB 3.12](#arangodb-312) | 2024-03-27 |
+| [ArangoDB 3.11](#arangodb-311) | 2023-05-30 |
+| [ArangoDB 3.10](#arangodb-310) | 2022-10-04 |
+| [ArangoDB 3.9] | 2022-02-15 |
 | [ArangoDB 3.8] | 2021-07-29 |
-| [ArangoDB 3.7] | 2020-08-27 |
-| [ArangoDB 3.6] | 2020-08-27 |
-| [ArangoDB 3.7] | 2020-08-27 |
+| [ArangoDB 3.7] | 2020-09-16 |
+| [ArangoDB 3.6](https://github.com/arangodb/arangodb/releases/tag/v3.6.0) | 2020-01 |
 
 [arangodb 3.9]: #arangodb-39
 [arangodb 3.8]: #arangodb-38
 [arangodb 3.7]: #arangodb-37
-[arangodb 3.6]: #arangodb-36
-[arangodb 3.7]: #arangodb-37
 
-- [Release Notes](https://www.arangodb.com/docs/stable/release-notes.html)
+- 3.7–3.12 采用官方 GA 公告日期，不采用源码 `CHANGELOG` 中早于 GA 的日期。[3.7–3.11 支持公告](https://arango.ai/arangodb-product-support-end-of-life-announcements/) · [3.12 发布公告](https://arango.ai/blog/arangodb-3-12-performance-for-all-your-data-models/)。3.6 按[官方回顾](https://arangodb.com/2020/02/alpha-1-arangodb-3-7/)只列到月。
+- [Release Notes](https://docs.arangodb.com/3.12/release-notes/)
 - ArangoML
+
+## ArangoDB 3.12
+
+- 源代码许可证从 Apache 2.0 改为 BUSL-1.1，升级前核对生产用途和再分发条款。
+- 使用 vector index 时单独规划回滚。3.12.9 起创建的索引无法回退到 3.12.8 或更早的 3.12 版本，3.12.10 又引入了新索引格式。
+- [Incompatible changes](https://docs.arangodb.com/3.12/release-notes/version-3.12/incompatible-changes-in-3-12/)
+
+## ArangoDB 3.11
+
+- Enterprise Edition 的 ArangoSearch 支持列缓存。[What's new](https://docs.arangodb.com/3.12/release-notes/version-3.11/whats-new-in-3-11/)
+
+## ArangoDB 3.10
+
+- 新增原生 ARM 支持。[What's new](https://docs.arangodb.com/3.12/release-notes/version-3.10/whats-new-in-3-10/)
 
 ## ArangoDB 3.9
 

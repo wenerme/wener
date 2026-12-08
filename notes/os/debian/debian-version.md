@@ -27,6 +27,9 @@ tags:
 
 ## Debian 13 Trixie
 
+- [13.8](https://www.debian.org/releases/)（2026-11-21）是当前 stable 的点版本。Debian 12 Bookworm 已进入 LTS，Debian 14 Forky 仍为 testing。
+- 从 Bookworm 远程升级前先更新 OpenSSH，并准备备用登录途径。单独挂载的 `/boot` 建议至少 768 MB，预留约 300 MB。[升级注意](https://www.debian.org/releases/trixie/release-notes/issues.en.html)
+
 - Linux 6.12
 - 64 bit RISC-V
 - ~~mipsel~~

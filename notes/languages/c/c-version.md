@@ -48,6 +48,7 @@ cc -std=gnu23 -Wall -Wextra -O2 main.c -o main
 ## C2Y
 
 - C2Y 是 C23 之后标准修订的开发代号，特性和最终版本仍在演进。
+- WG14 项目状态页列出的工作草案为 N3998（2026-10-25）。[WG14 Project Status](https://open-std.org/JTC1/SC22/WG14/www/projects.html)
 - GCC 使用 `-std=c2y` 或 `-std=gnu2y` 提供实验性、不完整支持；编译器之间的选项名和支持范围可能不同。
 - 生产代码不应依赖尚未进入已发布标准的 C2Y 特性，除非已经锁定工具链并准备兼容性回退方案。
 

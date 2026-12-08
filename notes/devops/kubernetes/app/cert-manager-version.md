@@ -6,6 +6,11 @@ tags:
 
 # cert-manager version
 
+## 1.21
+
+- [v1.21.3](https://github.com/cert-manager/cert-manager/releases/tag/v1.21.3) - 2026-10-23，包含 Go 安全修复。
+- 从 1.20 升级时，Helm chart 不再默认授权 controller 为自身 ServiceAccount 创建 token。如果 `serviceAccountRef.name` 指向该账号，需自行授予 `serviceaccounts/token: create` 或改用专用 ServiceAccount。[升级说明](https://cert-manager.io/docs/releases/upgrading/upgrading-1.20-1.21/)
+
 ## 1.5
 
 - 支持 kubernetes 1.22 - 该版本移除了 kube 移除的资源

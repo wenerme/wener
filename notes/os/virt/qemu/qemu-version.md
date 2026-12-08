@@ -8,16 +8,57 @@ tags:
 
 | ver                     | date       |
 | ----------------------- | ---------- |
-| [Qemu 7.0](#qemu-70)    | 2020-04-30 |
-| [Qemu 6.0](#qemu-60)    | 2020-04-30 |
+| [Qemu 11.1](#qemu-111)  | 2026-08-11 |
+| [Qemu 11.0]            | 2026-04-22 |
+| [Qemu 10.2]            | 2025-12-24 |
+| [Qemu 10.1]            | 2025-08-26 |
+| [Qemu 10.0]            | 2025-04-23 |
+| [Qemu 9.2]             | 2024-12-11 |
+| [Qemu 9.1]             | 2024-09-03 |
+| [Qemu 9.0]             | 2024-04-23 |
+| [Qemu 8.2]             | 2023-12-20 |
+| [Qemu 8.1]             | 2023-08-22 |
+| [Qemu 8.0]             | 2023-04-20 |
+| [Qemu 7.2]             | 2022-12-14 |
+| [Qemu 7.1]             | 2022-08-30 |
+| [Qemu 7.0](#qemu-70)    | [2022-04-19](https://www.qemu.org/2022/04/19/qemu-7-0-0/) |
+| [Qemu 6.2]             | 2021-12-14 |
+| [Qemu 6.1]             | 2021-08-24 |
+| [Qemu 6.0](#qemu-60)    | [2021-04-30](https://www.qemu.org/2021/04/30/qemu-6-0-0/) |
+| [Qemu 5.2](#qemu-52)    | [2020-12-08](https://www.qemu.org/2020/12/08/qemu-5-2-0/) |
+| [Qemu 5.1](#qemu-51)    | [2020-08-11](https://www.qemu.org/2020/08/11/qemu-5-1-0/) |
 | [Qemu 5.0](#qemu-50)    | 2020-04-29 |
 | [Qemu 4.2.0](#qemu-420) | 2019-12-13 |
+| [Qemu 4.1.0](#qemu-410) | [2019-08-16](https://www.qemu.org/2019/08/16/qemu-4-1-0/) |
 | [Qemu 4.0.0](#qemu-400) | 2019-04-24 |
-| [Qemu 2.1.2](#qemu-212) | 2018-04-24 |
+| [Qemu 3.1.0](#qemu-310) | [2018-12-12](https://www.qemu.org/2018/12/12/qemu-3-1-0/) |
+| [Qemu 3.0.0](#qemu-300) | [2018-08-15](https://www.qemu.org/2018/08/15/qemu-3-0-0/) |
+| [Qemu 2.12](#qemu-212)  | [2018-04-24](https://lists.nongnu.org/archive/html/qemu-devel/2018-04/msg04089.html) |
 
+[Qemu 11.0]: https://www.qemu.org/2026/04/22/qemu-11-0-0/
+[Qemu 10.2]: https://www.qemu.org/2025/12/24/qemu-10-2-0/
+[Qemu 10.1]: https://www.qemu.org/2025/08/26/qemu-10-1-0/
+[Qemu 10.0]: https://www.qemu.org/2025/04/23/qemu-10-0-0/
+[Qemu 9.2]: https://www.qemu.org/2024/12/11/qemu-9-2-0/
+[Qemu 9.1]: https://www.qemu.org/2024/09/03/qemu-9-1-0/
+[Qemu 9.0]: https://www.qemu.org/2024/04/23/qemu-9-0-0/
+[Qemu 8.2]: https://www.qemu.org/2023/12/20/qemu-8-2-0/
+[Qemu 8.1]: https://www.qemu.org/2023/08/22/qemu-8-1-0/
+[Qemu 8.0]: https://www.qemu.org/2023/04/20/qemu-8-0-0/
+[Qemu 7.2]: https://www.qemu.org/2022/12/14/qemu-7-2-0/
+[Qemu 7.1]: https://www.qemu.org/2022/08/30/qemu-7-1-0/
+[Qemu 6.2]: https://www.qemu.org/2021/12/14/qemu-6-2-0/
+[Qemu 6.1]: https://www.qemu.org/2021/08/24/qemu-6-1-0/
+
+- [QEMU 发布公告](https://www.qemu.org/blog/category/releases/index.html)
 - https://wiki.qemu.org/Planning
 - https://wiki.qemu.org/ChangeLog
 - https://github.com/airbus-seclab/qemu_blog
+
+## Qemu 11.1
+
+- 11.1.4（2026-11-28）是当前稳定版。11.2.0-rc3 为候选版。[下载](https://www.qemu.org/download/)
+- 11.1 移除了 RISC-V 的默认 machine。升级前检查启动脚本是否显式指定 `-machine`。[已移除功能](https://www.qemu.org/docs/master/about/removed-features)
 
 ## Qemu 7.0
 

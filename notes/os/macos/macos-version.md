@@ -10,13 +10,14 @@ tags:
 
 - macOS 主版本通常每年 WWDC 公布、秋季正式发布；`softwareupdate --install --all` 适合安装当前可用更新。
 - Apple 近年通常同时维护当前主版本和前两个主版本的安全更新，但支持窗口以 Apple Security Releases 实际列出的条目为准。
-- 截至 Apple Security Releases 当前记录，latest macOS 为 `26.5.1`，同时仍有 Sequoia / Sonoma 安全更新线。
+- 截至 2026-12-07，macOS 27.2.1 已正式发布，27.3 处于 beta。Tahoe 26.7.3 和 Sequoia 15.8.3 同期收到安全更新。[Apple Security Releases](https://support.apple.com/en-us/100100) · [Apple Developer Releases](https://developer.apple.com/news/releases/)
 
 | macOS                 | Name        | Darwin | Released   | Latest / Status      | Safari    | Note                                                                                 |
 | --------------------- | ----------- | ------ | ---------- | -------------------- | --------- | ------------------------------------------------------------------------------------ |
-| [macOS 26](#macos-26) | Tahoe       | 25     | 2025-09-15 | latest 26.5.1        | Safari 26 | 统一到年份式平台版本号；Liquid Glass、Phone app、Spotlight action、Foundation Models |
-| [macOS 15](#macos-15) | Sequoia     | 24     | 2024-09-16 | security line 15.7.x | Safari 18 | iPhone Mirroring、Passwords app、window tiling、Apple Intelligence                   |
-| [macOS 14](#macos-14) | Sonoma      | 23     | 2023-09-26 | security line 14.8.x | Safari 17 | desktop widgets、Game Mode、Safari profiles、web apps                                |
+| macOS 27              | Golden Gate | 26     | 2026-09-14 | latest 27.2.1        | Safari 27 | 仅支持 Apple Silicon |
+| [macOS 26](#macos-26) | Tahoe       | 25     | 2025-09-15 | 26.7.3               | Safari 26 | 统一到年份式平台版本号；Liquid Glass、Phone app、Spotlight action、Foundation Models |
+| [macOS 15](#macos-15) | Sequoia     | 24     | 2024-09-16 | 15.8.3               | Safari 18 | iPhone Mirroring、Passwords app、window tiling、Apple Intelligence                   |
+| [macOS 14](#macos-14) | Sonoma      | 23     | 2023-09-26 | 14.8.9               | Safari 17 | desktop widgets、Game Mode、Safari profiles、web apps                                |
 | [macOS 13](#macos-13) | Ventura     | 22     | 2022-10-24 | EOL / legacy         | Safari 16 | Stage Manager、Continuity Camera、Passkeys、Virtualization.framework UEFI            |
 | macOS 12              | Monterey    | 21     | 2021-10-25 | EOL / legacy         | Safari 15 | Shortcuts、Universal Control、AirPlay to Mac；12.3 移除 `/usr/bin/python`            |
 | macOS 11              | Big Sur     | 20     | 2020-11-12 | EOL / legacy         | Safari 14 | Apple Silicon 过渡、arm64、系统卷签名                                                |
@@ -39,9 +40,10 @@ tags:
 
 | Line                    | 当前用途               | 关注点                                                                                    |
 | ----------------------- | ---------------------- | ----------------------------------------------------------------------------------------- |
-| macOS Tahoe 26          | 新机器与新项目默认目标 | Apple Intelligence / Foundation Models、Liquid Glass 视觉适配、AGL 移除、Rosetta 依赖检查 |
+| macOS Golden Gate 27    | 当前正式主版本         | 升级前检查机型及 Intel 软件依赖。[兼容机型](https://support.apple.com/en-us/127255) |
+| macOS Tahoe 26          | 安全维护线             | Apple Intelligence / Foundation Models、Liquid Glass 视觉适配、AGL 移除、Rosetta 依赖检查 |
 | macOS Sequoia 15        | 仍常见的生产桌面系统   | iPhone Mirroring、Passwords、window tiling、App Group container SIP 权限变化              |
-| macOS Sonoma 14         | 安全维护线             | desktop widgets、Game Mode、Safari profiles；旧机型兼容和企业环境仍常见                   |
+| macOS Sonoma 14         | 旧机型兼容             | desktop widgets、Game Mode、Safari profiles                                              |
 | macOS Ventura 13 及更早 | 仅 legacy / 兼容测试   | 逐步退出安全维护；CI/打包应避免把它作为新功能基线                                         |
 
 ## 命令

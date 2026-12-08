@@ -9,17 +9,21 @@ tags:
 
 | Ver            | Type     | Release    | EOL        |
 | -------------- | -------- | ---------- | ---------- |
+| [Asterisk 24](#asterisk-24) | LTS | 2026-11-05 | 2031-10-15 |
+| [Asterisk 23](#asterisk-23) | Standard | 2025-10-15 | 2027-10-15 |
+| [Asterisk 22](#asterisk-22) | LTS | 2024-10-16 | 2029-10-16 |
+| [Asterisk 21](#asterisk-21) | Standard | 2023-10-18 | 2026-10-18 |
 | [Asterisk 20]  | LTS      | 2022-10-19 | 2027-10-19 |
 | [Asterisk 19]  | Standard | 2021-11-02 | 2023-11-02 |
-| [Asterisk 18]  | LTS      | 2020-10-20 | 2024-10-20 |
+| [Asterisk 18]  | LTS      | 2020-10-20 | 2025-10-20 |
 | [Asterisk 17]  | Standard | 2019-10-28 | 2021-10-28 |
-| [Asterisk 16]  | LTS      | 2018-10-09 | 2022-10-09 |
+| [Asterisk 16]  | LTS      | 2018-10-09 | 2023-10-09 |
 | [Asterisk 15]  | Standard | 2017-10-03 | 2019-10-03 |
 | [Asterisk 14]  | Standard | 2016-09-26 | 2018-09-26 |
-| [Asterisk 13]  | LTS      | 2014-10-24 | 2020-10-24 |
+| [Asterisk 13]  | LTS      | 2014-10-24 | 2021-10-24 |
 | [Asterisk 11]  | LTS      | 2012-10-25 | 2017-10-25 |
 | [Asterisk 1.8] | LTS      | 2010-10-21 | 2015-10-21 |
-| [Asterisk 1.4] | LTS      | 2006-12-23 | 2012-04-21 |
+| [Asterisk 1.4](https://docs.asterisk.org/About-the-Project/Asterisk-Versions/) | LTS | 2006-12-23 | 2012-04-21 |
 
 [asterisk 20]: #asterisk-20
 [asterisk 19]: #asterisk-19
@@ -38,7 +42,7 @@ tags:
 curl -O https://downloads.asterisk.org/pub/telephony/asterisk/asterisk-18-current.tar.gz
 ```
 
-- [Versions](https://wiki.asterisk.org/wiki/display/AST/Asterisk+Versions)
+- [Versions](https://docs.asterisk.org/About-the-Project/Asterisk-Versions/)
 - [CHANGES](https://github.com/asterisk/asterisk/blob/master/CHANGES)
 - [edge/main/x86_64/asterisk](https://pkgs.alpinelinux.org/package/edge/main/x86_64/asterisk)
   - edge 版
@@ -52,7 +56,25 @@ curl -O https://downloads.asterisk.org/pub/telephony/asterisk/asterisk-18-curren
   - 默认只包含 core 模块
   - 16 LTS
 
+## Asterisk 24
+
+- LTS，计划于 2030-10-15 转为仅安全修复。[版本与生命周期](https://docs.asterisk.org/About-the-Project/Asterisk-Versions/) · [发布说明](https://github.com/asterisk/asterisk/releases/tag/24.0.0)
+
+## Asterisk 23
+
+- 拨号计划的 `WaitExten()` 可通过 `d` 选项自定义等待输入时播放的提示音。`TONE_DETECT()` 新增 `e` 选项，达到指定匹配次数后自动停止检测。[23.0.0 发布说明](https://github.com/asterisk/asterisk/releases/tag/23.0.0)
+
+## Asterisk 22
+
+- LTS，计划于 2028-10-16 转为仅安全修复。由 20 迁入时，检查仍用 `chan_sip` 或 `Macro()` 的部署，分别迁到 `chan_pjsip` 和 `Gosub()`。[Asterisk 21 移除项](https://docs.asterisk.org/Asterisk_21_Documentation/WhatsNew/) · [22 发布说明](https://github.com/asterisk/asterisk/releases/tag/22.0.0)
+
+## Asterisk 21
+
+- 移除已弃用的 `chan_sip` 和 `app_macro`。旧部署需将 SIP 配置迁移至 `chan_pjsip`，并将拨号计划的 `Macro()` 改为 `Gosub()`，同时检查 `Dial()` 的 `M^` 选项和队列中的宏调用。[Asterisk 21 变更说明](https://docs.asterisk.org/Asterisk_21_Documentation/WhatsNew/)
+
 ## Asterisk 20
+
+- LTS，自 2026-10-19 起仅安全修复。[版本与生命周期](https://docs.asterisk.org/About-the-Project/Asterisk-Versions/)
 
 ## Asterisk 19
 

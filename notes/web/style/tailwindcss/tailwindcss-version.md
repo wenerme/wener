@@ -5,6 +5,12 @@ tags:
 
 # TailwindCSS Version
 
+## TailwindCSS v4.3
+
+- 稳定版 [4.3.5](https://github.com/tailwindlabs/tailwindcss/releases/tag/v4.3.5) - 2026-11-06。
+- [4.3](https://tailwindcss.com/blog/tailwindcss-v4-3) 新增原生 `scrollbar-*` utilities、更多逻辑属性、`zoom-*`、`tab-*`，CSS 中的 `@variant` 支持组合与叠加。
+- [4.1](https://tailwindcss.com/blog/tailwindcss-v4-1) 新增 `text-shadow-*` 和 `mask-*`。
+
 ## TailwindCSS v4
 
 - 会用新的特性

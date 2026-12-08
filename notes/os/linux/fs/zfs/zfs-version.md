@@ -5,14 +5,16 @@ tags:
 
 # OpenZFS Version
 
+- 日期采用 [OpenZFS Releases](https://github.com/openzfs/zfs/releases) 各分支首个正式版的发布时间（UTC）。
+
 | version          | date       | Linux       | FreeBSD           |
 | ---------------- | ---------- | ----------- | ----------------- |
-| [OpenZFS 2.4]    |
-| [OpenZFS 2.3]    | 2025-01-14 | 4.18 - 6.12 | 13.3, 14.0 - 14.2 |
-| [OpenZFS 2.2]    | 2023-11-13 |
-| [OpenZFS 2.1]    | 2021-07-03 | 3.10+       | 12.2              |
-| [OpenZFS 2.0]    | 2020-10-01 | 3.10+       | 12.2              |
-| [ZfsOnLinux 0.8] | 2019-05-24 | 2.6.32-5.9  |
+| [OpenZFS 2.4](#openzfs-24) | [2025-12-18](https://github.com/openzfs/zfs/releases/tag/zfs-2.4.0) | 4.18–7.3（2.4.5） | 13.3+、14.0+（2.4.5） |
+| [OpenZFS 2.3](#openzfs-23) | 2025-01-14 | 4.18 - 6.12 | 13.3, 14.0 - 14.2 |
+| [OpenZFS 2.2](#openzfs-22) | 2023-10-13 |             |                   |
+| [OpenZFS 2.1](#openzfs-21) | 2021-07-02 | 3.10+       | 12.2              |
+| [OpenZFS 2.0](#openzfs-20) | 2020-11-30 | 3.10+       | 12.2              |
+| [ZfsOnLinux 0.8](#zfsonlinux-08) | 2019-05-23 | 2.6.32-5.9  |                   |
 
 :::tip Roadmap
 
@@ -26,7 +28,7 @@ tags:
 
 ## OpenZFS 2.4
 
-- Linux: 4.18 - 6.17 kernels
+- [2.4.5](https://github.com/openzfs/zfs/releases/tag/zfs-2.4.5)（2026-12-03）支持 Linux 4.18–7.3 及 FreeBSD 13.3+、14.0+。升级内核前核对目标版本的模块兼容范围。
 - Uncached IO - 当 IO 请求不对齐时, fallback to a light-weight uncached IO
 - `zpool scrub -S -E` - Scrub 限定时间范围
 - 优化 deduplication 性能

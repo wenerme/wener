@@ -19,6 +19,11 @@ tags:
 curl -sf https://update.k3s.io/v1-release/channels | yq -r '.data[] | select(.id == "stable") | .latest'
 ```
 
+## 1.37
+
+- [stable channel](https://update.k3s.io/v1-release/channels/stable)：`v1.37.3+k3s1`，内置 Kubernetes `v1.37.3`。
+- 升级时先逐台升级 server，再升级 agent，按 Kubernetes minor 逐级升级。[手动升级](https://docs.k3s.io/upgrades/manual)
+
 ## 1.22
 
 - etcd-member-management

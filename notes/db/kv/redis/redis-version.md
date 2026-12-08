@@ -10,14 +10,33 @@ tags:
 
 | version   | date       |
 | --------- | ---------- |
+| [Redis 8] | 2025-05-01 |
+| [Redis 7.4] | 2024-07-29 |
+| [Redis 7.2] | 2023-08-15 |
 | [Redis 7] | 2022-04-27 |
 | [Redis 6] | 2020-04-30 |
 
+[redis 8]: #redis-8
+[redis 7.4]: #redis-74
+[redis 7.2]: #redis-72
 [redis 7]: #redis-7
 [redis 6]: #redis-6
 
+## Redis 8
+
+- 8.0 起可选 AGPLv3、RSALv2 或 SSPLv1。[Redis 8 GA](https://redis.io/blog/redis-8-ga/)
+- Redis Query Engine 和原 Redis Stack 的扩展数据结构整合到 Redis Open Source。迁移时检查现有模块加载配置、搜索索引和客户端兼容性。
+- 8.12 已 GA。使用 `FT.ALTER` 添加字段时可避免不必要的文档重建索引。
+- [8.0 GA](https://github.com/redis/redis/releases/tag/8.0.0) · [8.12 GA](https://github.com/redis/redis/releases/tag/8.12.0)
+
+## Redis 7.4
+
+- 从 BSD 3-Clause 改为 RSALv2 / SSPLv1 双许可；AGPLv3 是 Redis 8.0 才加入的选项。[Redis 8 GA 回顾](https://redis.io/blog/redis-8-ga/)
+- Hash 支持单个字段设置 TTL，例如 [`HEXPIRE`](https://redis.io/docs/latest/commands/hexpire/)。[7.4.0 发布记录](https://github.com/redis/redis/releases/tag/7.4.0)
+
 ## Redis 7.2
 
+- 7.2.0 使用 BSD 3-Clause。[7.2.0 COPYING](https://github.com/redis/redis/blob/7.2.0/COPYING)
 - RDB 11
   - 不兼容旧版本
 - 命令

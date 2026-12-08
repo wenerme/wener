@@ -6,6 +6,12 @@ title: Lua 版本
 
 - LuaJIT 停留在 5.1
 
+## 5.5
+
+- 2025-12-22 正式发布。5.4 系列已结束发布。[Lua Versions](https://www.lua.org/versions.html)
+- 支持全局变量声明，大数组的内存占用降低。
+- 升级时按手册分别核对 Lua 代码与 C API 的不兼容项，并针对 5.5 重新编译 C 扩展。[Changes](https://www.lua.org/manual/5.5/readme.html#changes) · [Incompatibilities](https://www.lua.org/manual/5.5/manual.html#8)
+
 ## 5.4
 
 - 实现

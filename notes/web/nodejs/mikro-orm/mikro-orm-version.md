@@ -7,6 +7,10 @@ tags:
 
 ## MikroORM v7
 
+- 稳定版 [v7.2.13](https://github.com/mikro-orm/mikro-orm/releases/tag/v7.2.13)（2026-11-27）
+- 原生 ESM，要求 Node.js 22.17+ 和 TypeScript 5.8+。CommonJS 项目通过 `require(esm)` 使用。
+- 迁移时改用支持 ESM 的 TypeScript 模块配置，例如 `module: nodenext`，并将 `mikro-orm-esm` 命令改为 `mikro-orm`。
+- `MikroORM.init` 现在要求传入 options。默认事务传播改为 `REQUIRED`，依赖嵌套事务的代码应显式指定原行为。[v6 → v7 迁移指南](https://mikro-orm.io/docs/upgrading-v6-to-v7)
 - decorator
   - `@mikro-orm/decorators/legacy` - experimentalDecorators: true, reflect-metadata
   - `@mikro-orm/decorators/es` - Stage 3 decorators

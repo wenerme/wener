@@ -13,6 +13,7 @@ tags:
 
 | PostgreSQL      | Release Date |
 | --------------- | ------------ |
+| [PostgreSQL 19] | 2026-11-19   |
 | [PostgreSQL 18] | 2025-09-25   |
 | [PostgreSQL 17] | 2024-09-26   |
 | [PostgreSQL 16] | 2023-09-14   |
@@ -28,6 +29,7 @@ tags:
   - 2020 [ZHEAP: REINVENTED POSTGRESQL STORAGE](https://www.cybertec-postgresql.com/en/zheap-reinvented-postgresql-storage/)
   - 2021 [zheap: What has been done since last time](https://www.cybertec-postgresql.com/en/postgresql-zheap-current-status/)
 
+[postgresql 19]: #postgresql-19
 [postgresql 18]: #postgresql-18
 [postgresql 17]: #postgresql-17
 [postgresql 16]: #postgresql-16
@@ -36,6 +38,27 @@ tags:
 [postgresql 13]: #postgresql-13
 [postgresql 12]: #postgresql-12
 [postgresql 11]: #postgresql-11
+
+## PostgreSQL 19
+
+- 在线整理表 - `REPACK`
+  - 重写表和索引，回收膨胀占用的磁盘空间，可用 `USING INDEX` 按索引顺序整理。
+  - `REPACK (CONCURRENTLY) table_name` 在大部分重写期间允许读写，最后切换时仍需独占锁；要求主键或基于索引的 replica identity。
+- 复制增强
+  - `wal_level = replica` 时，可按需启用逻辑复制，无需重启；通过 `effective_wal_level` 查看实际 WAL 级别。
+  - 支持同步已发布的序列值。序列不会随每次 `nextval()` 持续复制，切换前可用 `ALTER SUBSCRIPTION ... REFRESH SEQUENCES` 重新同步。
+  - `WAIT FOR LSN 'lsn'` 默认等待读副本回放到指定 LSN，可用于写主库后从副本读到自己的写入。
+- 查询性能与计划控制
+  - I/O worker 数量自动伸缩，外键检查加速；`io_workers` 改由 `io_min_workers`、`io_max_workers` 等参数控制。
+  - `pg_plan_advice` 可约束连接顺序、扫描策略等规划器决策；`pg_stash_advice` 可按查询自动应用已有 advice。
+- Autovacuum
+  - 支持并行清理索引，并按评分决定待处理表的优先级；可用 `pg_stat_autovacuum_scores` 查看。
+- 升级关注
+  - JIT 默认关闭，依赖 JIT 的分析查询需重新评估；RADIUS 认证移除，`standard_conforming_strings` 固定开启。
+  - ICU 等非 libc locale provider 下全文搜索与 `pg_trgm` 的字符分类可能变化；受影响的库用 `pg_upgrade` 后应重建相关索引、重算已存储的 `tsvector`。
+- 参考
+  - [PostgreSQL 19 Release Notes](https://www.postgresql.org/docs/19/release-19.html)
+  - [`REPACK`](https://www.postgresql.org/docs/19/sql-repack.html) · [`WAIT`](https://www.postgresql.org/docs/19/sql-wait.html) · [序列同步](https://www.postgresql.org/docs/19/logical-replication-sequences.html)
 
 ## PostgreSQL 18
 

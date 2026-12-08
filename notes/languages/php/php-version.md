@@ -5,19 +5,30 @@ tags:
 
 # PHP Version
 
-- 每个版本支持 2 年，+1 年安全修复
+- 每个版本主动支持 2 年，之后再提供 2 年关键安全修复。
 - 参考
   - https://www.php.net/supported-versions.php
   - https://www.php.net/eol.php
 
-| Version            | date       | active/eol |
+| Version            | date       | active until / EOL |
 | ------------------ | ---------- | ---------- |
-| [PHP 8.4](#php-84) | 2024-11-21 | 2026-12-31 |
-| [PHP 8.3](#php-83) | 2023-11-23 | 2025-12-31 |
-| [PHP 8.2](#php-82) | 2022-12-08 | 2024-12-31 |
+| [PHP 8.6](#php-86) | 2026-11-19 | 2028-12-31 / 2030-12-31 |
+| [PHP 8.5](#php-85) | 2025-11-20 | 2027-12-31 / 2029-12-31 |
+| [PHP 8.4](#php-84) | 2024-11-21 | 2026-12-31 / 2028-12-31 |
+| [PHP 8.3](#php-83) | 2023-11-23 | 2025-12-31 / 2027-12-31 |
+| [PHP 8.2](#php-82) | 2022-12-08 | 2024-12-31 / 2026-12-31 |
 | [PHP 8.1](#php-81) | 2021-11-25 | 2023-11-25 |
 | [PHP 8.0](#php-80) | 2020-11-26 |
 | [PHP 7.4](#php-74) | 2019-11-28 | 2022-11-28 |
+
+## PHP 8.6
+
+- 升级时按 Core 和已启用的扩展检查不兼容变更，尤其是带对象或自定义字符串转换的排序场景。[Migration Guide](https://www.php.net/manual/en/migration86.php) · [Incompatible Changes](https://www.php.net/manual/en/migration86.incompatible.php)
+
+## PHP 8.5
+
+- 新增 pipe operator `|>` 和 URI 扩展。
+- 跨版本应用将 CI 和生产运行时升级后再使用新语法。[Migration Guide](https://www.php.net/manual/en/migration85.php)
 
 ## PHP 8.4
 

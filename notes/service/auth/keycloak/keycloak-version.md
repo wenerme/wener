@@ -8,19 +8,23 @@ tags:
 
 | version       | date       | Notes        |
 | ------------- | ---------- | ------------ |
-| [Keycloak 22] | 2023-07-11 |
-| [Keycloak 21] | 2023-02-23 |
+| [Keycloak 26](#keycloak-26) | 2024-10-04 | Organizations GA |
+| [Keycloak 25](#keycloak-25) | 2024-06-10 | 持久会话预览 |
+| [Keycloak 24](#keycloak-24) | 2024-03-04 | User Profile 正式支持 |
+| [Keycloak 23](#keycloak-23) | 2023-11-23 | Group scalability |
+| [Keycloak 22] | 2023-07-11 | |
+| [Keycloak 21] | 2023-02-23 | |
 | [Keycloak 20] | 2022-11-01 | Quarkus only |
-| [Keycloak 19] | 2022-07-27 |
-| [Keycloak 18] | 2022-04-21 |
+| [Keycloak 19] | 2022-07-27 | |
+| [Keycloak 18] | 2022-04-21 | |
 | [Keycloak 17] | 2022-02-12 | Quarkus      |
-| [Keycloak 16] | 2021-12-17 |
-| [Keycloak 15] | 2021-07-30 |
-| [Keycloak 14] | 2021-06-18 |
-| [Keycloak 13] | 2021-05-06 |
-| [Keycloak 12] | 2020-12-17 |
-| [Keycloak 11] | 2020-07-22 |
-| [Keycloak 10] | 2020-04-29 |
+| [Keycloak 16] | 2021-12-17 | |
+| [Keycloak 15] | 2021-07-30 | |
+| [Keycloak 14] | 2021-06-18 | |
+| [Keycloak 13] | 2021-05-06 | |
+| [Keycloak 12] | 2020-12-17 | |
+| [Keycloak 11] | 2020-07-22 | |
+| [Keycloak 10] | 2020-04-29 | |
 
 :::tip
 
@@ -48,6 +52,24 @@ tags:
 - [Release Notes](https://www.keycloak.org/docs/latest/release_notes/)
 - https://github.com/keycloak/keycloak/releases
 - [keycloak/kc-sig-fapi](https://github.com/keycloak/kc-sig-fapi)
+
+## Keycloak 26
+
+- Organizations 正式支持，部分客户端库开始独立于 Server 发布。[26.0 发布说明](https://github.com/keycloak/keycloak/releases/tag/26.0.0)
+- 26.8 正式支持 stateless multi-cluster 部署。[26.8 发布说明](https://github.com/keycloak/keycloak/releases/tag/26.8.0)
+- 升级到 26 前迁移到 Hostname v2，替换已移除的 `proxy` 选项，并检查反向代理转发头和外部 URL。[迁移指南](https://www.keycloak.org/docs/latest/upgrading/#migration-changes)
+
+## Keycloak 25
+
+- 在线用户及客户端会话可持久化到数据库，25 中为预览且默认关闭，26 起默认启用。Hostname v2 在 25 中默认启用，v1 同期弃用并在 26 移除。[25.0.0](https://www.keycloak.org/2024/06/keycloak-2500-released) · [26.0.0](https://www.keycloak.org/2024/10/keycloak-2600-released)
+
+## Keycloak 24
+
+- User Profile 正式受支持，并支持渐进式补全用户资料。[24.0.0](https://www.keycloak.org/2024/03/keycloak-2400-released)
+
+## Keycloak 23
+
+- 改进大量群组场景的可扩展性。[23.0.0](https://www.keycloak.org/2023/11/keycloak-2300-released)
 
 ## Keycloak 22
 

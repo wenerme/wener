@@ -10,11 +10,63 @@ tags:
   - [Thoughts on Restructuring the Ansible Project](https://www.ansible.com/blog/thoughts-on-restructuring-the-ansible-project)
     - 拆分 ansible 和 ansible-base
 
-| ver               | date       |
-| ----------------- | ---------- |
-| ansible 4.0       | 2021-05-11 |
-| ansible-core 2.11 | 2021-04-27 |
-| ansible 3.0       | 2021-02-09 |
+## 发行时间
+
+- `ansible` 是包含 collections 的社区包，`ansible-core` 是独立发布的执行引擎。版本对应关系见[发布与维护策略](https://docs.ansible.com/ansible/latest/reference_appendices/release_and_maintenance.html)，日期以 PyPI 首个正式制品的上传日（UTC）为准。
+
+### ansible
+
+| ver | date | core |
+| --- | --- | --- |
+| [15.0.0](#ansible-15) | 2026-11-17 | 2.22 |
+| 14.0.0 | 2026-06-02 | 2.21 |
+| 13.0.0 | 2025-11-19 | 2.20 |
+| 12.0.0 | 2025-09-09 | [2.19](#ansible-core-219) |
+| 11.0.0 | 2024-11-19 | 2.18 |
+| 10.0.1 | 2024-06-06 | [2.17](#ansible-core-217) |
+| 9.0.1 | 2023-11-21 | 2.16 |
+| 8.0.0 | 2023-05-30 | 2.15 |
+| 7.0.0 | 2022-11-22 | 2.14 |
+| 6.0.0 | 2022-06-21 | 2.13 |
+| 5.0.1 | 2021-12-02 | 2.12 |
+| [4.0.0](#ansible-40) | 2021-05-18 | [2.11](#ansible-core-211) |
+| [3.0.0](#ansible-30) | 2021-02-18 | [ansible-base 2.10](#ansible-base-210) |
+
+- [Ansible on PyPI](https://pypi.org/project/ansible/#history) · [社区包 Porting Guides](https://docs.ansible.com/ansible/latest/porting_guides/porting_guides.html)
+
+### ansible-core
+
+| ver | date |
+| --- | --- |
+| 2.22 | 2026-11-02 |
+| 2.21 | 2026-05-18 |
+| 2.20 | 2025-11-04 |
+| [2.19](#ansible-core-219) | 2025-07-21 |
+| 2.18 | 2024-11-04 |
+| [2.17](#ansible-core-217) | 2024-05-20 |
+| 2.16 | 2023-11-06 |
+| 2.15 | 2023-05-15 |
+| 2.14 | 2022-11-07 |
+| 2.13 | 2022-05-16 |
+| 2.12 | 2021-11-08 |
+| [2.11](#ansible-core-211) | 2021-04-26 |
+
+- [ansible-core on PyPI](https://pypi.org/project/ansible-core/#history)
+
+## ansible 15
+
+- 基于 ansible-core 2.22。Ansible 15.1 安装包要求控制端 Python 3.13+，升级前检查 CI 和 execution environment 的 Python 版本。
+- 自定义 callback 收到的任务结果已遮盖注册过的 secret。依赖旧 `no_log` 占位符或自行过滤结果的插件需要复测。
+- [Ansible 15 Porting Guide](https://docs.ansible.com/projects/ansible/latest/porting_guides/porting_guide_15.html) · [Ansible 15.1 on PyPI](https://pypi.org/project/ansible/15.1.0/)
+
+## ansible-core 2.19
+
+- 重写 templating，条件表达式默认要求布尔值，多轮模板求值不再受支持。升级前用真实变量重跑 playbook，检查隐式真值判断和动态生成的表达式。
+- [ansible-core 2.19 Porting Guide](https://docs.ansible.com/projects/ansible/latest/porting_guides/porting_guide_core_2.19.html)
+
+## ansible-core 2.17
+
+- 目标节点不再支持 Python 2.7 和 3.6，执行 Python 模块至少需要 3.7。升级到 Ansible 10 或 ansible-core 2.17 时，应先检查被管理节点的解释器版本。[2.17 Porting Guide](https://docs.ansible.com/ansible/latest/porting_guides/porting_guide_core_2.17.html)
 
 ## ansible 4.0
 
@@ -48,7 +100,7 @@ ansible-playbook my_namespace.my_collection.playbook1 -i ./myinventory
 
 ## ansible 3.0
 
-- 基于 ansible-core 2.10
+- 基于 ansible-base 2.10（2.11 起改名为 ansible-core）
 - all-in-one
   - core+[collections](https://github.com/ansible-community/ansible-build-data/blob/main/3/ansible-3.build)
 - 参考

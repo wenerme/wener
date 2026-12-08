@@ -6,6 +6,9 @@ tags:
 
 # AlpineLinux 版本历史
 
+- [3.25.0](https://alpinelinux.org/posts/alpine-3.25.0-released/)（2026-12-03）是当前稳定版。3.24、3.23、3.22 当前仅维护 `main`，`community` 随下一稳定版发布结束常规维护。
+- 升级到 3.25 时用 `apk upgrade --available`。使用 GRUB 的机器升级后需重新运行 `grub-install`，使用 PostgreSQL 16 的机器须先迁移数据库。`linux-lts` 升到 7.3，Raspberry Pi 内核仍为 6.18。
+
 - 发布频率
   - 每年两个版本 - 5 月左右一个，11 月左右一个
   - 每年年底的 Linux 版本一般为 LTS - 因此下半年版本一般也会更新内核版本
@@ -41,22 +44,25 @@ tags:
 
 | version                              | date       | note                                       |
 | ------------------------------------ | ---------- | ------------------------------------------ |
-| [AlpineLinux 3.22](#alpinelinux-322) | 2025-05-30 |
-| [AlpineLinux 3.21](#alpinelinux-321) | 2024-05-22 | nodejs 22.16, go 1.24                      |
-| [AlpineLinux 3.20](#alpinelinux-320) | 2024-12-22 | nodejs 22, go 1.23, php8.4                 |
+| [AlpineLinux 3.25](#alpinelinux-325) | 2026-12-03 | Linux 7.3                                  |
+| [AlpineLinux 3.24](#alpinelinux-324) | 2026-06-09 | Go 1.26, Qt 6.11                           |
+| [AlpineLinux 3.23](#alpinelinux-323) | 2025-12-03 | apk-tools v3, Linux 6.18, PG 18            |
+| [AlpineLinux 3.22](#alpinelinux-322) | 2025-05-30 |                                            |
+| [AlpineLinux 3.21](#alpinelinux-321) | 2024-12-05 | nodejs 22.16, go 1.24                      |
+| [AlpineLinux 3.20](#alpinelinux-320) | 2024-05-22 | nodejs 22, go 1.23, php8.4                 |
 | [AlpineLinux 3.19](#alpinelinux-319) | 2023-12-07 | nodejs 20, go 1.21, php8.3, php8.2, php8.1 |
-| [AlpineLinux 3.18](#alpinelinux-318) | 2023-05-29 | nodejs 18, go 1.20                         |
-| [AlpineLinux 3.17](#alpinelinux-317) | 2022-11-22 |
-| [AlpineLinux 3.16](#alpinelinux-316) | 2022-05-23 |
-| [AlpineLinux 3.15](#alpinelinux-315) | 2021-11-24 |
-| [AlpineLinux 3.14](#alpinelinux-314) | 2021-07-15 |
-| [AlpineLinux 3.13](#alpinelinux-313) | 2020-01-14 |
-| [AlpineLinux 3.12](#alpinelinux-312) | 2020-05-29 |
-| [AlpineLinux 3.11](#alpinelinux-311) | 2019-12-29 |
-| [AlpineLinux 3.10](#alpinelinux-310) | 2019-06-19 |
-| [AlpineLinux 3.9](#alpinelinux-39)   | 2019-01-29 |
-| [AlpineLinux 3.8](#alpinelinux-38)   | 2018-06-26 |
-| [AlpineLinux 3.7](#alpinelinux-37)   | 2017-11-30 |
+| [AlpineLinux 3.18](#alpinelinux-318) | 2023-05-09 | nodejs 18, go 1.20                         |
+| [AlpineLinux 3.17](#alpinelinux-317) | 2022-11-22 |                                            |
+| [AlpineLinux 3.16](#alpinelinux-316) | 2022-05-23 |                                            |
+| [AlpineLinux 3.15](#alpinelinux-315) | 2021-11-24 |                                            |
+| [AlpineLinux 3.14](#alpinelinux-314) | 2021-06-15 |                                            |
+| [AlpineLinux 3.13](#alpinelinux-313) | 2021-01-14 |                                            |
+| [AlpineLinux 3.12](#alpinelinux-312) | 2020-05-29 |                                            |
+| [AlpineLinux 3.11](#alpinelinux-311) | 2019-12-29 |                                            |
+| [AlpineLinux 3.10](#alpinelinux-310) | 2019-06-19 |                                            |
+| [AlpineLinux 3.9](#alpinelinux-39)   | 2019-01-29 |                                            |
+| [AlpineLinux 3.8](#alpinelinux-38)   | 2018-06-26 |                                            |
+| [AlpineLinux 3.7](#alpinelinux-37)   | 2017-11-30 |                                            |
 
 :::caution 版本升级注意事项
 
@@ -76,6 +82,16 @@ tags:
   - https://ariadne.space/
 
 <!-- ❓⭐️🌟🔴🟠🟡🟢🔵🟣⚫️⚪️🟤🔺🔻🔸🔹🔶🔷🔳🔲▪️▫️◾️◽️◼️◻️🟥🟧🟨🟩🟦🟪⬛️⬜️🟫❌⭕️⛔️✅❎ -->
+
+## AlpineLinux 3.25
+
+- `linux-lts` 升至 7.3，Raspberry Pi 内核仍为 6.18。
+- [发布说明](https://alpinelinux.org/posts/alpine-3.25.0-released/)
+
+## AlpineLinux 3.24
+
+- GRUB 2.14、Go 1.26、Qt 6.11。
+- [发布说明](https://alpinelinux.org/posts/alpine-3.24.0-released/)
 
 ## AlpineLinux 3.23
 
@@ -133,7 +149,6 @@ tags:
 - 延后了 /usr 合并
 
 ## AlpineLinux 3.22
-
 
 **升级**
 

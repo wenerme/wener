@@ -23,16 +23,20 @@ tags:
 
 | version                       | date       | Notes           |
 | ----------------------------- | ---------- | --------------- |
+| [Nextcloud 35](#nextcloud-35) | 2026-09-15 | GitHub Release（UTC），官网 Changelog 为 2026-09-16 |
+| [Nextcloud 34](#nextcloud-34) | 2026-06-08 | GitHub Release，官网 Changelog 为 2026-06-09 |
+| [Nextcloud 33](#nextcloud-33) | 2026-02-18 | |
+| [Nextcloud 32](#nextcloud-32) | 2025-09-27 | |
+| [Nextcloud 31](#nextcloud-31) | 2025-02-25 | |
 | [Nextcloud 30](#nextcloud-30) | 2024-09-14 | Nextcloud Hub 9 |
 | [Nextcloud 29](#nextcloud-29) | 2024-04-24 | Nextcloud Hub 8 |
 | [Nextcloud 28](#nextcloud-28) | 2023-12-12 | Nextcloud Hub 7 |
 | [Nextcloud 27](#nextcloud-27) | 2023-06-13 | Nextcloud Hub 6 |
-| [Nextcloud 26](#nextcloud-26) | 2023-03-21 |
-| [Nextcloud 25](#nextcloud-25) | 2022-10-19 |
-| [Nextcloud 24](#nextcloud-24) | 2022-05-03 |
-| [Nextcloud 23](#nextcloud-23) | 2021-11-30 |
-| [Nextcloud 23](#nextcloud-23) | 2022-05-03 |
-| [Nextcloud 22](#nextcloud-22) | 2021-07-06 |
+| [Nextcloud 26](#nextcloud-26) | 2023-03-21 | |
+| [Nextcloud 25](#nextcloud-25) | 2022-10-19 | |
+| [Nextcloud 24](#nextcloud-24) | 2022-05-03 | [Hub 24 公告](https://nextcloud.com/blog/press_releases/pr20220503/) |
+| [Nextcloud 23](#nextcloud-23) | 2021-11-30 | |
+| [Nextcloud 22](#nextcloud-22) | 2021-07-06 | |
 
 ```bash
 # 一次升级一个版本
@@ -41,6 +45,30 @@ echo nextcloud:{25.0.13,26.0.13,27.1.11,28.0.14,29.0.11,30.0.5}-apache | tr ' ' 
 
 docker images -f reference="nextcloud"
 ```
+
+## Nextcloud 35
+
+- PHP 8.2 已停止支持，升级前先核对 PHP 和应用兼容性。[升级说明](https://docs.nextcloud.com/server/35/admin_manual/release_notes/upgrade_to_35.html)
+- 跨大版本时，先更新到当前分支最新维护版，再逐个大版本升级。[发布渠道与升级路径](https://nextcloud.com/release-channels/)
+
+## Nextcloud 34
+
+- PHP 最低 8.2，8.2 已弃用。数据库最低支持版本分别为 MySQL 8.0、MariaDB 10.6 或 PostgreSQL 14。[系统要求](https://docs.nextcloud.com/server/34/admin_manual/installation/system_requirements.html)
+
+## Nextcloud 33
+
+- PHP 最低 8.2，且该版本已弃用。PostgreSQL 13 停止支持，使用该版本的实例升级前需先迁移至 PostgreSQL 14 或更高的受支持版本。[升级说明](https://docs.nextcloud.com/server/33/admin_manual/release_notes/upgrade_to_33.html)
+- MySQL 最低 8.0，MariaDB 最低 10.6。[系统要求](https://docs.nextcloud.com/server/33/admin_manual/installation/system_requirements.html)
+
+## Nextcloud 32
+
+- PHP 8.1 仍受支持但已弃用，推荐 PHP 8.3。使用 S3 对象存储时，升级前检查后端是否兼容新版 AWS SDK 的数据完整性校验。[升级说明](https://docs.nextcloud.com/server/32/admin_manual/release_notes/upgrade_to_32.html)
+- 数据库最低支持版本分别为 MySQL 8.0、MariaDB 10.6 或 PostgreSQL 13。[系统要求](https://docs.nextcloud.com/server/32/admin_manual/installation/system_requirements.html)
+
+## Nextcloud 31
+
+- PHP 8.1 仍受支持但已弃用，推荐 PHP 8.3。使用 MySQL 或 MariaDB 时，升级前检查表的行格式是否为 `DYNAMIC`。[升级说明](https://docs.nextcloud.com/server/31/admin_manual/release_notes/upgrade_to_31.html)
+- 数据库最低支持版本分别为 MySQL 8.0、MariaDB 10.6 或 PostgreSQL 13。[系统要求](https://docs.nextcloud.com/server/31/admin_manual/installation/system_requirements.html)
 
 ## Nextcloud 30
 

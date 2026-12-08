@@ -30,6 +30,11 @@ tags:
   - 动态发现 tool
   - 使用 mcp-cli call server/tool 的方式来调用 tool
 
+## Claude Code 2.1.337
+
+- 2.1 系列升级后，旧 `/agents` 向导已移除。可让 Claude 创建或管理 subagent，也可直接编辑 `.claude/agents/`。
+- [Claude Code Changelog](https://code.claude.com/docs/en/changelog)
+
 ## Claude Code 2.1.32
 
 - CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS 启用实验性 Team

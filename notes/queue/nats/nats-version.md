@@ -14,6 +14,8 @@ tags:
 
 | ver                    | date       | nats.go |
 | ---------------------- | ---------- | ------- |
+| [Nats 2.15](#nats-215) | 2026-09-17 |         |
+| [Nats 2.14](#nats-214) | 2026-04-30 |         |
 | [Nats 2.12](#nats-212) | 2025-09-22 |
 | [Nats 2.11](#nats-211) | 2025-03-20 |
 | [Nats 2.10](#nats-210) | 2023-09-20 |
@@ -39,6 +41,15 @@ tags:
 
 - https://github.com/nats-io/nats-server/releases
 - https://github.com/nats-io/nats-architecture-and-design/tree/main/adr
+
+## Nats 2.15
+
+- JetStream 通过 desired state 协调 stream 和 consumer 的迁移、扩缩容与副本调整。
+- 滚动升级前先到 2.14.7 或更高的 2.14.x。每个 stream 默认最多 1000 个 consumer，升级前检查现有容量需求和 `default_max_consumers`。[升级指南](https://docs.nats.io/release-notes/upgrade-to-2.15)
+
+## Nats 2.14
+
+- JetStream 支持批量 fast-ingest 发布和周期消息调度。升级路径从 2.12.x 到 2.14.x，上游跳过了 2.13。[发布说明](https://github.com/nats-io/nats-server/releases/tag/v2.14.0)
 
 ## Nats 2.12
 
