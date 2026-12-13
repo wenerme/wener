@@ -11,17 +11,17 @@ title: 事件驱动
 
 ## 基本概念
 
-| 概念 | 说明 |
-| --- | --- |
-| Event | 已发生的事实，例如 `OrderCreated`、`MessageSent` |
-| Producer | 事件生产者，只负责发布事件，不关心谁消费 |
-| Consumer | 事件消费者，订阅并处理事件 |
-| Channel | 事件通道，例如 topic、queue、stream、event bus |
+| 概念            | 说明                                                        |
+| --------------- | ----------------------------------------------------------- |
+| Event           | 已发生的事实，例如 `OrderCreated`、`MessageSent`            |
+| Producer        | 事件生产者，只负责发布事件，不关心谁消费                    |
+| Consumer        | 事件消费者，订阅并处理事件                                  |
+| Channel         | 事件通道，例如 topic、queue、stream、event bus              |
 | Broker / Router | 事件路由与分发组件，例如 Kafka、NATS、RabbitMQ、EventBridge |
-| Handler | 事件处理逻辑，通常要求幂等 |
-| Subscription | 订阅关系，决定哪些消费者收到哪些事件 |
-| Offset / Cursor | 消费进度，常见于 event stream |
-| DLQ | Dead Letter Queue，处理失败事件的隔离队列 |
+| Handler         | 事件处理逻辑，通常要求幂等                                  |
+| Subscription    | 订阅关系，决定哪些消费者收到哪些事件                        |
+| Offset / Cursor | 消费进度，常见于 event stream                               |
+| DLQ             | Dead Letter Queue，处理失败事件的隔离队列                   |
 
 :::tip
 
@@ -31,11 +31,11 @@ title: 事件驱动
 
 ## Event vs Command vs Message
 
-| 类型 | 含义 | 方向 | 例子 |
-| --- | --- | --- | --- |
-| Event | 已发生的事实 | 1 对多广播，生产者不指定处理者 | `OrderCreated` |
-| Command | 要求某个组件执行动作 | 通常 1 对 1，有明确处理者 | `ReserveInventory` |
-| Message | 通用消息载体 | 可承载 event 或 command | broker 中的一条记录 |
+| 类型    | 含义                 | 方向                           | 例子                |
+| ------- | -------------------- | ------------------------------ | ------------------- |
+| Event   | 已发生的事实         | 1 对多广播，生产者不指定处理者 | `OrderCreated`      |
+| Command | 要求某个组件执行动作 | 通常 1 对 1，有明确处理者      | `ReserveInventory`  |
+| Message | 通用消息载体         | 可承载 event 或 command        | broker 中的一条记录 |
 
 ## 基本结构
 
@@ -59,35 +59,35 @@ flowchart TD
 
 ## 常见模式
 
-| Pattern | 说明 | 适用场景 |
-| --- | --- | --- |
-| Pub/Sub | 发布到 topic/event bus，多个订阅者都能收到 | 多系统响应同一事件 |
-| Queue / Competing Consumers | 多个消费者实例竞争处理同一消息，每条通常只处理一次 | 后台任务、削峰填谷 |
-| Event Streaming | 事件写入持久化日志，消费者按 offset 读取，可回放 | 审计、同步、流处理、重建状态 |
-| Event Processing | 单个事件触发一个动作 | 发通知、更新缓存 |
-| Stream Processing | 对事件流做窗口、聚合、join、模式识别 | IoT、风控、实时指标 |
-| Event Sourcing | 状态由事件序列推导，事件是事实源 | 审计强、状态可回放的领域 |
-| CQRS | Command 写模型与 Query 读模型分离 | 读写形态差异大、复杂查询 |
-| Saga | 跨服务长事务，由本地事务和补偿动作组成 | 订单、支付、库存等分布式业务流程 |
-| Transactional Outbox | 业务写库和事件发布原子化 | 避免 DB 成功但事件丢失 |
+| Pattern                     | 说明                                               | 适用场景                         |
+| --------------------------- | -------------------------------------------------- | -------------------------------- |
+| Pub/Sub                     | 发布到 topic/event bus，多个订阅者都能收到         | 多系统响应同一事件               |
+| Queue / Competing Consumers | 多个消费者实例竞争处理同一消息，每条通常只处理一次 | 后台任务、削峰填谷               |
+| Event Streaming             | 事件写入持久化日志，消费者按 offset 读取，可回放   | 审计、同步、流处理、重建状态     |
+| Event Processing            | 单个事件触发一个动作                               | 发通知、更新缓存                 |
+| Stream Processing           | 对事件流做窗口、聚合、join、模式识别               | IoT、风控、实时指标              |
+| Event Sourcing              | 状态由事件序列推导，事件是事实源                   | 审计强、状态可回放的领域         |
+| CQRS                        | Command 写模型与 Query 读模型分离                  | 读写形态差异大、复杂查询         |
+| Saga                        | 跨服务长事务，由本地事务和补偿动作组成             | 订单、支付、库存等分布式业务流程 |
+| Transactional Outbox        | 业务写库和事件发布原子化                           | 避免 DB 成功但事件丢失           |
 
 ## Pub/Sub vs Event Stream
 
-| 维度 | Pub/Sub | Event Stream |
-| --- | --- | --- |
-| 存储 | 通常事件投递后不长期保存 | 事件写入持久日志 |
-| 新消费者 | 通常看不到历史事件 | 可从任意 offset 开始消费 |
-| 顺序 | 依赖 broker 和 topic 设计 | 通常分区内有序 |
-| 回放 | 通常不支持或有限 | 支持回放、重处理 |
+| 维度     | Pub/Sub                          | Event Stream                              |
+| -------- | -------------------------------- | ----------------------------------------- |
+| 存储     | 通常事件投递后不长期保存         | 事件写入持久日志                          |
+| 新消费者 | 通常看不到历史事件               | 可从任意 offset 开始消费                  |
+| 顺序     | 依赖 broker 和 topic 设计        | 通常分区内有序                            |
+| 回放     | 通常不支持或有限                 | 支持回放、重处理                          |
 | 典型系统 | SNS、EventBridge、RabbitMQ topic | Kafka、Pulsar、NATS JetStream、Event Hubs |
-| 适合 | 通知、触发、集成 | 审计、同步、流计算、事件溯源 |
+| 适合     | 通知、触发、集成                 | 审计、同步、流计算、事件溯源              |
 
 ## Broker topology vs Mediator topology
 
-| 拓扑 | 说明 | 优点 | 风险 |
-| --- | --- | --- | --- |
-| Broker / Choreography | 组件广播事件，其他组件自行响应 | 解耦强、扩展容易、动态 | 流程分散，排障困难，一致性和补偿复杂 |
-| Mediator / Orchestration | 中心协调者控制流程并发送命令 | 流程清晰、错误处理集中、易恢复 | 协调者可能成为耦合点、瓶颈或单点 |
+| 拓扑                     | 说明                           | 优点                           | 风险                                 |
+| ------------------------ | ------------------------------ | ------------------------------ | ------------------------------------ |
+| Broker / Choreography    | 组件广播事件，其他组件自行响应 | 解耦强、扩展容易、动态         | 流程分散，排障困难，一致性和补偿复杂 |
+| Mediator / Orchestration | 中心协调者控制流程并发送命令   | 流程清晰、错误处理集中、易恢复 | 协调者可能成为耦合点、瓶颈或单点     |
 
 ```mermaid
 flowchart TD
@@ -116,30 +116,30 @@ flowchart TD
 
 ## 事件负载设计
 
-| 方式 | 说明 | 优点 | 缺点 |
-| --- | --- | --- | --- |
-| Fat Event | 事件包含消费者需要的大部分字段 | 消费者无需回查，低延迟 | payload 大，schema 演进复杂，可能复制敏感数据 |
-| Thin Event | 事件只包含 ID 和少量 metadata | 契约稳定，数据源单一 | 消费者需要回查，性能和可用性依赖源服务 |
-| Snapshot Event | 包含某一刻的状态快照 | 适合同步读模型 | 需要处理旧快照覆盖新状态 |
-| Delta Event | 只包含变化字段 | payload 小 | 消费者需要已有状态，乱序时处理复杂 |
+| 方式           | 说明                           | 优点                   | 缺点                                          |
+| -------------- | ------------------------------ | ---------------------- | --------------------------------------------- |
+| Fat Event      | 事件包含消费者需要的大部分字段 | 消费者无需回查，低延迟 | payload 大，schema 演进复杂，可能复制敏感数据 |
+| Thin Event     | 事件只包含 ID 和少量 metadata  | 契约稳定，数据源单一   | 消费者需要回查，性能和可用性依赖源服务        |
+| Snapshot Event | 包含某一刻的状态快照           | 适合同步读模型         | 需要处理旧快照覆盖新状态                      |
+| Delta Event    | 只包含变化字段                 | payload 小             | 消费者需要已有状态，乱序时处理复杂            |
 
 常见字段：
 
-| 字段 | 说明 |
-| --- | --- |
-| `event_id` | 全局唯一 ID，用于幂等和追踪 |
-| `event_type` | 事件类型，例如 `OrderCreated` |
-| `event_version` | schema 版本 |
-| `occurred_at` | 业务发生时间 |
-| `published_at` | 发布时间 |
-| `producer` | 生产者服务 |
-| `aggregate_type` | 聚合类型，例如 `Order` |
-| `aggregate_id` | 聚合 ID |
-| `partition_key` | 分区键，通常影响顺序 |
-| `correlation_id` | 业务链路关联 ID |
-| `causation_id` | 触发当前事件的上游消息 ID |
-| `traceparent` | OpenTelemetry trace context |
-| `payload` | 业务数据 |
+| 字段             | 说明                          |
+| ---------------- | ----------------------------- |
+| `event_id`       | 全局唯一 ID，用于幂等和追踪   |
+| `event_type`     | 事件类型，例如 `OrderCreated` |
+| `event_version`  | schema 版本                   |
+| `occurred_at`    | 业务发生时间                  |
+| `published_at`   | 发布时间                      |
+| `producer`       | 生产者服务                    |
+| `aggregate_type` | 聚合类型，例如 `Order`        |
+| `aggregate_id`   | 聚合 ID                       |
+| `partition_key`  | 分区键，通常影响顺序          |
+| `correlation_id` | 业务链路关联 ID               |
+| `causation_id`   | 触发当前事件的上游消息 ID     |
+| `traceparent`    | OpenTelemetry trace context   |
+| `payload`        | 业务数据                      |
 
 ## 顺序与分区
 
@@ -148,20 +148,20 @@ flowchart TD
 - 分区键常用 `aggregate_id`、`tenant_id`、`conversation_id`、`order_id`。
 - 如果同一聚合事件可能由多个实例发布，要确保序号或版本单调递增。
 
-| 需求 | 设计 |
-| --- | --- |
-| 订单状态流有序 | 用 `order_id` 作为 partition key |
-| 用户事件均衡扩散 | 用 `user_id` hash 分区 |
-| 高吞吐且可乱序 | 使用更细粒度 key 或随机 key |
-| 消费端并行 | 多 partition + consumer group |
+| 需求             | 设计                             |
+| ---------------- | -------------------------------- |
+| 订单状态流有序   | 用 `order_id` 作为 partition key |
+| 用户事件均衡扩散 | 用 `user_id` hash 分区           |
+| 高吞吐且可乱序   | 使用更细粒度 key 或随机 key      |
+| 消费端并行       | 多 partition + consumer group    |
 
 ## 投递语义
 
-| 语义 | 说明 | 实践 |
-| --- | --- | --- |
-| at-most-once | 最多一次，可能丢 | 非关键通知、可容忍丢失的 telemetry |
-| at-least-once | 至少一次，可能重复 | 最常见；消费者必须幂等 |
-| exactly-once | 精确一次 | 通常限制多、成本高；更多是 broker 内部或特定拓扑中的 exactly-once |
+| 语义          | 说明               | 实践                                                              |
+| ------------- | ------------------ | ----------------------------------------------------------------- |
+| at-most-once  | 最多一次，可能丢   | 非关键通知、可容忍丢失的 telemetry                                |
+| at-least-once | 至少一次，可能重复 | 最常见；消费者必须幂等                                            |
+| exactly-once  | 精确一次           | 通常限制多、成本高；更多是 broker 内部或特定拓扑中的 exactly-once |
 
 工程上常追求：
 
@@ -212,10 +212,10 @@ flowchart TD
 
 Saga 用于跨服务长事务：每一步是本地事务，失败时执行补偿动作。
 
-| 类型 | 说明 | 适合 |
-| --- | --- | --- |
-| Choreography Saga | 每个服务发布事件，其他服务响应 | 流程简单、参与者少 |
-| Orchestration Saga | 编排器发 command 并等待结果 | 流程复杂、需要补偿/超时/可观测 |
+| 类型               | 说明                           | 适合                           |
+| ------------------ | ------------------------------ | ------------------------------ |
+| Choreography Saga  | 每个服务发布事件，其他服务响应 | 流程简单、参与者少             |
+| Orchestration Saga | 编排器发 command 并等待结果    | 流程复杂、需要补偿/超时/可观测 |
 
 示例：
 
@@ -238,14 +238,14 @@ Saga 的核心不是“自动回滚”，而是“显式补偿”。例如支付
 
 ## 错误处理
 
-| 机制 | 说明 |
-| --- | --- |
-| Retry | 临时失败重试，注意指数退避和最大次数 |
-| DLQ | 多次失败后进入死信队列，人工或专门流程处理 |
-| Poison Message | 永远处理失败的坏消息，要隔离，避免阻塞队列 |
-| Timeout | Saga 或 command 等待超时后进入补偿或人工状态 |
-| Backpressure | 消费慢时限流、扩容、降级或暂停生产 |
-| Replay | 修复 bug 后重放历史事件，要求 handler 可重入和幂等 |
+| 机制           | 说明                                               |
+| -------------- | -------------------------------------------------- |
+| Retry          | 临时失败重试，注意指数退避和最大次数               |
+| DLQ            | 多次失败后进入死信队列，人工或专门流程处理         |
+| Poison Message | 永远处理失败的坏消息，要隔离，避免阻塞队列         |
+| Timeout        | Saga 或 command 等待超时后进入补偿或人工状态       |
+| Backpressure   | 消费慢时限流、扩容、降级或暂停生产                 |
+| Replay         | 修复 bug 后重放历史事件，要求 handler 可重入和幂等 |
 
 重试注意：
 
@@ -271,14 +271,14 @@ Saga 的核心不是“自动回滚”，而是“显式补偿”。例如支付
 
 EDA 的链路不再是单个同步调用栈，需要显式携带上下文。
 
-| 字段 | 用途 |
-| --- | --- |
-| `trace_id` / `traceparent` | 分布式追踪 |
-| `correlation_id` | 同一业务流程关联 |
-| `causation_id` | 当前事件由哪个事件/命令触发 |
-| `event_id` | 幂等、排障、审计 |
-| `consumer_group` | 消费组定位 |
-| `partition` / `offset` | stream 排障和回放 |
+| 字段                       | 用途                        |
+| -------------------------- | --------------------------- |
+| `trace_id` / `traceparent` | 分布式追踪                  |
+| `correlation_id`           | 同一业务流程关联            |
+| `causation_id`             | 当前事件由哪个事件/命令触发 |
+| `event_id`                 | 幂等、排障、审计            |
+| `consumer_group`           | 消费组定位                  |
+| `partition` / `offset`     | stream 排障和回放           |
 
 常见指标：
 
@@ -390,7 +390,7 @@ EDA 的链路不再是单个同步调用栈，需要显式携带上下文。
 ## 相关
 
 - [Webhook](./design-webhook.md)
-- [IM](./design-im.md)
+- [IM](./im/README.md)
 - [KEDA](../../devops/kubernetes/platform/keda.md)
   - Kubernetes-based Event Driven Autoscaling
 - [Event-driven architecture style](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven)

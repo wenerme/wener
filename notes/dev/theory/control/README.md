@@ -1,10 +1,15 @@
 ---
 title: 控制理论
+tags:
+  - Theory
+  - Control
 ---
 
 # 控制理论
 
-- [Control theory](https://en.wikipedia.org/wiki/Control_theory)
+- [Control theory](https://en.wikipedia.org/wiki/Control_theory) · [Control system](https://en.wikipedia.org/wiki/Control_system)
+  - 案例解析：[Showcase](./showcase.md)
+  - 相关笔记：[控制回路（Control Loop）](./control-loop.md) · [PID 控制器](./pid.md)
   - 基础理论
   - 是一门学科
   - 一个庞大的理论体系，隶属于工程学和数学。

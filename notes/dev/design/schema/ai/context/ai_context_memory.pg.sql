@@ -36,7 +36,8 @@ create table if not exists ai_context_memory
   --region include(state)
   state text not null default 'Active' check (state in ('Active', 'Disabled', 'Archived')),
   --endregion
-  expires_at timestamptz,
+  expires_at           timestamptz,
+  supersedes_memory_id text,
 
   --region include(fields, revision, metadata)
   revision bigint not null default 1,
@@ -55,6 +56,8 @@ create table if not exists ai_context_memory
   foreign key (tid, context_id) references ai_context (tid, id) on delete cascade,
   foreign key (tid, context_id, action_id) references ai_context_action (tid, context_id, id),
   foreign key (tid, context_id, decision_id) references ai_context_decision (tid, context_id, id),
+  foreign key (tid, context_id, supersedes_memory_id) references ai_context_memory (tid, context_id, id) on delete set null (supersedes_memory_id),
+  unique (tid, context_id, id),
   check ((source_type is null) = (source_id is null))
 );
 

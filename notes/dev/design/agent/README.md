@@ -11,7 +11,11 @@ tags:
   - Prompt Template
   - Tools
   - Skills
-  - Context
+  - [Context](./context/README.md)
+    - [Role Modeling](./context/role-modeling.md)
+    - [Workflow Modeling](./context/workflow-modeling.md)
+    - [Meta Agent](./context/meta-agent.md)
+    - [Work Tracking](./context/work-tracking.md)
   - Compact
 - 其他领域
   - e.g. hermes, picoclaw

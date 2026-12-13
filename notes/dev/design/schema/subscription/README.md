@@ -31,7 +31,7 @@ event-subscription.source            event_subscription                         
 | `filter`                      | 结构化文档查询断言（类 MongoDB query，如 `$in`/`$ne`/`$gt`，`{}` 匹配全部） |
 | `decision`                    | 可选自然语言过滤条件（`text`），交由决策模型判定是否命中                  |
 | `decision_status` / `_result` | 决策状态（`Pending`/`Matched`/`Suppressed`/`Error`）与结构化结果摘要 |
-| `result` / `error_*`          | 投递返回摘要（如目标 `commandId` 或 Webhook 状态码/片段）、耗时与错误  |
+| `result` / `error_*`          | 投递返回摘要（如指向目标 Input 或 Command 的 `referenceId`、Webhook 状态码/片段）、耗时与错误 |
 
 ## 典型路由示例
 
@@ -43,22 +43,11 @@ event-subscription.source            event_subscription                         
 
 ## 投递 Payload
 
-模块间通过统一的 CloudEvents 1.0 结构化 JSON 传递事件（`source` + `id` 唯一标识一次发生，`type` 标识事件类型与版本，业务负载放在 `data`），对应 [CloudEvents JSON](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md)：
+模块间通过统一的 CloudEvents 1.0 结构化 JSON 传递事件（`source` + `id` 唯一标识一次发生，`type` 标识事件类型与版本，业务负载放在 `data`），对应 [CloudEvents JSON](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md)。
+
+事件信封 `SubscriptionEvent<T>` 和投递载荷 `SubscriptionDeliveryPayload<T>` 见 [`ISubscriptionService.d.ts`](../../service/ISubscriptionService.d.ts)。
 
 ```ts
-/** CloudEvents 1.0 结构化事件信封 */
-export interface SubscriptionEvent<T extends Record<string, unknown> = Record<string, unknown>> {
-  specversion: '1.0';
-  id: string;
-  source: string; // e.g. urn:channel:chn_1 / urn:service:tickets
-  type: string;   // e.g. channel.message.created.v1 / entity.status.changed.v1
-  time: string;   // RFC 3339 timestamp
-  subject?: string;
-  dataschema?: string;
-  datacontenttype?: 'application/json';
-  data: T;
-}
-
 /** 渠道消息创建事件（type = 'channel.message.created.v1'） */
 export interface ChannelMessageCreatedData {
   channelId: string;
@@ -78,17 +67,6 @@ export interface EntityStatusChangedData {
   revision: number;
   before: { status: string | null };
   after: { status: string | null };
-}
-
-/** 传给 Target 模块的投递载荷（NATS target subject 消息体） */
-export interface SubscriptionDeliveryPayload<T extends Record<string, unknown> = Record<string, unknown>> {
-  deliveryId: string;
-  subscriptionId: string;
-  subscriptionRevision: number;
-  targetType: string;
-  targetId: string;
-  targetOptions: Record<string, unknown>;
-  event: SubscriptionEvent<T>;
 }
 ```
 
@@ -113,4 +91,6 @@ export interface SubscriptionDeliveryPayload<T extends Record<string, unknown> =
 3. **模块投递（`Ready ⇄ Delivering`）**：进入 `Ready` 后通知对应 `target_type` 模块（通过 NATS `event-subscription.target.<target_type>.<target_id>.<event>` 唤醒或由模块按 `target_type` 补偿拉取）。模块原子认领行、签发 `lease_token`、递增 `attempt_count`，完成后校验 token 写 `Delivered` / `Failed`（连同 `duration_ms`、`result` 或 `error_*`）或退回 `Ready` 重试。因 `decision_status` 已固化为 `Matched`，投递重试不会重复调用决策模型。
 4. **模块消费边界与安全**：
    - 创建订阅时校验 `(tid, owner)` 对 `source` 的读权限与对 `target` 的写权限；实际投递前按冻结的 `(tid, owner, target_type, target_id)` 再次鉴权，权限撤销即记 `Failed`。
-   - 各模块使用 `delivery.id` 作下游幂等键：`AgentSession` 写入 `ai_agent_command.idempotency_key`（入队即 `Delivered`）；`Channel` 写入 `channel_command.idempotency_key`（同时由模块检查回环/自发消息防止 `Channel ↔ Channel` 死循环）；`Webhook` 校验登记端点与出站地址策略，POST `application/cloudevents+json` 并携带 `Idempotency-Key: <delivery.id>` 与签名。
+   - `AgentSession`：写入 [Session Inbox](../ai/agent/ai_agent_input.pg.sql)。以 `EventSubscriptionDelivery` 为来源类型，`delivery.id` 为 `source_id` 和 `idempotency_key`。落库后记 `Delivered`，`result.referenceId` 为 `inputId`，不等待 Run；外部 Command 由 Agent 模块按需创建。
+   - `Channel`：用 `delivery.id` 作 `channel_command.idempotency_key`，并检查回环及自发消息。
+   - `Webhook`：校验登记端点与出站地址策略，POST `application/cloudevents+json`，携带 `Idempotency-Key: <delivery.id>` 与签名。

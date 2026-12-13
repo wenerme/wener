@@ -22,9 +22,12 @@ create table if not exists ai_agent_session
 
   channel_chat_id         text        references channel_chat (id),
   channel_thread_id       text,
+  context_id              text, -- optional logical binding to ai_context.id (no FK to keep agent/ independent of context/)
+  role                    text, -- role within a Context, e.g. Primary, Steward, Ops, Cron, Chore, Reviewer, Worker
 
-  --region include(fields, title, description)
+  --region include(fields, title, summary, description)
   title       text not null default '',
+  summary     text,
   description text,
   --endregion
 
@@ -75,3 +78,6 @@ create table if not exists ai_agent_session
   check (runtime_session_id is null or runtime_scope is not null),
   unique (user_id, agent_type, runtime_scope, runtime_session_id)
 );
+
+create index if not exists ai_agent_session_context_idx
+  on ai_agent_session (context_id, updated_at desc) where context_id is not null and deleted_at is null;

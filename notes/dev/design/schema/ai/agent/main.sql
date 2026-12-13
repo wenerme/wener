@@ -2,6 +2,7 @@
 -- atlas:import ai_agent_session.pg.sql
 -- atlas:import ai_agent_run.pg.sql
 -- atlas:import ai_agent_command.pg.sql
+-- atlas:import ai_agent_input.pg.sql
 -- atlas:import ai_agent_message.pg.sql
 -- atlas:import ai_agent_message_part.pg.sql
 -- atlas:import ai_agent_schedule.pg.sql

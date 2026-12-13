@@ -12,6 +12,7 @@ tags:
 | ------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
 | [`ai_agent_template`](./ai_agent_template.pg.sql)                                                             | Agent 配置模板                         |
 | [`ai_agent_session`](./ai_agent_session.pg.sql)                                                               | 会话、运行状态与可选的来源模板         |
+| [`ai_agent_input`](./ai_agent_input.pg.sql)                                                                   | Session Inbox：已受理的待处理输入及消费归属 |
 | [`ai_agent_run`](./ai_agent_run.pg.sql)                                                                       | 一次执行、触发来源、重试关系和用量汇总 |
 | [`ai_agent_message`](./ai_agent_message.pg.sql) / [`ai_agent_message_part`](./ai_agent_message_part.pg.sql)   | 会话消息与分段                         |
 | [`ai_agent_command`](./ai_agent_command.pg.sql)                                                               | 发送给运行中 Agent 实例的命令队列      |
@@ -21,7 +22,7 @@ tags:
 
 ## Agent Session
 
-`ai_agent_session.id` 是 [Agent Service](../../../service/agent.md) 的会话 ID。一个 Session 可以跨多次 Run、进程重启和 Sandbox 重建；服务通过 Adapter 接入各运行器。
+`ai_agent_session.id` 是 [Agent Session Service](../../../service/agent-session.md) 的会话 ID。一个 Session 可以跨多次 Run、进程重启和 Sandbox 重建；服务通过 Adapter 接入各运行器。
 
 | `runtime_mode` | 执行与控制                                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------------------------- |
@@ -45,7 +46,28 @@ tags:
 
 先保留在 `ai/agent/`。这些场景复用的是 Agent 的会话、授权、历史和运行边界；出现需要独立使用这些契约的非 Agent 会话，再考虑抽 `ai_session`。
 
+## Agent Input
+
+```text
+User / Schedule / Subscription Delivery ─▶ ai_agent_input
+  Native   ─▶ 归入 Run ─▶ ai_agent_message.input_id
+  External ─▶ ai_agent_command (Send) ─▶ 运行端确认归入 Run
+```
+
+- [Subscription Delivery](../../subscription/README.md#状态机与重试) 的目标为 `AgentSession` 时，先持久化 Input 并回传 `inputId`。同一 `delivery.id` 重试仍是同一 Input；不同订阅命中的同一个源事件可以各有 Input。`source_type` / `source_id` 记录来源，业务调用者不能伪造。
+- Input 按 `(session_id, submitter_id, idempotency_key)` 去重。`submitter_id` 来自可信上下文，自动来源用稳定的服务身份。`request_sha256` 保存首次受理请求的规范化指纹，包含原正文、投递方式和目标；创建重试对照这一指纹，不使用编辑后的 `content`。`StoreOnly` 的历史写入不入队。
+- `content` 保存待提交的正文或不可变引用，不依赖可编辑的历史。原提交者只能编辑仍为 `Queued`、未过期的手动输入：按 `revision` 条件更新正文并推进版本，不改 ID 或幂等键。编辑、取消与认领按同一行串行化；认领时读取并冻结当前正文。取消写 `Cancelled` 和完成时间，保留记录供幂等重试。
+- `FollowUp` 等待会话空闲再开一轮；`Steer` 只允许注入指定且仍在运行的 `target_run_id`，过期不能送到下一轮。定时器的 `Prompt` 用于 Native 的空闲时触发，忙则 `Skipped`，不排队等下一轮。按 Session 串行选择已到 `available_at` 且未过期的 Input，重新校验会话、权限和目标 Run。
+- Native 在事务内归入同会话 Run，并在平台保存历史时写带 `input_id` 的用户消息。`Consumed` 表示已持久归入 Run；Run 后来失败也不重新消费该 Input。外部转发则先写一条 `Send` Command（从 Input ID 派生派发幂等键）并进入 `Forwarding`，确认实际 Run 后才记 `Consumed`。如果只有命令接收回执或投递结果未知，不能当成已消费，也不重建命令。
+
 ## Agent Message
 
-- `role` 用协议小写值：`system`、`developer`、`user`、`assistant`、`tool`。`developer` 与 `system` 分开保存，见 [OpenAI ChatCompletionDeveloperMessageParam](https://github.com/openai/openai-node/blob/master/src/resources/chat/completions/completions.ts)。不支持该角色的协议由 Adapter 显式处理，不在存储时改写。
+- `role` 用协议小写值，`developer` 与 `system` 分开保存。保留旧版 Chat Completions 的 `function` 结果角色，见 [OpenAI ChatCompletionMessageParam](https://github.com/openai/openai-node/blob/master/src/resources/chat/completions/completions.ts)。目标协议不支持时由 Adapter 显式处理，历史存储不静默改写。
+- `tool_calls[].type = 'function'` 是调用类型，不是消息角色。新工具调用仍属于 `assistant` 消息；独立的工具结果用 `tool`，通过 `tool_call_id` 关联。内部工具由函数实现，也不因此使用旧 `function` 角色。
 - 只需按消息读写时，直接保存 `ai_agent_message.content`，例如 JSON 字符串、数组或对象，不建 Part 行。需要逐段更新、查询工具调用或记录分段状态时，正文用 `ai_agent_message_part`，`content` 留 SQL `NULL`。写入端在两种正文表示中选一种；尚无正文时可都不写。
+
+### Turn 预览
+
+- `last_assistant_message_id` 是用户消息上的可选指针。`U → A1 → A2 → A3` 可以在 `U` 上指向 `A3`，列表按 ID 回读当前选用的最后一条可展示回复，不必逐轮搜索中间消息。
+- 写入端确认目标是同一 Session、同一 Turn 中可展示的 `assistant` 消息后才回填；有 `Steer` 或重新生成时，不能拿 `run_id` 相同或 `sequence` 最大代替这层关系。没有合适回复、历史同步无法确定归属、或不需要预览时留空。
+- 读取时仍按 Session 和消息可见性过滤。目标物理删除时自动清空指针；软删除或切换所选回复时更新或忽略指针。它是读优化，不改变完整历史或 Run 的归属。

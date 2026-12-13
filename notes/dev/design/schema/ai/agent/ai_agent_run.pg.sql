@@ -62,6 +62,8 @@ create table if not exists ai_agent_run
   --region include(meta)
   attributes jsonb not null default '{}'::jsonb,
   properties jsonb not null default '{}'::jsonb,
-  extensions jsonb not null default '{}'::jsonb
+  extensions jsonb not null default '{}'::jsonb,
   --endregion
+
+  unique (session_id, id)
 );

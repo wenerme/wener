@@ -6,7 +6,7 @@ tags:
 
 # Design Channel Service
 
-Channel Service 统一管理渠道接入、会话和消息。业务调用方读写统一模型；Webhook、轮询、长连接、平台鉴权和协议转换由 Adapter 负责。
+Channel Service 统一消息的收发和历史读取，让业务代码不必随上游协议变化。Webhook、轮询、长连接、平台鉴权和协议转换由 Adapter 负责；平台怎样组织会话、支持哪些投递目标，仍以平台能力为准。
 
 ## 术语 {#glossary}
 
@@ -20,9 +20,9 @@ Channel Service 统一管理渠道接入、会话和消息。业务调用方读�
 | Topic        | 话题 |
 | Message      | 消息 |
 
-- Channel - 接入实例，一个账号
-- Conversation / Chat - 一个聊天 - direct, group
-- Session - 一个会话,可能和 chat, conversation 是一样的
+- Channel - 消息接入实例，例如绑定上游账号的渠道，也可以是内置渠道。
+- Conversation / Chat - 收发和读取历史的会话范围，例如私聊或群组。
+- Session - 通用的会话术语，视平台语境可与 Conversation 或 Chat 同义。
 - Thread - 会话中的一串讨论，平台可用独立频道或根消息标识它。
 - Topic - 可寻址的话题分区。部分平台也用 topic 指会话简介。
 
@@ -35,7 +35,9 @@ Channel Service 统一管理渠道接入、会话和消息。业务调用方读�
 | Discord Forum / Media | 每个帖子都是 thread channel。`parent_id` 指向论坛或媒体频道，后续消息发往帖子的 channel ID。                                               | 在帖子内回复某条消息时，`message_reference.message_id` 指向被回复消息。`applied_tags` 是帖子的分类标签。[Threads](https://docs.discord.com/developers/topics/threads) · [Message](https://docs.discord.com/developers/resources/message#message-reference-object)           |
 | Slack                 | `channel` 选会话，`thread_ts` 选根消息。会话的 `topic` 是可编辑的说明文字。                                                                | 同一串回复使用根消息的 `ts`。即使回复的是讨论中某人的发言，单凭 `thread_ts` 也只能定位到根消息。[chat.postMessage](https://docs.slack.dev/reference/methods/chat.postMessage/) · [conversations.setTopic](https://docs.slack.dev/reference/methods/conversations.setTopic/) |
 
-例如向 Telegram 论坛的「发布」话题发一条新通知，只需选中该话题。回复同话题里昨天的公告，投递位置相同，另带公告的消息 ID。统一层需要支持按话题收发和筛选时，可在 `Message`、`SendMessageRequest`、`ListMessageRequest` 增加可选的 `topicId`，由 Adapter 映射上游 ID。`threadId` 和 `replyToMessageId` 各自保留。只有需要列举、改名或关闭话题时，再考虑独立的话题资源。
+Topic 选会话内的投递分区，thread 选讨论串，reply 指向被回复的那条消息。上游可以复用同一个 ID 表示不同关系，统一层仍需保留各自语义。例如向 Telegram 论坛的「发布」话题发新通知，选中话题即可；回复昨天的公告时，投递位置不变，另带公告的消息 ID。
+
+如果需要按话题收发和筛选，可另加可选的 `topicId`，不借用 `threadId` 或 `replyToMessageId`。只有要列举、改名或关闭话题时，才需要考虑独立的话题资源。指定的线程、回复目标必须属于目标会话；Adapter 不支持请求的语义时明确报错，不能改投主会话。
 
 ## 收发
 
@@ -44,61 +46,15 @@ Channel Service 统一管理渠道接入、会话和消息。业务调用方读�
 出站：sendMessage → ChannelCommand + Message → Adapter → 更新投递状态
 ```
 
+发送受理只表示本地已记录消息，返回时可能仍是 `pending`。同一次发送用同一个 `idempotencyKey` 重试。`sent` 只确认上游已接受，不代表消息已送达或已读。
+
 ## ChannelService
 
 调用方使用内部 `channelId`、`conversationId` 和 `messageId`。平台 ID 由 Adapter 映射，凭据和接收器生命周期由管理接口负责。
 
-```ts
-type ChannelRequestOptions = Readonly<{ signal?: AbortSignal }>;
-type PageRequest = { limit?: number; before?: string };
-type Page<T> = { items: readonly T[]; beforeCursor?: string };
+TypeScript 声明：[`IChannelService.d.ts`](./IChannelService.d.ts)。
 
-type Channel = { id: string; platform: string; name?: string };
-type Conversation = { id: string; channelId: string; title?: string };
-
-type MessagePart = { type: 'text'; text: string } | { type: 'image'; attachmentId: string };
-
-type Message = {
-  id: string;
-  conversationId: string;
-  senderId?: string;
-  threadId?: string;
-  replyToMessageId?: string;
-  content: readonly MessagePart[];
-  createdAt: string;
-} & ({ direction: 'inbound' } | { direction: 'outbound'; deliveryStatus: 'pending' | 'sent' | 'failed' });
-
-type GetChannelRequest = { channelId: string };
-type ListConversationRequest = PageRequest & { channelId?: string };
-type GetConversationRequest = { conversationId: string };
-type ListMessageRequest = PageRequest & { conversationId: string; threadId?: string };
-type ListMessageResult = Page<Message> & { streamCursor: string };
-
-type SendMessageRequest = {
-  conversationId: string;
-  threadId?: string;
-  replyToMessageId?: string;
-  content: readonly MessagePart[];
-  idempotencyKey: string;
-};
-
-type SubscribeMessageRequest = { conversationId: string; after?: string };
-type MessageEvent = { type: 'message.created' | 'message.updated'; cursor: string; message: Message };
-
-interface IChannelService {
-  listChannel(options?: ChannelRequestOptions): Promise<readonly Channel[]>;
-  getChannel(input: GetChannelRequest, options?: ChannelRequestOptions): Promise<Channel | undefined>;
-  listConversation(input?: ListConversationRequest, options?: ChannelRequestOptions): Promise<Page<Conversation>>;
-  getConversation(input: GetConversationRequest, options?: ChannelRequestOptions): Promise<Conversation | undefined>;
-  listMessage(input: ListMessageRequest, options?: ChannelRequestOptions): Promise<ListMessageResult>;
-  sendMessage(input: SendMessageRequest, options?: ChannelRequestOptions): Promise<Message>;
-  subscribeMessage(input: SubscribeMessageRequest, options?: ChannelRequestOptions): AsyncIterable<MessageEvent>;
-}
-```
-
-- `beforeCursor` 用于向前翻历史；`streamCursor` 传给 `subscribeMessage.after`，用于接上列表读取后的消息变化。断线后，从最后处理的事件 `cursor` 继续。
-- `sendMessage` 返回已记录的消息，可能仍是 `pending`。用同一 `idempotencyKey` 重试同一次发送；`sent` 只表示上游已接受，不表示送达或已读。
-- 指定的线程、回复目标必须属于目标会话。Adapter 不支持相应能力时明确报错，不降级为向主会话发送。
+历史分页和事件续接是两条不同的进度：`beforeCursor` 用于翻到更早的消息；`streamCursor` 传给 `subscribeMessage.after`，从列表读取的位置接上后续消息变化。事件流断线后用最后已处理的事件 `cursor` 续接，不用历史分页游标。
 
 # 参考
 

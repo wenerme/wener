@@ -7,6 +7,8 @@ tags:
 
 # Model Router
 
+一个模型可以有多个可执行的接入位置。Router 先排除不满足授权和能力约束的位置，再按容量、价格或延迟选择一次尝试的 Route。换接入位置不能改变调用方允许的执行范围。
+
 ```text
 Model Service ──▶ acquire route ──▶ Provider Adapter ──▶ Upstream
                        ▲                  │
@@ -19,77 +21,24 @@ Model Service ──▶ acquire route ──▶ Provider Adapter ──▶ Upstr
 | Provider | 上游供应商及其协议适配。                                                                 |
 | Account  | 供应商侧的调用身份与用量归属，例如项目、采购账号或 BYOK；凭据只由 Adapter 在服务端解析。 |
 | Endpoint | 实际接入点，例如地域、部署或 API base。                                                  |
-| Route    | 一组可执行的 `providerId`、`accountId`、`endpointId`、`api` 和 `upstreamModel`。         |
+| Route    | 一次调用可用的 Provider、Account、Endpoint、协议和上游模型组合。                         |
 
 ## 选路
 
-1. **筛候选**：保留符合模型、协议、模态、上下文与所需参数的 Route，再按调用方授权、地域、数据策略和价格上限过滤。换 Account 或做 fallback 也不能绕过这些约束。
-2. **选并占位**：在可用候选中按优先级、权重、成本、延迟或负载选择，申请本次调用所需的并发和配额。没有合格候选与候选暂时无容量，应返回不同的错误。
-3. **回报实测**：记录真实 Provider / Account / Route、耗时、结果及上游用量。`rpm` / `tpm` 可以是 Account 共享配额，也可以是部署独立限制；当前并发、延迟、错误率与冷却时间是运行数据，不写进 `ai_model.capabilities`。
+1. **筛候选**：模型、协议、模态、上下文和参数要满足请求。账号授权、地域、数据策略和价格上限是硬约束，优先级、权重、预估成本、延迟和负载用于给合格候选排序。
+2. **占位**：为本次尝试预留并发和配额。没有合格 Route 和合格 Route 暂时无容量是两种失败；前者要查约束，后者才可能等待容量。限额可能在 Account 层共享，也可能按部署单独设置。
+3. **回报实测**：以实际使用的 Route 记录耗时、结果和上游用量。并发、延迟、错误率与冷却时间随运行变化，应与模型目录里的静态能力分开。
 
 ## 内部接口
 
-`acquireRoute` 只返回引用和短期额度占用，不暴露密钥或接收完整模型请求体。授权上下文由网关注入；调用方传入的模型名和偏好不等于账户使用权限。
-
-```ts
-type AcquireRouteRequest = {
-  requestId: string;
-  taskId: string;
-  model: string;
-  operation: string;
-  clientApi?: string;
-  inputModalities?: readonly string[];
-  outputModalities?: readonly string[];
-  requiredCapabilities?: readonly string[];
-  requiredParameters?: readonly string[];
-  estimatedInputTokens?: number;
-  maxOutputTokens?: number;
-  deadlineAt?: string;
-  continuationId?: string;
-};
-
-type ModelRouteLease = {
-  leaseId: string;
-  expiresAt: string;
-  route: {
-    id: string;
-    providerId: string;
-    accountId: string;
-    endpointId: string;
-    api: string;
-    upstreamModel: string;
-  };
-};
-
-type ReportRouteAttemptRequest = {
-  leaseId: string;
-  result: 'Success' | 'RateLimited' | 'Unavailable' | 'Rejected' | 'Cancelled' | 'Error';
-  upstreamAcceptance: 'NotAccepted' | 'Accepted' | 'Unknown';
-  clientOutputStarted: boolean;
-  durationMs: number;
-  retryAfterMs?: number;
-  upstreamUsage?: { inputTokens?: number; outputTokens?: number };
-};
-
-type RouteContinuation =
-  | { action: 'Stop' | 'Reconcile' }
-  | { action: 'Retry' | 'Fallback'; continuationId: string; notBeforeAt?: string };
-
-interface IModelRouter {
-  /** 按当前策略选路并预留本次尝试的额度。 */
-  acquireRoute(input: AcquireRouteRequest, options?: { signal?: AbortSignal }): Promise<ModelRouteLease>;
-
-  /** 幂等回报结果并结算占用；重复回报不应重复扣额度。 */
-  reportRouteAttempt(input: ReportRouteAttemptRequest): Promise<RouteContinuation>;
-}
-```
+[`IModelRouter`](./IModelRouter.d.ts) 只需要选路条件和可信授权上下文，不需要完整模型请求体或凭据；实际请求与鉴权由 Adapter 负责。租约只表示短期容量占用，不证明上游已经受理。
 
 ## 重试与回退
 
-- `Retry` 重试同一 Route，`Fallback` 尝试其他允许的 Route。替换用户请求的模型只在策略明确允许时进行。续接标识绑定原请求和授权范围；每次实际尝试分配新的 `taskId`，沿用 `requestId`。[AI Model Schema](../schema/ai/model/README.md)
+- `Retry` 重试同一 Route，`Fallback` 尝试其他允许的 Route。续接标识绑定原请求和授权范围，不默认替换调用方指定的模型。同一个逻辑请求可以产生多次独立尝试，要能分别归因。[AI Model Schema](../schema/ai/model/README.md)
 - 所有尝试共享总 deadline 和次数预算。`429` 按限额范围处理，遵守 `Retry-After`；熔断按实际故障范围隔离，不因单个 Account 失败就下线整个 Provider。无效请求或权限拒绝不靠换账户解决。
-- 流式内容已经发给客户端时，不静默切换 Route。上游已接受异步任务后，查询和取消都回到原 Provider / Account；提交结果未知且可能产生费用时先对账，不能把超时当成未受理。幂等键只能在其上游承诺的范围内复用。
-- Adapter 在完成、取消或失败后归还占用；租约到期是故障兜底，不表示上游已取消。Router 的成功回报不替代 `ai_model_usage` 的供应商成本或客户端用量记录。
+- 已向客户端输出后，不能在原请求中静默地从头重跑，即使沿用同一 Route。尚未输出也不等于上游未受理；已受理的异步任务回到原 Provider / Account 查询或取消。提交结果未知且可能产生费用时先对账，幂等键只能在上游承诺的范围内复用。
+- Adapter 在完成、取消或失败后归还占用；租约到期只释放容量，不表示上游已取消。选路或占用结算成功都不能代替实际的供应商成本和客户端用量记录。
 
 ## 参考
 

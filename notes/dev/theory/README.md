@@ -18,6 +18,20 @@ title: 理论
 - CDD - Component-Driven Development - Component Driven User Interfaces
   https://componentdriven.org
   - https://www.chromatic.com/blog/component-driven-development/
-- [PID 控制器](./pid.md)
-  - Proportional–Integral–Derivative feedback controller
+- [控制理论](./control/README.md) · [控制回路](./control/control-loop.md) · [PID 控制器](./control/pid.md) · [Showcase](./control/showcase.md)
+  - Feedback / OODA / MAPE-K / Reconciliation / PID
 - [复杂度不对称](./complexity-asymmetry.md)
+  - Ashby's Law of Requisite Variety / Lehman's Laws
+- Agent 与组织设计相关理论
+  - [GORE / KAOS](./gore/README.md)（[Showcase](./gore/showcase.md)） - 目标导向需求工程（Goal、Requirement/Expectation、AND/OR 分解、Obstacle、Softgoal）
+  - [Bounded Rationality](./bounded-rationality/README.md)（[Showcase](./bounded-rationality/showcase.md)） - 有限理性、满意化（Satisficing）与注意力净吸收
+  - [Modularity](./modularity/README.md)（[Showcase](./modularity/showcase.md)） - Parnas 模块化、Secret 封装与信息隐藏
+  - [MAS Organization](./mas-organization/README.md)（[Showcase](./mas-organization/showcase.md)） - 多 Agent 组织模型（Gaia / AGR / MOISE+、Safety & Liveness）
+  - [BDI](./bdi/README.md)（[Showcase](./bdi/showcase.md)） - Belief-Desire-Intention、PRS 执行模型与承诺策略
+  - [Coordination Theory](./coordination/README.md)（[Showcase](./coordination/showcase.md)） - 依赖管理、Stigmergy、i\*、Contract Net 与共同意图
+  - [Organization Information Processing](./org-info-processing/README.md)（[Showcase](./org-info-processing/showcase.md)） - Galbraith 组织信息处理观（三层基线与四种调节策略）
+  - [Case-Based Reasoning](./cbr/README.md)（[Showcase](./cbr/showcase.md)） - 4R 案例推理、Swamping 维护与 Pearl 因果阶梯
+  - [Metareasoning](./metareasoning/README.md) - 元推理、计算价值（VOC）、五类元控制实践对照与 Goodhart 防护
+  - [Process Engineering & Tailoring](./process-engineering/README.md) - MIT Process Handbook、SME、Experience Factory、Process Lines 与 WAI/WAD
+  - [Case Management & Process Mining](./case-management/README.md) - CMMN / ACM、流程挖掘一致性诊断（Stuck / Rework / Deviation）与 SRE / Linear / Shape Up 实践
+  - [Goal & Metrics](./goal-metrics/README.md) - 达成型 vs 维持型目标、North Star + Guardrails、Balanced Scorecard、OKR 与 SLI/SLO

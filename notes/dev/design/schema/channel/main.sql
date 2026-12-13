@@ -6,4 +6,5 @@
 -- atlas:import channel_command.pg.sql
 -- atlas:import channel_message_seq.pg.sql
 -- atlas:import channel_message.pg.sql
+-- atlas:import channel_media.pg.sql
 -- atlas:import channel_chat_user_state.pg.sql

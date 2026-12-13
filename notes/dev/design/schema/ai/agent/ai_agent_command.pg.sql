@@ -42,6 +42,8 @@ create table if not exists ai_agent_command
   --region include(audit)
   created_at timestamptz not null default current_timestamp,
   updated_at timestamptz not null default current_timestamp,
-  deleted_at timestamptz
+  deleted_at timestamptz,
   --endregion
+
+  unique (session_id, id)
 );

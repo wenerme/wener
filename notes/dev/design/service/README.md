@@ -5,6 +5,8 @@ tags:
 
 # 服务
 
+服务页说明为什么需要这个边界、谁拥有状态、调用方能依赖什么，以及失败和重试时如何处理。接口签名和数据类型见各页的 `.d.ts`；表结构与持久化细节见 [Schema Design](../schema/README.md)。
+
 - [Service Catalog](./design-service-catalog.md)
 - [Channel Service](./channel.md)
 - [Subscription Service](./subscription.md)
@@ -13,6 +15,7 @@ tags:
 - [Workspace Service](./workspace.md)
 - [Workflow Service](./workflow.md)
 - [Agent Service](./agent.md)
+- [Agent Session Service](./agent-session.md)
 - [Browser Service](./browser.md)
 
 ## 功能特性 {#features}

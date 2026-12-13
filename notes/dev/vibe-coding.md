@@ -81,6 +81,9 @@ context/DOMAIN/   # 某个领域的独立上下文
   .agents/        # 同样的结构
   docs/
   scripts/
+role/meta/        # Meta Agent
+  .agents/sessions/main.jsonl
+role/NAME/        # 不同角色, 同样的结构
 ~/gits/ORG/REPO   # 系统全局 repo 地址用于代码发现
 ```
 

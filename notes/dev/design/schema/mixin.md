@@ -179,11 +179,7 @@ interface VersionedResource {
 
 ## SQL Region Mixin
 
-- 方便快速批量修改
-- 方便形成一定的 pattern 和规范
-- 有点类似代码层面的 mixin 或者 extends
-
-字段按用途分组，参数统一见[参数速查](#mixin-params)。
+生成与手写 SQL 的边界见 [Schema Region Mixin](./pattern/region-mixin.md)。字段按用途分组，参数统一见[参数速查](#mixin-params)。
 
 ### 标识与租户 {#id}
 
