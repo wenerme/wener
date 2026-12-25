@@ -36,6 +36,7 @@ title: WebRTC
     - [test.webrtc.org](https://test.webrtc.org) - [webrtc/testrtc](https://github.com/webrtc/testrtc) - [webrtc/test-pages](https://github.com/webrtc/test-pages/tree/gh-pages)
     - [webrtc.github.io/test-pages](https://webrtc.github.io/test-pages/)
     - [WebRTC 泄漏检测](https://browserleaks.com/webrtc)
+    - [VPN Leak Guard](https://chromewebstore.google.com/detail/vpn-leak-guard/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=wener-webrtc) - Chrome 扩展，对比 STUN 候选地址与公网 IP 判断 WebRTC 泄漏，可一键设置 `webRTCIPHandlingPolicy` 为 `disable_non_proxied_udp`
   - [webrtc-adapter](https://github.com/webrtcHacks/adapter) - 提供兼容
 - 参考
   - [webrtcglossary](https://webrtcglossary.com/)
