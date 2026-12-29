@@ -10,6 +10,8 @@ title: Caddy
   - [caddy-dns/acmedns](https://github.com/caddy-dns/acmedns)
     - ACME DNS-01 challenge solver for Caddy
   - [caddyserver/ingress](https://github.com/caddyserver/ingress)
+    - Apache-2.0, Go, Kubernetes
+    - 用 Caddy 2 实现的 Kubernetes Ingress Controller，按 Ingress 资源接入 HTTP 流量。
     - WIP - not ready for production use
 
 :::caution

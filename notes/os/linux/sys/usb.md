@@ -15,6 +15,9 @@ title: USB
   - usb_modeswitch
 - 参考
   - [USB Topology](http://www.usblyzer.com/usb-topology.htm)
+  - [node-usb/node-usb](https://github.com/node-usb/node-usb)
+    - MIT, TypeScript, libusb
+    - Node.js USB 通信库的旧实现；从 v3.0.0 起，开发转至 [node-usb-rs](https://github.com/node-usb/node-usb-rs)。
 
 ```bash
 # 查看设备树

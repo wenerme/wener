@@ -36,6 +36,12 @@ tags:
 
 ## Reference
 
+- [gofireflyio/aiac](https://github.com/gofireflyio/aiac)
+  - Apache-2.0, Go
+  - 使用 OpenAI、Amazon Bedrock 或 Ollama 等模型生成基础设施代码和配置；生成结果应在应用前审查。
+- [purpleidea/mgmt](https://github.com/purpleidea/mgmt)
+  - GPL-3.0, Go
+  - 事件驱动的配置管理工具，持续监听变化并并行协调资源，也支持分布式 agent。
 - [Emerging Architectures for Modern Data Infrastructure](https://a16z.com/2020/10/15/the-emerging-architectures-for-modern-data-infrastructure/)
   - [HN](https://news.ycombinator.com/item?id=24814687)
 

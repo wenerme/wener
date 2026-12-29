@@ -19,6 +19,10 @@ A curated list of high-quality tools, hardware projects, and resources for the R
 
 ### Development & Firmware
 
+- 参考
+  - [kaluma-project/kaluma](https://github.com/kaluma-project/kaluma)
+    - Apache-2.0, C, JerryScript
+    - 面向 RP2040（Raspberry Pi Pico）的轻量 JavaScript 运行时，用于在微控制器上直接运行脚本。
 - - [JeremyGrosser/rp2040_hal](https://github.com/JeremyGrosser/rp2040_hal)
     - Ada, BSD-3-Clause
     - Hardware Abstraction Layer (HAL) drivers for the Raspberry Pi RP2040 SoC, enabling Ada development on the Pico.

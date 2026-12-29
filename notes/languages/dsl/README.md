@@ -19,3 +19,9 @@ title: DSL
 | [PromQL](./promql.md)                   | 时序指标查询：标签选择器、即时与区间向量、聚合和向量匹配。                                               |
 
 [通用 SQL](../sql.md) 单独维护；数据库方言见各自专题：[MySQL](../../db/relational/mysql/README.md)、[PostgreSQL](../../db/relational/postgresql/README.md)。
+
+## 参考
+
+- [TomFrost/Jexl](https://github.com/TomFrost/Jexl)
+  - MIT, JavaScript
+  - 在给定 context 中求值表达式，支持对象属性、数组过滤、自定义运算符和异步 transform。

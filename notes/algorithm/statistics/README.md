@@ -28,5 +28,8 @@ tags:
 ## 工具
 
 - [IBM SPSS Statistics](https://www.ibm.com/analytics/spss-statistics-software)
+- 参考
+  - [jamovi/jamovi](https://github.com/jamovi/jamovi)
+    - 通过电子表格界面编辑数据并执行统计分析，可查看分析对应的 R 语法，也可用 R 编写扩展分析。
 - [Comparison of statistical packages (Wikipedia)](https://en.wikipedia.org/wiki/Comparison_of_statistical_packages)
 - [Best Free and Open Source Software for Statistical Analysis](https://blog.cometdocs.com/the-best-free-and-open-source-software-for-statistical-analysis)

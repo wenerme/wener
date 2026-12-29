@@ -35,6 +35,12 @@ title: Cloudflare Workers
 
 - https://workers.cloudflare.com/
 
+## Agents
+
+- 参考
+  - [hono-agents](https://github.com/cloudflare/agents/tree/main/packages/hono-agents)
+    - 将 Cloudflare Agents 接入 Hono 路由；身份验证要考虑普通 HTTP 请求和 WebSocket 握手两条路径。
+
 # FAQ
 
 ## OpenAI API Country, region, or territory not supported

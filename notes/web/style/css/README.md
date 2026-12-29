@@ -129,6 +129,13 @@ title: CSS
 }
 ```
 
+### 平衡标题换行
+
+- `text-wrap: balance` 用于让多行标题的行长更接近，不是溢出截断。
+- 参考
+  - [Chrome: CSS `text-wrap: balance`](https://developer.chrome.com/blog/css-text-wrap-balance/)
+  - [React Wrap Balancer 1.0.0](https://github.com/shuding/react-wrap-balancer/releases/tag/1.0.0)：浏览器支持时改用原生 `text-wrap: balance`；走原生路径时忽略组件的 `ratio` 参数。
+
 ### 文本溢出显示省略号
 
 ```css

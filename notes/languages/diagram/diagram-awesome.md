@@ -40,6 +40,8 @@ tags:
   - Diagram as Code for prototyping cloud system architectures
 - drawio
 - [skanaar/nomnoml](https://github.com/skanaar/nomnoml)
+  - MIT, TypeScript
+  - 用简洁文本语法绘制 UML 图，可输出 SVG 或渲染到 Canvas。
 - [An introduction to binary decision digrams](https://www.cs.utexas.edu/~isil/cs389L/bdd.pdf)
   1997
   - [HN](https://news.ycombinator.com/item?id=32993015)
@@ -53,7 +55,8 @@ tags:
   - MIT & GPLv2
 - [projectstorm/react-diagrams](https://github.com/projectstorm/react-diagrams)
 - [clientIO/joint](https://github.com/clientIO/joint)
-  - MPL-2
+  - MPL-2.0, JavaScript
+  - 基于 SVG 的交互式图表应用开发库；开源核心之外的 JointJS+ 为商业版本。
 - [alibaba/butterfly](https://github.com/alibaba/butterfly)
   - workflow
 - [antonioru/beautiful-react-diagrams](https://github.com/antonioru/beautiful-react-diagrams)
@@ -62,11 +65,17 @@ tags:
   - 不再维护
 - [awslabs/diagram-maker](https://github.com/awslabs/diagram-maker)
 - [visjs/vis-network](https://github.com/visjs/vis-network)
-- [varkor/quiver](https://github.com/varkor/quiver)
 - [jwilber/roughViz](https://github.com/jwilber/roughViz)
 - [rough-stuff/rough](https://github.com/rough-stuff/rough)
   - [Hand-drawn timelines using RoughJS](https://www.chronoflotimeline.com/blog/entry/hand-drawn-timelines-using-roughjs/)
 - [timqian/chart.xkcd](https://github.com/timqian/chart.xkcd)
+
+## 交换图 {#commutative-diagrams}
+
+- 参考
+  - [varkor/quiver](https://github.com/varkor/quiver)
+    - MIT, JavaScript
+    - 浏览器中的交换图编辑器，可导出为 LaTeX 的 `tikz-cd` 或 Typst 的 `fletcher`。
 
 ## Misc
 

@@ -76,19 +76,19 @@ tags:
 
 ## `channel` vs `telegram` / `wechat` / `wecom`
 
-这组目录并不是重复造轮子，而是**统一抽象适配层**与**外部系统保真建模层**的职责分离：
+同一条外部消息可以同时有两种表示。[Data Mirror](./pattern/data-mirror.md) 回答「来源中实际有什么，哪些范围还不确定」，Channel 回答「如何统一收发、路由和投递」。两者可独立使用。
 
 | 维度       | `channel/`（统一适配层）                                                                                 | `telegram/`、`wechat/`、`wecom/`（外部系统模型）                                                                                                                                                                                                 |
 | ---------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 核心目标   | 为上层提供**单一、一致的交互契约**（例如 `Agent <-> Channel`、`IChannelService`），屏蔽平台差异          | 按外部平台自身概念做**高保真建模、全量存档、合规留痕与深度同步**                                                                                                                                                                                 |
+| 核心目标   | 为上层提供**单一、一致的交互契约**（例如 `Agent <-> Channel`、`IChannelService`），屏蔽平台差异          | 保存授权范围内的原生事实，区分当前状态、历史证据和采集缺口 |
 | 角色定位   | 类似 Adapter / Anti-Corruption Layer；同时也可承载**系统内置 IM（Built-in Channel）**，无需外部平台      | 平台原生模型（Provider-native schema），可保存离线导入和在线收发的事实                                                                                                                                                                           |
 | 字段特征   | 只提炼跨平台最大公约数：`channel`、`channel_chat`、`channel_message`、`channel_event`、`channel_command` | 忠实保留平台一等原语：Telegram 的 `peer_id`/`access_hash`/`topic`/`pts`/`entities`/`media_group_id`；WeChat 的 `wxid`/`MsgSvrId`/`local_id`/`wx_type`/`xml`；WeCom 的 `corp_id`/`department`/`external_userid`/`MsgAudit sequence`/`sdk_file_id` |
 | 典型消费者 | AI Agent 会话路由、统一收发工作流、内置 IM 客户端、多渠道客服工作台                                      | 聊天记录全量归档、企业合规审计、CRM 客户/群同步、跨设备备份检索、离线分析                                                                                                                                                                        |
 
 ### 协作方式
 
-- **上层业务（如 Agent、工作流）只对接 `channel/`**：无论底层是 Telegram、WeCom、WeChat iLink 还是系统内置 IM（Built-in），调用方都只面对同一套 `channel_chat` + `channel_message` + `channel_command` 接口，避免每接入一个平台就长出一套耦合代码。
-- **需要平台深度能力或全量存档时落到对应外部模块**：外部模块保留平台完整语义与原始报文，既可独立服务于归档/合规/CRM 同步，也可通过 Adapter 投影或桥接到 `channel/` 参与实时互动。
+- Agent 发送回复走 Channel；核对原文、回查变更、统计历史覆盖时走已授权的 Mirror 查询。不能用 Channel 里没有消息证明来源没有消息。
+- 同步历史不等于新消息入站。以飞书为例，[消息镜像](./feishu/README.md) 可保留撤回事实，Channel 不应因为重放原报文再次通知用户。
 
 ## 渠道运行态放在 `channel`、`channel_state` 还是 KV？
 

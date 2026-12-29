@@ -36,6 +36,10 @@ tags:
 - [paed01/bpmn-engine](https://github.com/paed01/bpmn-engine)
   - MIT, JS
   - BPMN 2.0 execution engine
+- 参考
+  - [vhidvz/workflow-js](https://github.com/vhidvz/workflow-js)
+    - MIT, TypeScript
+    - Node.js 工作流库，使用 BPMN 2.0 定义流程并通过装饰器实现活动。
 - [camunda/zeebe](https://github.com/camunda/zeebe)
   - Zeebe Community License Version 1.1, Java
   - Source Available 协议

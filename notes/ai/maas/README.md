@@ -10,6 +10,8 @@ title: MaaS
   - https://support.huaweicloud.com/usermanual-maas-modelarts/maas-modelarts-0080.html
 - 参考
   - https://azure.microsoft.com/en-us/resources/cloud-computing-dictionary/what-is-models-as-a-service-maas
+  - [txsun1997/LMaaS-Papers](https://github.com/txsun1997/LMaaS-Papers)
+    - 收录不访问基础模型参数、仅通过服务接口适配下游任务的论文；主要关注语言模型的任务适配方法，而非通用推理服务架构。
 
 ```
 Model

@@ -12,10 +12,12 @@ title: ZFS
 
 ## Tips
 * [zfsonlinux](http://zfsonlinux.org/)
-* [zfsonlinux/zfs](https://github.com/zfsonlinux/zfs)
 * [open-zfs](http://open-zfs.org/)
 * Archlinux [ZFS](https://wiki.archlinux.org/index.php/ZFS)
 * Archlinux [ZFS/Virtual disks](https://wiki.archlinux.org/index.php/ZFS/Virtual_disks)
+* 参考
+  * [openzfs/zfs](https://github.com/openzfs/zfs)
+    * Linux 和 FreeBSD 上的 OpenZFS 实现；OpenZFS 汇集了原 ZFS on Linux 代码与其他平台的开发。
 * [ZFS Administration](https://pthree.org/2012/04/17/install-zfs-on-debian-gnulinux/)
 * [ZFS Tutorial - 2016](http://buildwithbsd.org/zfs/zfs_tutorial_part_1.html)
 * [ZFS Resources](http://serverfault.com/questions/355708)

@@ -6,6 +6,8 @@ title: telepresence
 
 - [telepresenceio/telepresence](https://github.com/telepresenceio/telepresence)
   - Apache-2.0, Go
+  - 将本地开发环境连接到 Kubernetes 集群，可将服务流量拦截到本地进程。
+  - 通过集群内的 traffic-manager 路由流量；连接和操作集群仍需相应授权。
 
 ```bash
 curl -fLo telepresence https://github.com/telepresenceio/telepresence/releases/download/v2.10.6/telepresence-darwin-amd64
@@ -21,6 +23,7 @@ telepresence helm install --set ambassador-agent.enabled=false --single-user-mod
 
 :::caution
 
+- 以下命令和 team mode 说明对应历史版本，使用前需核对当前版本文档。
 - team mode 依赖 Ambassador Cloud [#2996](https://github.com/telepresenceio/telepresence/issues/2996)
 
 :::

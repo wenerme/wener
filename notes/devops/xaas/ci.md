@@ -1,5 +1,9 @@
 # CI
 
+- 参考
+  - [googleapis/release-please](https://github.com/googleapis/release-please)
+    - Apache-2.0, TypeScript
+    - 根据 Conventional Commits 创建发布 PR，生成 changelog、版本和 GitHub Release；不负责发布到包管理器。
 
 ## Spinnaker
 https://github.com/spinnaker/spinnaker

@@ -36,7 +36,7 @@ tags:
 | 概念             | 说明                                                                                             |
 | ---------------- | ------------------------------------------------------------------------------------------------ |
 | Channel 产品     | 频道，常用于订阅和广播，例如 Slack channel 或公告频道。                                          |
-| `channel` Schema | 接入实例，一个实例可以包含多个 `channel_chat`。[Channel Service](../service/channel.md#glossary) |
+| `channel` Schema | 接入实例，一个实例可以包含多个 `channel_chat`。[Channel Service](../service/channel/README.md#glossary) |
 | Topic            | 话题，可用作语义分类；在支持论坛话题的平台上也可以是可独立投递的分区。                           |
 | Thread           | 从某条消息展开的子讨论。归入 Thread 与回复哪一条消息是两个关系。                                 |
 

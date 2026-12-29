@@ -71,10 +71,11 @@ create table if not exists telegram_message
   --endregion
 
   unique (tid, id),
+  unique (tid, telegram_account_id, id),
   unique (tid, telegram_chat_id, source_message_id),
   foreign key (tid, telegram_account_id) references telegram_account (tid, id) on delete cascade,
-  foreign key (tid, telegram_chat_id) references telegram_chat (tid, id) on delete cascade,
-  foreign key (tid, telegram_topic_id) references telegram_topic (tid, id) on delete set null (telegram_topic_id),
-  foreign key (tid, sender_contact_id) references telegram_contact (tid, id) on delete set null (sender_contact_id),
-  foreign key (tid, reply_to_message_id) references telegram_message (tid, id) on delete set null (reply_to_message_id)
+  foreign key (tid, telegram_account_id, telegram_chat_id) references telegram_chat (tid, telegram_account_id, id) on delete cascade,
+  foreign key (tid, telegram_chat_id, telegram_topic_id) references telegram_topic (tid, telegram_chat_id, id) on delete set null (telegram_topic_id),
+  foreign key (tid, telegram_account_id, sender_contact_id) references telegram_contact (tid, telegram_account_id, id) on delete set null (sender_contact_id),
+  foreign key (tid, telegram_account_id, reply_to_message_id) references telegram_message (tid, telegram_account_id, id) on delete set null (reply_to_message_id)
 );

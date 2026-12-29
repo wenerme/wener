@@ -27,6 +27,13 @@ tags:
 - WebUI
   - https://www.webmin.com
   - http://phpdhcpadmin.sourceforge.net/
+- 参考
+  - [habitat-sh/habitat](https://github.com/habitat-sh/habitat)
+    - Apache-2.0, Rust
+    - 构建平台无关的应用制品，并将运行、更新和故障处理等自动化行为与应用打包。
+  - [webmin/webmin](https://github.com/webmin/webmin)
+    - BSD-3-Clause, HTML
+    - 基于 Web 的系统管理面板，用于管理自有类 Unix 服务器和服务。
 - 配置/模板
   - [hairyhenderson/gomplate](https://github.com/hairyhenderson/gomplate) - 支持数据源的命令行模板
     - 来源支持 JSON, EJSON, YAML, AWS EC2 metadata, Consul, Vault

@@ -33,6 +33,9 @@ title: JS Async
 - 参考
   - https://web.dev/articles/optimize-long-tasks
   - https://wicg.github.io/scheduling-apis/
+  - [astoilkov/main-thread-scheduling](https://github.com/astoilkov/main-thread-scheduling)
+    - MIT, TypeScript
+    - 用 `yieldOrContinue` 在任务中的适当位置主动让出浏览器主线程；不会自动拆分同步长任务。
 
 ```js
 // 输出 1 2

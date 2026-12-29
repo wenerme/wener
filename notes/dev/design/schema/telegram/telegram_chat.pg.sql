@@ -54,6 +54,7 @@ create table if not exists telegram_chat
   --endregion
 
   unique (tid, id),
+  unique (tid, telegram_account_id, id),
   foreign key (tid, telegram_account_id) references telegram_account (tid, id) on delete cascade
 );
 

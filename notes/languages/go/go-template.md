@@ -14,6 +14,10 @@ title: Go 模板
 
 - https://gotemplate.io/
   - wasm 编译的在线 template 渲染
+- 参考
+  - [a-h/templ](https://github.com/a-h/templ)
+    - MIT, Go, HTML
+    - 用 `.templ` 文件编写可组合的 HTML 组件，生成可编译的 Go 代码；语法与标准库的 `html/template` 不同。
 
 ## 语法
 

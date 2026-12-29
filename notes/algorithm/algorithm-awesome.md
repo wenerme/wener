@@ -19,6 +19,10 @@ tags:
 - http://ezyang.com/
 - Unconventional Sorting Algorithms [HN](https://news.ycombinator.com/item?id=28946451)
 - [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
+- 参考
+  - [dominikbraun/graph](https://github.com/dominikbraun/graph)
+    - Apache-2.0, Go
+    - 用泛型顶点构建有向图或无向图，提供最短路径和强连通分量等算法，无需引入图数据库。
 - https://github.com/postgres/postgres/blob/master/src/backend/lib/knapsack.c
 - https://en.wikipedia.org/wiki/Tutte_embedding
 - [algorithm-visualizer/algorithm-visualizer](https://github.com/algorithm-visualizer/algorithm-visualizer)

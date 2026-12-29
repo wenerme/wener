@@ -64,6 +64,10 @@ tags:
 
 **Components**
 
+- 参考
+  - [winduum/winduum](https://github.com/winduum/winduum)
+    - MIT, HTML, Tailwind CSS
+    - 基于 Tailwind CSS 的框架无关 CSS 组件库，组件样式写在 CSS 中，可再用工具类增强。
 - [shadcn-ui/ui](https://github.com/shadcn-ui/ui)
 - [saadeghi/daisyui](https://github.com/saadeghi/daisyui)
   Tailwind Components
@@ -93,3 +97,11 @@ tags:
 - [cruip/tailwind-dashboard-template](https://github.com/cruip/tailwind-dashboard-template)
 - https://demos.creative-tim.com/notus-react
 - [themesberg/tailwind-dashboard-windster](https://github.com/themesberg/tailwind-dashboard-windster)
+
+## 参考
+
+- [dcasia/mini-program-tailwind](https://github.com/dcasia/mini-program-tailwind)
+  - 小程序构建插件，处理 Tailwind/Windi CSS 类名转义并可转换单位为 `rpx`；README 提供 Webpack、Taro 和 Vite 集成示例，未明确 Tailwind CSS v4 兼容性。
+- [heroui-inc/tailwind-variants](https://github.com/heroui-inc/tailwind-variants)
+  - MIT, TypeScript
+  - 给 Tailwind CSS 组件定义可组合的 variants；默认入口处理 class 冲突，`tailwind-variants/lite` 不带冲突合并。

@@ -24,6 +24,12 @@ tags:
   - https://github.com/a2aproject/A2A
   - /.well-known/agent.json
 - Coding/Agent/Terminal
+  - 参考
+    - [ErikBjare/are-copilots-local-yet](https://github.com/ErikBjare/are-copilots-local-yet)
+      - MIT, Python
+      - 本地代码助手、模型和运行时的资源清单，也保留历史项目。
+    - [TabbyML/tabby](https://github.com/TabbyML/tabby)
+      - 自托管 AI 编码助手；v0.30 支持将 GitLab Merge Request 索引用作上下文。
   - [anthropics/claude-code](https://github.com/anthropics/claude-code) - by Anthropic
     - binary
     - Claude Agent SDK
@@ -46,6 +52,16 @@ tags:
     - $20/month
   - https://www.augmentcode.com/
     - $50/month
+- PR Review
+  - 参考
+    - [The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent)
+      - MIT, Python
+      - 社区维护的开源 PR 审查工具，可用 `/review` 审查、`/ask` 提问；与 Qodo 当前的托管产品分开。
+- UI 生成
+  - 参考
+    - [abi/screenshot-to-code](https://github.com/abi/screenshot-to-code)
+      - MIT, Python
+      - 从截图、设计稿或录屏生成前端代码；本地运行需配置模型提供商 API key，录屏模式需要 Gemini。
 - Remote
   - [slopus/happy](./happy.md)
     - MIT, TS
@@ -55,6 +71,16 @@ tags:
     - GPLv3, JS
     - Claude Code or Cursor CLI on mobile and web with Claude Code UI
 - Agent Framework/RAG/Assistants
+  - 参考
+    - [fixie-ai/ai-jsx](https://github.com/fixie-ai/ai-jsx)
+      - MIT, TypeScript, JSX
+      - 用 JSX 组合提示词和 LLM 应用的框架，也支持生成 React 组件；作为历史实现参考。
+    - [minimaxir/simpleaichat](https://github.com/minimaxir/simpleaichat)
+      - MIT, Python
+      - 简化聊天模型调用的 Python 包，支持流式和工具调用；结构化输入输出使用 Pydantic schema。
+    - [1rgs/jsonformer](https://github.com/1rgs/jsonformer)
+      - MIT, Jupyter Notebook
+      - 为 Hugging Face 模型填充 JSON 固定 token 以生成结构化数据；仅支持 JSON Schema 的子集。
   - [mastra-ai/mastra](https://github.com/mastra-ai/mastra)
     - Apache-2.0, TS
   - [cloudflare/agents](https://github.com/cloudflare/agents)
@@ -94,6 +120,7 @@ tags:
     - Apache-2.0, Python, TS, MySQL, Clickhouse, Redis, Minio, Zookeeper
   - [Scale3-Labs/langtrace](https://github.com/Scale3-Labs/langtrace)
     - AGPLv3, TS
+    - 基于 OpenTelemetry 采集 LLM、框架和向量数据库的调用链与指标，用于调试和评估应用。
 - API/Aggregator/Gateway
   - [envoyproxy/ai-gateway](https://github.com/envoyproxy/ai-gateway)
     - Apache-2.0, Go
@@ -146,6 +173,10 @@ tags:
     - agent, flow, tool, ReAct, Planning
   - ReAct - 思考 - 行动 - 观察
 - Search/Web Crawler/Scraper
+  - 参考
+    - [jina-ai/reader](https://github.com/jina-ai/reader)
+      - Apache-2.0, TypeScript
+      - 将网页转换为适合 LLM 的内容，支持 JavaScript 渲染；自托管构建或运行需要额外授权资产。
   - [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai)
     - Apache-2.0, Python
     - Web Crawler & Scraper

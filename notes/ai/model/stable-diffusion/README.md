@@ -28,6 +28,24 @@ title: Stable Diffusion
   - https://huggingface.co/cagliostrolab/animagine-xl-3.1
 - 参考
   - https://stable-diffusion-art.com/
+  - [victorchall/EveryDream-trainer](https://github.com/victorchall/EveryDream-trainer)
+    - MIT, Jupyter Notebook
+    - Stable Diffusion 通用微调训练器，使用逐图 caption；这是旧版仓库，上游另有 EveryDream 2。
+  - [TheLastBen/fast-stable-diffusion](https://github.com/TheLastBen/fast-stable-diffusion)
+    - 提供 Colab 笔记本，用于运行 ComfyUI、AUTOMATIC1111 和 DreamBooth。
+  - [harubaru/waifu-diffusion](https://github.com/harubaru/waifu-diffusion)
+    - AGPL-3.0, Python
+    - 使用动漫风格图像微调 Stable Diffusion；训练代码和模型权重分别采用 AGPL-3.0 与 CreativeML Open RAIL-M。
+  - [JoePenna/Dreambooth-Stable-Diffusion](https://github.com/JoePenna/Dreambooth-Stable-Diffusion)
+    - MIT, Jupyter Notebook
+    - 面向人物、物体和风格训练的 Stable Diffusion DreamBooth 实现；仓库示例属于早期 Stable Diffusion 训练流程。
+  - [HelixNGC7293/DeforumStableDiffusionLocal](https://github.com/HelixNGC7293/DeforumStableDiffusionLocal)
+    - MIT, Python, Deforum
+    - Deforum Stable Diffusion V0.7 的历史本地版本，通过文本设置生成图像和动画帧；不是原生视频生成模型。上游示例基于旧版 Windows 环境。
+    - 上游笔记本：https://github.com/deforum-art/deforum-stable-diffusion/blob/main/Deforum_Stable_Diffusion.ipynb
+  - [sharonzhou/long_stable_diffusion](https://github.com/sharonzhou/long_stable_diffusion)
+    - 历史故事插画流水线：用 GPT-3 为长文本生成插画提示词，再用 Stable Diffusion 生成图片并导出 DOCX；不是视频生成。
+    - 参考示例：https://storiesby.ai/p/never-hire-a-herd-of-goats-to-mow
 
 ---
 

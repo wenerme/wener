@@ -28,7 +28,22 @@ tags:
 - openvino
 - tqdm - 显示进度条
 - einops - 用于操作张量的库
-- [flash_attn](https://github.com/Dao-AILab/flash-attention) - Flash Attention
-  - 不支持 macOS/Apple Silicon
+- 参考
+  - [mljs/ml](https://github.com/mljs/ml)
+    - MIT, JavaScript
+    - 面向浏览器的机器学习工具集合，包含聚类、分类、回归和矩阵运算；Node.js 可按需使用独立包。
+  - [facebookresearch/shumai](https://github.com/facebookresearch/shumai)
+    - MIT, TypeScript, Bun, Flashlight
+    - 实验性的可微张量库，通过原生依赖提供计算能力；安装和平台支持需核对上游要求。
+  - [open-mmlab/mmengine](https://github.com/open-mmlab/mmengine)
+    - Apache-2.0, Python, PyTorch
+    - OpenMMLab 的深度学习训练基础库，提供训练循环、配置和分布式训练支持，也可用于其他 PyTorch 项目。
+    - https://mmengine.readthedocs.io/
+  - [Dao-AILab/flash-attention](https://github.com/Dao-AILab/flash-attention)
+    - BSD-3-Clause, Python, CUDA, ROCm
+    - 面向 GPU 的精确 attention 实现，减少内存访问和占用。
+    - 上游 README 中 FlashAttention-2 CUDA 要求 CUDA 12.0+ 和 Ampere、Ada 或 Hopper；ROCm 另有后端及硬件限制。
+    - FlashAttention-3 针对 Hopper，要求 CUDA 12.3+；FlashAttention-4 针对 Hopper 和 Blackwell，安装包为 `flash-attn-4`。具体支持以对应版本为准。
+    - 不支持 macOS/Apple Silicon
 - timm - PyTorch Image Models
 - https://pypi.org/classifiers/

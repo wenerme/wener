@@ -50,6 +50,10 @@ open vnc://127.0.0.1:5900
   - [novnc/noVNC](https://github.com/novnc/noVNC)
     - JS
     - Web 渲染 VNC
+  - 参考
+    - [iiordanov/remote-desktop-clients](https://github.com/iiordanov/remote-desktop-clients)
+      - GPL-3.0, Java, Android
+      - bVNC、aRDP、aSPICE 等客户端的源码集合；连接不同协议时使用对应的应用。
   - gtk-vnc
   - tiger-vnc x11vnc vnu znc
   - vncsnapshot

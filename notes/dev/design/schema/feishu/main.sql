@@ -1,0 +1,5 @@
+-- atlas:import feishu_installation.pg.sql
+-- atlas:import feishu_user.pg.sql
+-- atlas:import feishu_chat.pg.sql
+-- atlas:import feishu_message.pg.sql
+-- atlas:import feishu_message_resource.pg.sql

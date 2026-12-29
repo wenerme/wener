@@ -125,6 +125,10 @@ tags:
     - Apache-2.0, Java
     - for Apache Hadoop
 - 文件存储/File Storage
+  - 参考
+    - [nhost/hasura-storage](https://github.com/nhost/hasura-storage)
+      - Apache-2.0, Go
+      - 基于 S3 兼容后端提供文件服务，由 Hasura 检查权限；项目已归档，开发迁至 `nhost/nhost`。
   - [9001/copyparty](https://github.com/9001/copyparty)
     - MIT, Python, JS
     - Portable file server with accelerated resumable uploads, dedup, WebDAV, FTP, TFTP, zeroconf, media indexer, thumbnails++
@@ -227,6 +231,13 @@ tags:
 
 ## Sync/Transfer/Backup
 
+- 参考
+  - [gobackup/gobackup](https://github.com/gobackup/gobackup)
+    - MIT, Go
+    - 可定时备份数据库和文件到云存储。
+  - [kopia/kopia](https://github.com/kopia/kopia)
+    - Apache-2.0, Go
+    - 跨平台增量备份工具，支持客户端加密、压缩和去重
 - [restic/restic](./backup/restic.md)
   - Fast, secure, efficient backup program
   - 仓库 本地,SFTP, REST, S3, Minio, Wasabi, OSS, Swift

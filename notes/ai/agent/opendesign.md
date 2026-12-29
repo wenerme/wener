@@ -13,6 +13,9 @@ title: Open Design
   - https://github.com/nexu-io/open-design/releases
   - https://github.com/nexu-io/open-design/blob/main/docs/i18n/README.zh-CN.md
   - https://github.com/nexu-io/open-design/blob/main/docs/i18n/QUICKSTART.zh-CN.md
+  - [google-labs-code/design.md](https://github.com/google-labs-code/design.md)
+    - Apache-2.0, TypeScript
+    - 面向编程 Agent 的 `DESIGN.md` 格式规范，用于描述视觉风格与设计系统。
 
 ```bash
 # macOS Desktop

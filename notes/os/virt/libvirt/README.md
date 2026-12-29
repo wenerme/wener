@@ -9,6 +9,10 @@ title: Libvirt
 - [libvirt/libvirt](https://github.com/libvirt/libvirt)
   - 绑定: c#, go, java, ocaml. perl, python, php, ruby
   - API 分为: common, domain, domain snapshot, error, event, host, interface, network, node device, network filter, secret, storage, stream
+- 参考
+  - [retspen/webvirtcloud](https://github.com/retspen/webvirtcloud)
+    - Apache-2.0, Python
+    - 基于 libvirt 的 KVM 网页管理界面，支持用户、角色和配额。
 - [libvirt](https://libvirt.org/drivers.html)
   - LXC – Linux Container - 容器
   - OpenVZ – lightweight Linux container system

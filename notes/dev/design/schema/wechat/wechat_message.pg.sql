@@ -13,7 +13,7 @@ create table if not exists wechat_message
   conversation_type      text        check (conversation_type in ('Direct', 'Group', 'Official', 'System', 'Unknown')),
   conversation_name      text,
   source_conversation_id text        not null, -- talker wxid or xxx@chatroom
-  source_message_id      text        not null, -- WeChat MsgSvrId (or synthetic id when local-only)
+  source_message_id      text        not null check (source_message_id not in ('', '0') and source_message_id = btrim(source_message_id)), -- MsgSvrId or local: key
   local_id               bigint,               -- local SQLite row/localId from desktop/mobile backup
   sequence               bigint,               -- per-conversation chronological sequence
   --endregion location
@@ -71,9 +71,11 @@ create table if not exists wechat_message
   --endregion
 
   unique (tid, id),
+  unique (tid, wechat_account_id, id),
   unique (tid, wechat_account_id, source_message_id),
   foreign key (tid, wechat_account_id) references wechat_account (tid, id) on delete cascade,
-  foreign key (tid, wechat_conversation_id) references wechat_conversation (tid, id) on delete cascade,
-  foreign key (tid, sender_contact_id) references wechat_contact (tid, id) on delete set null (sender_contact_id),
-  foreign key (tid, reply_to_message_id) references wechat_message (tid, id) on delete set null (reply_to_message_id)
+  foreign key (tid, wechat_account_id, wechat_conversation_id)
+    references wechat_conversation (tid, wechat_account_id, id) on delete cascade,
+  foreign key (tid, wechat_account_id, sender_contact_id) references wechat_contact (tid, wechat_account_id, id) on delete set null (sender_contact_id),
+  foreign key (tid, wechat_account_id, reply_to_message_id) references wechat_message (tid, wechat_account_id, id) on delete set null (reply_to_message_id)
 );

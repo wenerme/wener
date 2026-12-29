@@ -48,6 +48,13 @@ aliases:
     - STT - Speech to Text - 语音转文字
   - Autonomous System - 自主系统
   - Knowledge Graph - 知识图谱
+    - 参考
+      - [varunshenoy/GraphGPT](https://github.com/varunshenoy/GraphGPT)
+        - MIT, JavaScript
+        - 用 GPT-3 将非结构化文本转换为可更新的知识图谱；作者将其定位为玩具项目，依赖 OpenAI API。
+      - [yoheinakajima/instagraph](https://github.com/yoheinakajima/instagraph)
+        - MIT, Python, Flask
+        - 将文本或 URL 转为知识图谱并展示；README 使用 GPT-3.5 和 OpenAI API，使用前需核对接口兼容性。
   - Fuzzy Logic - 模糊逻辑
   - OCR - Optical Character Recognition - 光学字符识别
   - Autonomous Driving - 自动驾驶

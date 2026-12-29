@@ -29,3 +29,12 @@ title: Mobile Database
 - [localForage](https://github.com/localForage/localForage)
 - [Realm](./realm.md)
 - [PouchDB](https://github.com/pouchdb/pouchdb)
+
+## 参考
+
+- [objectbox/objectbox-go](https://github.com/objectbox/objectbox-go)
+  - Apache-2.0, Go
+  - ObjectBox 嵌入式数据库的 Go 绑定；绑定采用 Apache-2.0，平台二进制组件需另行确认其许可。
+- [yjs/y-indexeddb](https://github.com/yjs/y-indexeddb)
+  - MIT, JavaScript, IndexedDB
+  - Yjs 的浏览器离线持久化 provider；跨设备同步需要另配连接 provider。

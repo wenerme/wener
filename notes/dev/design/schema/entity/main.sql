@@ -3,6 +3,8 @@
 -- atlas:import label.pg.sql
 -- atlas:import entity_label.pg.sql
 -- atlas:import entity_link.pg.sql
+-- atlas:import entity_attachment.pg.sql
 -- atlas:import entity_comment.pg.sql
+-- atlas:import entity_activity.pg.sql
 -- atlas:import entity_attribute.pg.sql
 -- atlas:import note.pg.sql

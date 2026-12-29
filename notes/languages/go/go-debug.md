@@ -41,6 +41,13 @@ go build main.go
 go tool pprof main out.prof
 ```
 
+## Goroutine 时间线
+
+- 参考
+  - [felixge/fgtrace](https://github.com/felixge/fgtrace)
+    - MIT, Go
+    - 实验性 profiler，以经过时间展示每个 goroutine 的时间线，可用来观察等待时间；与聚焦 CPU 开销的采样不同。
+
 ## benchstat
 
 ```bash

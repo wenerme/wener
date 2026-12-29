@@ -43,9 +43,9 @@ event-subscription.source            event_subscription                         
 
 ## 投递 Payload
 
-模块间通过统一的 CloudEvents 1.0 结构化 JSON 传递事件（`source` + `id` 唯一标识一次发生，`type` 标识事件类型与版本，业务负载放在 `data`），对应 [CloudEvents JSON](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md)。
+模块间通过统一的 [CloudEvents 1.0](../../event/cloudevents.md) 结构化 JSON 传递事件（`source` + `id` 唯一标识一次发生，`type` 标识事件类型与版本，业务负载放在 `data`），对应 [CloudEvents JSON](https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/formats/json-format.md)。
 
-事件信封 `SubscriptionEvent<T>` 和投递载荷 `SubscriptionDeliveryPayload<T>` 见 [`ISubscriptionService.d.ts`](../../service/ISubscriptionService.d.ts)。
+事件信封 `SubscriptionEvent<T>` 和投递载荷 `SubscriptionDeliveryPayload<T>` 见 [`ISubscriptionService.d.ts`](../../service/subscription/ISubscriptionService.d.ts)。
 
 ```ts
 /** 渠道消息创建事件（type = 'channel.message.created.v1'） */
@@ -87,7 +87,7 @@ export interface EntityStatusChangedData {
 ```
 
 1. **去重与冻结**：入口校验事件契约并按 `(tid, source_type, source_id, event_type)` 匹配活跃订阅，使用 `filter`（MongoDB 风格文档查询断言）筛选命中后插入 `event_subscription_delivery`，冻结 `owner`、`target_*`、`decision` 与原 `event`。唯一约束 `(tid, subscription_id, event_source, event_id)` 保证每条订阅对同一事件只生成一行。纯静态订阅（`decision is null`）直接落 `Ready`（`decision_status is null`），需自然语言决策的落 `Pending`（`decision_status = 'Pending'`）。
-2. **自然语言决策（`Pending ⇄ Deciding`）**：决策 worker 原子认领到期的 `Pending`（或租约过期的 `Deciding`），签发新 `lease_token` 并递增 `decision_attempt_count`，将冻结的 `decision` 文本与事件交给决策模型求值。完成后校验 token 写回 `decision_status`、`decision_result` 与 `decided_at` 并释放租约：`Matched` 转 `Ready`；`Suppressed` 转终态 `Suppressed`；临时失败记 `decision_status = 'Error'` 退回 `Pending` 并推迟 `available_at`（耗尽预算记 `Failed`）。[Model Service](../../service/model.md)
+2. **自然语言决策（`Pending ⇄ Deciding`）**：决策 worker 原子认领到期的 `Pending`（或租约过期的 `Deciding`），签发新 `lease_token` 并递增 `decision_attempt_count`，将冻结的 `decision` 文本与事件交给决策模型求值。完成后校验 token 写回 `decision_status`、`decision_result` 与 `decided_at` 并释放租约：`Matched` 转 `Ready`；`Suppressed` 转终态 `Suppressed`；临时失败记 `decision_status = 'Error'` 退回 `Pending` 并推迟 `available_at`（耗尽预算记 `Failed`）。[Model Service](../../service/model/README.md)
 3. **模块投递（`Ready ⇄ Delivering`）**：进入 `Ready` 后通知对应 `target_type` 模块（通过 NATS `event-subscription.target.<target_type>.<target_id>.<event>` 唤醒或由模块按 `target_type` 补偿拉取）。模块原子认领行、签发 `lease_token`、递增 `attempt_count`，完成后校验 token 写 `Delivered` / `Failed`（连同 `duration_ms`、`result` 或 `error_*`）或退回 `Ready` 重试。因 `decision_status` 已固化为 `Matched`，投递重试不会重复调用决策模型。
 4. **模块消费边界与安全**：
    - 创建订阅时校验 `(tid, owner)` 对 `source` 的读权限与对 `target` 的写权限；实际投递前按冻结的 `(tid, owner, target_type, target_id)` 再次鉴权，权限撤销即记 `Failed`。

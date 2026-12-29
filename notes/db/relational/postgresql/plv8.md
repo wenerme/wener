@@ -5,6 +5,10 @@ title: plv8
 # PLV8
 
 - [plv8/plv8](https://github.com/plv8/plv8)
+- 参考
+  - [plv8/plv8#363](https://github.com/plv8/plv8/issues/363)
+    - 维护者在 2019 年说明 PLV8 没有事件循环，不能用通知回调让正在执行的函数等待 Node.js 响应；可由 Node.js 监听通知，再发起新的 PLV8 函数调用，并自行关联状态。
+    - PostgreSQL 的 [NOTIFY](https://www.postgresql.org/docs/current/sql-notify.html) 在发送事务提交后才投递；issue 关闭不代表增加了 LISTEN 回调支持。
 
 :::tip 尽量走 globalThis 执行
 

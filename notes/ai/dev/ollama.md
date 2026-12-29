@@ -140,6 +140,7 @@ curl -X POST http://localhost:11434/api/generate -d '{
 ```
 
 - https://github.com/ollama/ollama/blob/main/docs/api.md
+  - 旧文档注明 API 参考正在迁往 [docs.ollama.com/api](https://docs.ollama.com/api)；查当前接口时优先看新站。
 - OpenAI 兼容接口
   - 不支持 reasoning_content [#8529](https://github.com/ollama/ollama/issues/8529)
   - https://github.com/ollama/ollama/blob/main/docs/openai.md

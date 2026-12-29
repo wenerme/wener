@@ -76,7 +76,10 @@ title: Size
   - 245mm×150mm
   - 245mm×145mm
 - Japanese Industrial Standards (JIS)
-- https://github.com/diegomura/react-pdf/blob/master/packages/layout/src/page/getSize.js
+- 参考
+  - [react-pdf 页面尺寸解析](https://github.com/diegomura/react-pdf/blob/master/packages/layout/src/page/getSize.ts)
+    - react-pdf 的默认纸张为 A4，默认 DPI 为 72，横向页面会交换宽高。这是项目实现，不是纸张标准。
+    - 旧 `getSize.js` 在 [diegomura/react-pdf#3092](https://github.com/diegomura/react-pdf/pull/3092) 中迁为 `getSize.ts`。
 - https://papersizes.io/japanese/jb5
 
 | Photo      |       inch |           mm | note |

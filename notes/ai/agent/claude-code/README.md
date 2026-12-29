@@ -528,6 +528,10 @@ npx -y cc-mirror quick --provider custom --no-tweak --no-prompt-pack \
 ## plugin
 
 - hooks/hooks.json
+- 参考
+  - [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins)
+    - Apache-2.0, Python
+    - Anthropic 的办公场景插件集合，面向 Claude Cowork，也兼容 Claude Code。每个插件按场景组合 skills、connectors、slash commands 和 subagents。
 
 # FAQ
 

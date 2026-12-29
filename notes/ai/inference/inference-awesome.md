@@ -56,3 +56,32 @@ tags:
     - MIT, Python
 - Reading
   - https://github.com/bentoml/llm-inference-handbook
+
+## 参考
+
+- [ELS-RD/kernl](https://github.com/ELS-RD/kernl)
+  - Apache-2.0, Jupyter Notebook
+  - 基于 Triton 的 PyTorch Transformer GPU 推理优化项目，现已归档；其 Triton 调试器已合入上游并由 Triton 团队维护。
+- [google/gemma.cpp](https://github.com/google/gemma.cpp)
+  - Apache-2.0, C++
+  - Gemma 模型的独立 C++ 推理引擎；上游列出 Gemma 2–3 和 PaliGemma 2 的 CPU 推理，Safetensors 转换工具尚未开源。
+- [neuralmagic/deepsparse](https://github.com/neuralmagic/deepsparse)
+  - 面向 CPU 的稀疏感知推理运行时；社区版本已于 2025-06-02 弃用并停止开发。
+- [1CatAI/1CatRT](https://github.com/1CatAI/1CatRT)
+  - Apache-2.0, Rust, CUDA
+  - 面向 NVIDIA Tesla V100（Volta、SM70）的 LLM 推理引擎，Rust 负责调度和缓存，GPU 使用预编译的 CUDA 12.8 kernel；不能据此推定支持其他 GPU 架构。
+- [facebookincubator/AITemplate](https://github.com/facebookincubator/AITemplate)
+  - Apache-2.0, Python
+  - 将神经网络编译为 CUDA/HIP C++ 推理代码；上游仅测试 NVIDIA SM80+ 和 AMD CDNA2，且不支持全部 PyTorch 算子。
+- [karpathy/llama2.c](https://github.com/karpathy/llama2.c)
+  - MIT, C, PyTorch
+  - 用 PyTorch 训练 Llama 2 架构并以精简 C 程序推理，适合学习推理实现；设计受 llama.cpp 启发。
+- [tairov/llama2.mojo](https://github.com/tairov/llama2.mojo)
+  - MIT, Mojo
+  - 用 Mojo 实现小型 Llama 2 模型推理；上游列出的支持版本为 Mojo 1.1.0 和 MAX 26.6.0。
+- [OpenBMB/BMInf](https://github.com/OpenBMB/BMInf)
+  - Apache-2.0, Python
+  - 低资源大模型推理工具；2.0 面向 Transformer 模型，上游要求 NVIDIA GPU 和 CUDA。
+- [VivekPanyam/carton](https://github.com/VivekPanyam/carton)
+  - Apache-2.0, Rust
+  - 封装不同框架的机器学习模型，提供跨编程语言的统一推理接口。

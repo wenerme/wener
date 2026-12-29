@@ -356,6 +356,9 @@ rules:
 - ngrep
 - [requestly/requestly](https://github.com/requestly/requestly)
   - https://requestly.io/proxyman
+- 参考
+  - [httptoolkit/httptoolkit](https://github.com/httptoolkit/httptoolkit)
+    - 桌面 HTTP(S) 调试工具，可在自己的测试环境中检查请求和响应。此仓库是项目与 issue 入口；应用代码分别维护在 UI 和 Server 仓库。
 
 ## HTTP 代理 {#http-proxy}
 

@@ -9,6 +9,8 @@ title: trpc
 - spec
   - https://trpc.io/docs/rpc
 - 参考
+  - [trpc/trpc#1226](https://github.com/trpc/trpc/pull/1226) - 未合并的 v9 SOA 示例：组合两个服务的 router 类型，客户端按路径前缀选择 link 并移除前缀；不是已合并实现
+  - [Service-Oriented Architecture](https://trpc.io/docs/server/service-oriented-architecture) - 当前文档的方案：共享 tRPC instance，以仅用于类型的 faux gateway 合并 router，客户端自定义 link 分发到各服务；共享 context、error formatter 和 transformer
   - [jlalmes/trpc-openapi](https://github.com/jlalmes/trpc-openapi)
     - 使用 meta 定义路由
       - `.meta({openapi: { method: 'GET', path: '/say-hello', headers: [] } })`

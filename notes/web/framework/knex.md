@@ -10,6 +10,9 @@ title: knex
 - knex-types 基于 db schema 生成 ts
 - 参考
   - [kysely](./kysely.md)
+  - [knex/knex-schema-inspector](https://github.com/knex/knex-schema-inspector)
+    - MIT, TypeScript
+    - 通过已有的 Knex 连接读取表、列等数据库 schema 元数据，供开发工具做 introspection。
   - [Knex QueryLab](https://michaelavila.com/knex-querylab/)
     - Knex to SQL
 - pool

@@ -15,6 +15,10 @@ title: QrCode
   - [libdmtx](https://github.com/dmtx/libdmtx)
     - dmtxread
 - JS
+  - 参考
+    - [ericblade/quagga2](https://github.com/ericblade/quagga2)
+      - MIT, TypeScript
+      - 在浏览器中从摄像头或静态图像定位并解码 EAN、UPC、Code 128 等一维条码，区别于二维码解码器。
   - [mebjas/html5-qrcode](https://github.com/mebjas/html5-qrcode)
     - cross platform HTML5 QR code reader
   - [@zxing/library](https://github.com/zxing-js/library)

@@ -18,6 +18,10 @@ tags:
 - Service
   - https://httpbin.org/
   - https://webhook.site/
+  - 参考
+    - [Netflix/pollyjs](https://github.com/Netflix/pollyjs)
+      - Apache-2.0, JavaScript
+      - 在浏览器或 Node.js 的测试中录制、回放或替换 HTTP 响应，以减少对真实后端的依赖；保存录制件前应去掉凭据和敏感数据。
 - [locustio/locust](https://github.com/locustio/locust)
   - MIT, Python
   - WebUI
@@ -43,6 +47,20 @@ tags:
   - System.Windows.Automation
 - Examples
   - [fastify/benchmarks](https://github.com/fastify/benchmarks)
+- 参考
+  - [apiaryio/dredd](https://github.com/apiaryio/dredd)
+    - MIT, JavaScript
+    - 根据 API 描述验证后端响应；支持 API Blueprint 和 OpenAPI 2，OpenAPI 3 支持为实验性。
+  - [mapbox/pixelmatch](https://github.com/mapbox/pixelmatch)
+    - ISC, JavaScript
+    - 对原始像素数组做感知颜色差异比较，可生成 diff 图，默认忽略检测到的抗锯齿像素；支持 Node.js 和浏览器。
+    - `threshold` 是单像素颜色差异阈值，不是整图允许差异比例。
+  - [rsmbl/Resemble.js](https://github.com/rsmbl/Resemble.js)
+    - MIT, JavaScript
+    - 比较图像差异，支持忽略抗锯齿和指定比较区域。
+  - [gemini-testing/looks-same](https://github.com/gemini-testing/looks-same)
+    - MIT, JavaScript, Node.js
+    - 考虑人眼颜色感知的 PNG 图像对比，适合视觉回归测试
 
 ## Android
 

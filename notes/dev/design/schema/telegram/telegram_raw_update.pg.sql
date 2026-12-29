@@ -12,7 +12,7 @@ create table if not exists telegram_raw_update
   update_id           text        not null, -- Bot API update_id or synthetic MTProto update key
   event_kind          text        not null, -- e.g. Message, EditedMessage, DeletedMessage, CallbackQuery, ChatMember, Reaction
   source_message_id   bigint,
-  dedupe_key          text        not null,
+  dedupe_key          text        not null check (btrim(dedupe_key) <> ''), -- includes stream identity within the account
   occurred_at         timestamptz,
   received_at         timestamptz not null default current_timestamp,
   raw                 jsonb       not null, -- lossless upstream update envelope
@@ -25,7 +25,7 @@ create table if not exists telegram_raw_update
   created_at timestamptz not null default current_timestamp,
   --endregion
 
-  unique (tid, dedupe_key),
+  unique (tid, telegram_account_id, dedupe_key),
   foreign key (tid, telegram_account_id) references telegram_account (tid, id) on delete cascade,
-  foreign key (tid, telegram_chat_id) references telegram_chat (tid, id) on delete set null (telegram_chat_id)
+  foreign key (tid, telegram_account_id, telegram_chat_id) references telegram_chat (tid, telegram_account_id, id) on delete set null (telegram_chat_id)
 );

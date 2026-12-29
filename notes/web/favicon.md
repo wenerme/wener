@@ -8,6 +8,9 @@ title: favicon
   - png 推荐 128+
 - favicon.ico 是未压缩 bitmap - 比较大 - 建议做 16x16
 - 参考
+  - [itgalaxy/favicons](https://github.com/itgalaxy/favicons)
+    - MIT, TypeScript, Node.js
+    - 由源图像生成 favicon、应用图标和相关 HTML 标签；可在构建时生成。
   - [real favicon generator](https://realfavicongenerator.net/)
     - 生成工具
   - [Favicon Standard - 2021 - svg, ico, png and dimensions?](https://stackoverflow.com/questions/48956465)

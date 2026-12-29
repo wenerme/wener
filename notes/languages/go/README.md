@@ -237,6 +237,10 @@ bee run -downdoc=true -gendoc=true
 ## Self Update
 
 - https://github.com/jpillora/overseer
+- 参考
+  - [minio/selfupdate](https://github.com/minio/selfupdate)
+    - MIT, Go
+    - 在运行时替换程序自身的可执行文件，供单文件 Go 程序实现自更新。
 
 ## 参考/Reference
 

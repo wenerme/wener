@@ -133,4 +133,5 @@ interface ISyncProtocol {
   - 使用 jQuery 发起 ajax 请求
 - [WebSocketSyncProtocol](https://github.com/dexie/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncProtocol.js)
   - [WebSocketSyncServer](https://github.com/dexie/Dexie.js/blob/master/samples/remote-sync/websocket/WebSocketSyncServer.js)
+    - 服务端示例涵盖 revision、分批接收变更和冲突处理。示例只存内存，变更日志不会自动清理，不宜直接作为生产存储。
 - [StorageManager](https://dexie.org/docs/StorageManager)

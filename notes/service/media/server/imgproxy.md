@@ -25,6 +25,13 @@ title: imgproxy
     - 获取图像信息
 - 参考
   - HELM https://helm.imgproxy.net/
+  - [cshum/imagor](https://github.com/cshum/imagor)
+    - Apache-2.0, Go, libvips
+    - 可自部署的图片处理服务和 Go 库，采用 Thumbor URL 语法；与 imgproxy、wsrv 的 URL 接口不同，迁移需调整客户端。
+    - [配置与安全文档](https://docs.imagor.net/)
+  - [weserv/images](https://github.com/weserv/images)
+    - BSD-3-Clause, C++, libvips
+    - 可自部署的图片缩放和转换服务，也提供 wsrv.nl 托管端点（原 images.weserv.nl）。
 
 :::caution
 

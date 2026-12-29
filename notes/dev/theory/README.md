@@ -23,6 +23,11 @@ title: 理论
 - [复杂度不对称](./complexity-asymmetry.md)
   - Ashby's Law of Requisite Variety / Lehman's Laws
 - Agent 与组织设计相关理论
+  - [Goal Reasoning](./goal-reasoning/README.md) - 目标从何而来，执行偏离预期时如何重审计划与承诺
+  - [Management Control](./management-control.md) - 目标如何分到各层，如何在结果偏离前干预、事后验证干预是否有效
+  - [Theory of Constraints](./theory-of-constraints.md) - 识别限制整体交付的环节，避免局部提速增加积压
+  - [Organizational Learning](./organizational-learning.md) - 从一次纠偏到未提示的下一次复用，检验和撤回错误规则
+  - [Viable System Model](./viable-system-model.md) - 递归自治、跨单元协调、独立核验和例外通道
   - [GORE / KAOS](./gore/README.md)（[Showcase](./gore/showcase.md)） - 目标导向需求工程（Goal、Requirement/Expectation、AND/OR 分解、Obstacle、Softgoal）
   - [Bounded Rationality](./bounded-rationality/README.md)（[Showcase](./bounded-rationality/showcase.md)） - 有限理性、满意化（Satisficing）与注意力净吸收
   - [Modularity](./modularity/README.md)（[Showcase](./modularity/showcase.md)） - Parnas 模块化、Secret 封装与信息隐藏

@@ -19,6 +19,9 @@ title: PostgreSQL Plan
 - [Performance Tips](https://www.postgresql.org/docs/current/performance-tips.html)
 - 参考
   - [PEV](http://tatiyants.com/pev)
+  - [dalibo/pev2](https://github.com/dalibo/pev2)
+    - PostgreSQL, TypeScript
+    - 图形化展示 PostgreSQL EXPLAIN 执行计划的 Vue 组件。
 
 ## cost
 

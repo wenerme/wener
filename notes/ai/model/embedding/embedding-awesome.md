@@ -21,7 +21,7 @@ tags:
 | bge-m3 | 0.57 | 1024 | 8192 | Multi-function |
 | Qwen3-Embedding | 0.6 / 4 / 8 | 1024 / 2560 / 4096 | 32768 | MRL、Instruction |
 | Qwen3-Reranker | 0.6 / 4 / 8 | - | 32768 | Cross-encoder |
-| Qwen3-VL-Embedding | 2 / 8 | 2048 / 4096 | 32768 | MRL、Instruction、Image |
+| Qwen3-VL-Embedding | [2](https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B) / 8 | 2048 / 4096 | 32768 | MRL、Instruction、Image |
 | Qwen3-VL-Reranker | 2 / 8 | - | 32768 | Multimodal |
 
 ## Resources

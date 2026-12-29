@@ -9,7 +9,30 @@ title: fastify
   - 目前性能最好
   - 推荐使用 schema 校验输入输出
 - 参考
-  - [fastify.io](https://www.fastify.io)
+  - [Getting Started](https://fastify.dev/docs/latest/Guides/Getting-Started/)
+
+## 快速开始
+
+```bash
+npm install fastify
+```
+
+```js title="server.cjs"
+const app = require('fastify')();
+
+app.get('/', async () => ({ hello: 'world' }));
+
+app.listen({ host: '127.0.0.1', port: 3000 }).catch((err) => {
+  console.error(err);
+  process.exitCode = 1;
+});
+```
+
+```bash
+node server.cjs
+# 另开终端，预期返回 {"hello":"world"}
+curl -fsS http://127.0.0.1:3000/
+```
 
 ## 生命周期
 

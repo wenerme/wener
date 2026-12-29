@@ -116,8 +116,11 @@ _编码_
 0/admin,{"sid":"oSO0OpakMV_3jnilAAAA"}
 ```
 
-**参考**
+## 参考
 
+- [Totodore/socketioxide](https://github.com/Totodore/socketioxide)
+  - MIT, Rust, Socket.IO
+  - Rust Socket.IO 服务端实现，集成 Tower 和 Tokio；协议 v5 默认启用，v4 需启用 feature。
 - https://github.com/socketio/socket.io-protocol
 - https://github.com/socketio/engine.io-protocol
 

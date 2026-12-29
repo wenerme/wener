@@ -10,9 +10,10 @@ create table if not exists wecom_message
 
   --region identity
   corp_id           text        not null,
-  source            text        not null default 'MsgAudit', -- e.g. MsgAudit, Kf, Webhook
-  message_id        text        not null, -- WeCom msgid
-  sequence          bigint      not null, -- monotonic MsgAudit seq per corp_id
+  source            text        not null default 'MsgAudit' check (btrim(source) <> ''), -- e.g. MsgAudit, Kf, Webhook
+  source_scope      text        not null default 'Corp' check (source_scope ~ '^[^[:space:]]+$'), -- Corp is reserved for MsgAudit
+  message_id        text        not null check (btrim(message_id) <> ''), -- WeCom msgid
+  sequence          bigint, -- MsgAudit seq only
   message_at        timestamptz not null,
   action            text        not null, -- e.g. send, recall, switch
   type              text,                 -- WeCom msgtype: text, image, revoke, agree, voice, video, card, location, emotion, file, link, weapp, chatrecord, todo, vote, collect, redpacket, meeting, docmsg, markdown, news, calendar, mixed, meeting_voice_call, voip_doc_share, external_redpacket, sphfeed
@@ -68,7 +69,10 @@ create table if not exists wecom_message
   --endregion
 
   unique (tid, id),
-  unique (tid, corp_id, message_id),
+  check ((source = 'MsgAudit') = (sequence is not null)),
+  check ((source = 'MsgAudit') = (source_scope = 'Corp')),
+  unique (tid, corp_id, source, source_scope, message_id),
   unique (tid, corp_id, sequence),
+  unique (tid, corp_id, sequence, message_id),
   foreign key (tid, corp_id) references wecom_corp (tid, corp_id) on delete cascade
 );

@@ -5,6 +5,16 @@ tags:
 
 # Document Awesome
 
+- 参考
+  - [docusealco/docuseal](https://github.com/docusealco/docuseal)
+    - AGPL-3.0, Ruby
+    - 可自部署的文档填写与电子签名平台，也提供云服务。
+  - [unidoc/unioffice](https://github.com/unidoc/unioffice)
+    - Go 文档库，创建和编辑 DOCX、XLSX、PPTX；商业产品，运行需要许可证代码。
+  - [gristlabs/grist-core](https://github.com/gristlabs/grist-core)
+    - Apache-2.0, TypeScript
+    - 可自部署的关系型电子表格服务，文档基于 SQLite；社区版不包含商业版的全部功能。
+
 - WOPI - Web Application Open Platform Interface Protocol
   - https://docs.microsoft.com/en-us/microsoft-365/cloud-storage-partner-program/rest/
 - [Office Open XML](https://en.wikipedia.org/wiki/Office_Open_XML)
@@ -97,9 +107,6 @@ tags:
   - [cantoo-scribe/pdf-lib](https://github.com/cantoo-scribe/pdf-lib)
     - npm @cantoo/pdf-lib
     - fork of [Hopding/pdf-lib](https://github.com/Hopding/pdf-lib)
-- Golang
-  - [unidoc/unioffice](https://github.com/unidoc/unioffice)
-    - .docx, .xlsx, .pptx
 - PHP
   - [PHPOffice/PhpSpreadsheet](https://github.com/PHPOffice/PhpSpreadsheet)
 - Convert/Parse
@@ -117,9 +124,11 @@ tags:
     - Apache-2.0, Python
     - based on libreoffice
 - [FancyGrid/awesome-grid](https://github.com/FancyGrid/awesome-grid)
+  - CC0-1.0
+  - 表格和数据网格库及资源列表。
 - 应用
   - [kevinschaich/mintable](https://github.com/kevinschaich/mintable)
-    - personal finances
+    - 将账户交易汇总到个人财务表格，可从银行对账单 CSV 导入，不必接入 Plaid。
 - 商业
   - https://docxtemplater.com/
     - CE 版本 [open-xml-templating/docxtemplater](https://github.com/open-xml-templating/docxtemplater)
@@ -236,6 +245,7 @@ tags:
   - [dream-num/Luckysheet](./luckysheet.md)
   - [future-architect/cheetah-grid](https://github.com/future-architect/cheetah-grid)
     - MIT, JS, TS, Vue, React
+    - 面向 Web 的数据网格组件。
   - [VisActor/VTable](https://github.com/VisActor/VTable)
     - MIT, TS, React, Vue
     - by 字节跳动
@@ -249,11 +259,10 @@ tags:
     - deps: gl-matrix, @antv/g
   - [handsontable/handsontable](https://github.com/handsontable/handsontable)
     - license **不允许** 商业产品使用
-  - ~~[myliang/x-spreadsheet](https://github.com/myliang/x-spreadsheet)~~
-    - MIT, JS
-    - ⚠️ 开发不活跃
-    - canvas
-    - -> [wolf-table/table](https://github.com/wolf-table/table)
+  - 参考
+    - [myliang/x-spreadsheet](https://github.com/myliang/x-spreadsheet)
+      - MIT, JavaScript, Canvas
+      - 旧版浏览器电子表格组件；上游将后续开发指向 [wolf-table/table](https://github.com/wolf-table/table)。
   - [jspreadsheet/ce](https://github.com/jspreadsheet/ce)
     - MIT
   - [nhn/tui.grid](https://github.com/nhn/tui.grid)
@@ -334,9 +343,6 @@ tags:
 - nocodb
 - [rowyio/rowy](https://github.com/rowyio/rowy)
   - for Firestore
-- [gristlabs/grist-core](https://github.com/gristlabs/grist-core)
-  - Apache-2.0, TS
-  - SQLite
 
 ## 商业
 

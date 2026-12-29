@@ -17,6 +17,9 @@ https://www.game-game.com.ua/
 - MUD / Multi-User Dungeon / Multi-User Domain / 多用户地牢 / 多用户领域
   - [MUD](https://en.wikipedia.org/wiki/MUD)
 - Emulator/RetroGame/PlayStation/NES/GBA/SEGA
+  - 参考
+    - [DerekTurtleRoe/awesome-emulators](https://github.com/DerekTurtleRoe/awesome-emulators)
+      - 按被模拟的主机整理模拟器，表格标明宿主平台和源码是否可用。推荐标记是清单作者的判断。
   - [EmulatorJS](https://github.com/EmulatorJS/EmulatorJS)
     - GPLv3, JS
   - https://github.com/MattCruikshank/emu_ape
@@ -25,6 +28,11 @@ https://www.game-game.com.ua/
   - https://playjs.purei.org/
 - 文字冒险游戏 / Text Adventure Game
   - https://textadventures.co.uk/
+- 即时策略 / RTS
+  - 参考
+    - [OpenHV/OpenHV](https://github.com/OpenHV/OpenHV)
+      - GPL-3.0, C#, OpenRA
+      - 基于 OpenRA 的像素风科幻即时策略游戏；规则可用 MiniYAML 定义，任务可用 Lua 编写。美术素材与代码的许可分开核对。
 - AI 生成类
   - https://midreal.ai/
   - https://aidungeon.com

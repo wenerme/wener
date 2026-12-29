@@ -6,6 +6,7 @@ title: Meilisearch
 
 - [meilisearch/meilisearch](https://github.com/meilisearch/meilisearch)
   - MIT, Rust
+  - 支持容错全文检索，也能结合向量语义检索做混合搜索。
   - LMDB 存储 - mmap
 
 ```bash

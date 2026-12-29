@@ -39,8 +39,9 @@ tags:
 - 可考虑使用 em
 - 参考
   - [Why is my Web Component inheriting styles?](https://lamplightdev.com/blog/2019/03/26/why-is-my-web-component-inheriting-styles/)
-  - [修改 tailwindcss 使用 px 而不是 rem](https://github.com/tailwindlabs/tailwindcss/issues/1232#issuecomment-754804258)
-    - [defaultConfig.stub.js](https://github.com/tailwindlabs/tailwindcss/blob/master/stubs/defaultConfig.stub.js#L7)
+  - [tailwindlabs/tailwindcss#1232](https://github.com/tailwindlabs/tailwindcss/issues/1232)：讨论避免 `rem` 随页面根字号变化的用法，并非 Tailwind 的统一单位开关。
+    - [旧版示例](https://github.com/tailwindlabs/tailwindcss/issues/1232#issuecomment-754804258)在 JS 配置中分别覆盖字号、间距和行高，按根字号 `16px` 换算。
+    - Tailwind v4 的数字间距工具类使用 [`--spacing`](https://tailwindcss.com/docs/functions-and-directives#spacing-function) 作为基准；改它不会把字号和其他 `rem` 值统一换算为 `px`。
 
 ## ShadowRoot.mode
 

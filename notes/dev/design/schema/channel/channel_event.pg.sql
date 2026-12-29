@@ -7,9 +7,10 @@ create table if not exists channel_event
   --endregion
 
   channel_id         text        not null references channel (id),
-  chat_id            text        references channel_chat (id) on delete set null,
+  chat_id            text,
   sender_contact_id  text        references channel_contact (id),
   external_id        text,
+  dedupe_key         text        check (btrim(dedupe_key) <> ''), -- optional stream-scoped event identity
   external_chat_id   text        not null,
   chat_type          text        not null check (chat_type in ('Direct', 'Group', 'Channel')),
   external_message_id text,
@@ -45,5 +46,12 @@ create table if not exists channel_event
   deleted_at timestamptz,
   --endregion
 
-  unique (channel_id, direction, external_id)
+  unique (channel_id, id),
+  foreign key (channel_id, chat_id) references channel_chat (channel_id, id) on delete set null (chat_id)
 );
+
+-- Scoped event keys and upstream IDs have independent namespaces.
+create unique index if not exists channel_event_scoped_key
+  on channel_event (channel_id, direction, dedupe_key) where dedupe_key is not null;
+create unique index if not exists channel_event_external_key
+  on channel_event (channel_id, direction, external_id) where dedupe_key is null and external_id <> '';

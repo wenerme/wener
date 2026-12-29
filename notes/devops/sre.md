@@ -23,6 +23,16 @@ title: SRE
   - https://sre.google/books/
   - https://news.ycombinator.com/item?id=40478470
 
+## 故障排查 Agent
+
+- 参考
+  - [Tracer-Cloud/opensre](https://github.com/Tracer-Cloud/opensre)
+    - Apache-2.0, Python
+    - 诊断 CI 失败和生产故障，可接入 CI、云基础设施与可观测性工具。
+  - [mezmo/aura](https://github.com/mezmo/aura)
+    - Apache-2.0, Rust, OpenTelemetry
+    - 用 TOML 定义排障 Agent、可调用工具和审批策略；可追踪模型调用、工具执行和编排过程。
+
 ## SRE Book
 
 - https://sre.google/sre-book/table-of-contents/

@@ -8,11 +8,16 @@ tags:
 ## Server
 
 - iRedMail
+- 参考
+  - [mjl-/mox](https://github.com/mjl-/mox)
+    - MIT, Go
+    - 自托管邮件服务器，支持 SMTP、IMAP 和 Webmail。
 - [mail-in-a-box/mailinabox](https://github.com/mail-in-a-box/mailinabox)
   - CC0-1.0
 - [docker-mailserver/docker-mailserver](https://github.com/docker-mailserver/docker-mailserver)
-- [foxcpp/maddy](https://github.com/foxcpp/maddy) - all-in-one mail server
-  - GPLv3, Golang
+- [foxcpp/maddy](https://github.com/foxcpp/maddy)
+  - GPL-3.0, Go
+  - 组合式一体化邮件服务器，提供 SMTP 和 IMAP 服务。
 - [tomav/docker-mailserver](https://github.com/tomav/docker-mailserver)
 - [Mailu/Mailu](https://github.com/Mailu/Mailu)
   - MIT, Python
@@ -80,8 +85,19 @@ tags:
 
 ## Client
 
+## Testing
+
+- 参考
+  - [axllent/mailpit](https://github.com/axllent/mailpit)
+    - MIT, Go, SMTP
+    - 开发时接收测试邮件，可在 Web 界面查看，或通过 API 在集成测试中断言邮件内容。
+
 ## Templat
 
+- 参考
+  - [soheilpro/mailwind](https://github.com/soheilpro/mailwind)
+    - MIT, JavaScript, Tailwind CSS
+    - Mailwind 为 HTML 邮件生成 Tailwind CSS 或内联样式的 HTML。
 - [sofn-xyz/mailing](https://github.com/sofn-xyz/mailing)
   - MIT, TS
   - Build, test, send emails with React

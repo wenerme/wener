@@ -10,6 +10,9 @@ title: Yolo
 - YOLOv3
 - YOLOv4
   - [AlexeyAB/darknet](https://github.com/AlexeyAB/darknet)
+    - C, CUDA
+    - Darknet 的 YOLOv4 实现，支持训练自定义目标检测器及对图像、视频推理。
+    - 历史 YOLO 实现；GPU 构建依赖 CUDA 等工具链，预训练权重单独下载并需核对其许可。仓库 LICENSE 将 Darknet 代码声明为 public domain。
 - YOLOv5
   - by Ultralytics
   - [ultralytics/yolov5](https://github.com/ultralytics/yolov5)
@@ -54,6 +57,9 @@ title: Yolo
     - **AGPLv3**
     - ~/.config/Ultralytics/settings.json
 - 参考
+  - [open-mmlab/mmyolo](https://github.com/open-mmlab/mmyolo)
+    - GPL-3.0, Python, PyTorch
+    - 基于 MMDetection 的 YOLO 系列工具箱，支持包括 YOLOv5、YOLOv8 和 YOLOX 在内的多种检测模型。
   - [Eric-Canas/qrdet](https://github.com/Eric-Canas/qrdet)
     - 检测 QR Code
     - YOLOv8

@@ -5,6 +5,9 @@ title: AlpineLinux Install
 # AlpineLinux Install
 
 - iso 会加载 /dev/vda1/apkovl
+- 参考
+  - [52fancy/NetInstallAlpine](https://github.com/52fancy/NetInstallAlpine)
+    - Alpine 网络安装脚本，要求现有 Linux 支持 GRUB 并预装 curl 和 OpenSSH；README 对 Alpine 3.16 以下的 SSH 登录有额外提示。
 
 ## Tips
 

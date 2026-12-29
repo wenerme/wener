@@ -273,6 +273,10 @@ $$
   - RMSprop - Root Mean Square Propagation - 均方根传播
   - Adam - Adaptive Moment Estimation - 自适应矩估计
     - 目前最流行的优化器之一，它结合了动量法和RMSprop的优点，具有较快的收敛速度和较好的性能
+- 参考
+  - [lucidrains/Adan-pytorch](https://github.com/lucidrains/Adan-pytorch)
+    - MIT, Python, PyTorch
+    - Adan 优化器的 PyTorch 实现；上游另有论文作者的官方实现。
 
 ## ascending similarity score
 

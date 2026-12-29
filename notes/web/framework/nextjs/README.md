@@ -16,6 +16,8 @@ title: NextJS
 
 
 - [vercel/next.js](https://github.com/vercel/next.js)
+  - MIT, JavaScript, React
+  - React 全栈 Web 框架。App Router 与 Pages Router 并存，下面的 `_app.js`、`_document.js` 属于 Pages Router。
 - 页面自定义
   - [默认特殊页面内容](https://github.com/zeit/next.js/tree/master/packages/next/pages)
   - `_document.js`
@@ -42,6 +44,9 @@ title: NextJS
     - PR [#11949](https://github.com/vercel/next.js/pull/11949)
       - 页面导出 `const config={unstable_runtimeJS: false}`
 - 参考
+  - [bufferhead-code/nextjs-use-php](https://github.com/bufferhead-code/nextjs-use-php)
+    - MIT, TypeScript
+    - 在 Next.js 中使用 `use php` 的实验项目；作者明确不建议用于实际应用。
   - [Persistent Layout Patterns in Next.js](https://adamwathan.me/2019/10/17/persistent-layout-patterns-in-nextjs/)
   - https://github.com/kirill-konshin/next-redux-wrapper
   - i18n https://github.com/isaachinman/next-i18next/issues/274

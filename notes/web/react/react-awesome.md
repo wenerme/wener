@@ -63,6 +63,13 @@ npm add date-fns lodash-es react-fast-compare
 - [React Patterns](https://reactpatterns.com/)
 - [Glossary + Explain](https://github.com/reactwg/react-18/discussions/46)
 
+## 侧边导航
+
+- 参考
+  - [azouaoui-med/react-pro-sidebar](https://github.com/azouaoui-med/react-pro-sidebar)
+    - MIT, TypeScript, React
+    - 提供可自定义的侧边导航组件。
+
 ## 通用 UI 组件 {#ui-framework}
 
 - tailwindcss+[daisyui](../style/daisy/README.md)
@@ -72,7 +79,10 @@ npm add date-fns lodash-es react-fast-compare
 - TailwindCSS
   - [rewindui/rewindui](https://github.com/rewindui/rewindui)
   - [StaticMania/keep-react](https://github.com/StaticMania/keep-react)
-  - [lmsqueezy/wedges](https://github.com/lmsqueezy/wedges)
+  - 参考
+    - [lmsqueezy/wedges](https://github.com/lmsqueezy/wedges)
+      - MIT, TypeScript, React
+      - 基于 Wedges Design System、Radix primitives 和 Tailwind CSS 的可定制组件库。
 - [palantir/blueprint](https://github.com/palantir/blueprint)
   - CSS 样式定义 + React 封装组件
   - 很多组件都可以直接 HTML + CSS 类定义达到效果 - 非常清晰明了
@@ -188,11 +198,20 @@ npm add date-fns lodash-es react-fast-compare
 
 ## 专用 UI 组件 {#ui-component}
 
+- 参考
+  - [gilbarbara/react-inlinesvg](https://github.com/gilbarbara/react-inlinesvg)
+    - MIT, TypeScript, React
+    - 加载 SVG 并内联成 React 页面中的 `<svg>`，可用 CSS 控制图形样式。
 - Select/Tag/Input
+  - 参考
+    - [s-yadav/react-number-format](https://github.com/s-yadav/react-number-format)
+      - MIT, JavaScript, React
+      - `NumericFormat` 处理千分位和数值前后缀；`PatternFormat` 处理固定样式的数字输入，两者都会管理编辑时的光标位置。
   - [react-tags/react-tags](https://github.com/react-tags/react-tags)
     - npm:react-tag-input
     - react-dnd
   - [yairEO/tagify](https://github.com/yairEO/tagify)
+    - 将 input 或 textarea 转为标签输入，支持建议列表、校验及文本与标签混排，也提供 React 集成。
   - [rc-select](./react-component.md#rc-select)
   - [jedwatson/react-select](https://github.com/jedwatson/react-select)
     - @floating-ui/core, @emotion/react, stylis
@@ -245,8 +264,11 @@ npm add date-fns lodash-es react-fast-compare
     - [6pac/SlickGrid](https://github.com/6pac/SlickGrid)
   - [react-dropzone/react-dropzone](https://github.com/react-dropzone/react-dropzone)
 - Query Builder
-  - [ukrbublik/react-awesome-query-builder](https://github.com/ukrbublik/react-awesome-query-builder)
   - [react-querybuilder/react-querybuilder](https://github.com/react-querybuilder/react-querybuilder)
+  - 参考
+    - [ukrbublik/react-awesome-query-builder](https://github.com/ukrbublik/react-awesome-query-builder)
+      - MIT, JavaScript, React
+      - 构建查询过滤条件，支持导出 SQL、MongoDB 和 JsonLogic 等格式。
 - layout
   - [react-grid-layout/react-grid-layout](https://github.com/react-grid-layout/react-grid-layout)
     - 动态网格布局组件
@@ -298,6 +320,10 @@ npm add date-fns lodash-es react-fast-compare
     - build dashboards
     - 构建 Dashboard
 - Toast/Interactive/Notification
+  - 参考
+    - [emilkowalski/sonner](https://github.com/emilkowalski/sonner)
+      - MIT, TypeScript, React
+      - React Toast 组件：在应用中挂载 `Toaster` 后，用 `toast()` 触发通知。
   - [react-hot-toast](https://github.com/timolins/react-hot-toast)
     - 12kB/4.7kB
       - goober 2.5kB/1.3kB
@@ -306,6 +332,7 @@ npm add date-fns lodash-es react-fast-compare
     - for Material UI
   - [react-toastify](https://github.com/fkhadra/react-toastify)
     - 需要 import css
+    - [v10.0.0](https://github.com/fkhadra/react-toastify/releases/tag/v10.0.0) 要求 React 18，`closeOnClick` 默认值从 `true` 改为 `false`。
 - Tree
   - [dgreene1/react-accessible-treeview](https://github.com/dgreene1/react-accessible-treeview)
   - rc-tree
@@ -320,7 +347,8 @@ npm add date-fns lodash-es react-fast-compare
   - [rpearce/react-medium-image-zoom](https://github.com/rpearce/react-medium-image-zoom)
     - 类似 medium 的点击图片放大
   - [xiaolin/react-image-gallery](https://github.com/xiaolin/react-image-gallery)
-    - 图片浏览
+    - MIT, TypeScript, React
+    - 图片轮播组件，支持缩略图导航、触屏滑动和全屏展示。
   - [guonanci/react-images-viewer](https://github.com/guonanci/react-images-viewer)
     - 55kB
   - [nolimits4web/swiper](https://github.com/nolimits4web/swiper)
@@ -376,8 +404,18 @@ npm add date-fns lodash-es react-fast-compare
 - 动画
   - [daybrush/scenejs](https://github.com/daybrush/scenejs)
   - [framer/motion](https://github.com/framer/motion)
+  - 参考
+    - [woofers/react-wavify](https://github.com/woofers/react-wavify)
+      - MIT, TypeScript, React
+      - 生成动态波浪效果的 React 组件。
 - modal
+  - 参考
+    - [chenjiahan/rodal](https://github.com/chenjiahan/rodal)
+      - MIT, CSS, React
+      - 带入场和出场动画的 React 弹窗；支持配置遮罩点击、Escape 关闭和动画结束回调。
   - [eBay/nice-modal-react](https://github.com/eBay/nice-modal-react)
+    - MIT, TypeScript, React
+    - 管理 modal 的显示状态，与具体 UI 组件解耦。
   - react-responsive-modal
 - link preview
   - [Dhaiwat10/react-link-preview](https://github.com/Dhaiwat10/react-link-preview)
@@ -388,6 +426,18 @@ npm add date-fns lodash-es react-fast-compare
 - input
   - react-textarea-autosize
 - table/Spreadsheet/Excel/Data Grid
+  - 参考
+    - [komarovalexander/ka-table](https://github.com/komarovalexander/ka-table)
+      - MIT, TypeScript, React
+      - React 数据表格，支持排序、筛选、分组、编辑和行列虚拟滚动。
+    - [glideapps/glide-data-grid](https://github.com/glideapps/glide-data-grid)
+      - MIT, TypeScript, React
+      - 可自定义单元格渲染的 React 数据网格。
+      - [v5.0.0](https://github.com/glideapps/glide-data-grid/releases/tag/v5.0.0) 移除了 `styled-components` 依赖，需要显式导入网格 CSS，自定义主题由 `DataEditor` 的 `theme` 属性传入。
+    - [denisraslov/react-spreadsheet-grid](https://github.com/denisraslov/react-spreadsheet-grid)
+      - MIT, JavaScript, React
+      - 历史参考：类 Excel 的可编辑表格，支持自定义单元格编辑器、键盘操作和调整列宽。
+      - 66kB, 17kB
   - 两种 sheet 数据格式
     - 1. `object[]` - 贴近 Table/数据表/DataGrid
       - 适用于有逻辑处理
@@ -413,14 +463,13 @@ npm add date-fns lodash-es react-fast-compare
     - fast-formula-parserm, jstat, es-abstract
     - fast-formula-parser -> chevrotain, jstat - 体积比较大
     - ~~hot-formula-parser~~ -> ~~@handsontable/formulajs~~ License 原因
-  - ~~[react-spreadsheet-grid](https://github.com/denisraslov/react-spreadsheet-grid)~~
-    - MIT, JS
-    - 66kB, 17kB
   - [@silevis/reactgrid](https://github.com/silevis/reactgrid)
     - MIT, TS
     - 250kB, 68kB
-  - ~~[react-datasheet](https://github.com/nadbm/react-datasheet)~~
-    - ⚠️ 不再维护
+  - 参考
+    - [nadbm/react-datasheet](https://github.com/nadbm/react-datasheet)
+      - MIT, JavaScript, React
+      - 在 React 中渲染和编辑电子表格单元格。上游已停止主动开发。
 - i18n - [Unicode Language and Locale Identifiers](https://www.unicode.org/reports/tr35/tr35-59/tr35.html#Identifiers)
   - [i18next/react-i18next](https://github.com/i18next/react-i18next)
   - [i18next/next-i18next](https://github.com/i18next/next-i18next)
@@ -493,14 +542,15 @@ npm add date-fns lodash-es react-fast-compare
   - [NotionX/react-notion-x](https://github.com/NotionX/react-notion-x)
 - [bvaughn/planner](https://github.com/bvaughn/planner)
 - [ReactTooltip/react-tooltip](https://github.com/ReactTooltip/react-tooltip)
+  - MIT, JavaScript, React
+  - React tooltip 组件。
 - [floatingui](https://floating-ui.com/)
 - [reaviz](https://github.com/reaviz)
   - [reaviz](https://github.com/reaviz/reaviz)
     - Data visualization
-  - [reaflow](https://github.com/reaviz/reaflow)
+  - [reaviz/reaflow](https://github.com/reaviz/reaflow)
     - Apache-2.0, TS
-    - flow
-    - layout ELKJS
+    - React 流程图和工作流编辑器，使用 ELKJS 布局。
   - [reagraph](https://github.com/reaviz/reagraph)
     - Apache-2.0, TS
     - WebGL, network graph
@@ -581,6 +631,10 @@ npm add date-fns lodash-es react-fast-compare
   - 支持 SSR
 - [gregberge/loadable-components](https://github.com/gregberge/loadable-components)
   - 异步加载组件
+- 参考
+  - [MatthewHerbst/react-to-print](https://github.com/MatthewHerbst/react-to-print)
+    - MIT, TypeScript, React
+    - 在浏览器中打印指定 React 组件的内容。
 - ~~[its-danny/use-lilius](https://github.com/its-danny/use-lilius)~~
   - date-fns
   - DateInput
@@ -693,12 +747,24 @@ npm add date-fns lodash-es react-fast-compare
 
 ## Hooks
 
+- 参考
+  - [astoilkov/use-local-storage-state](https://github.com/astoilkov/use-local-storage-state)
+    - MIT, TypeScript, React
+    - 将 React 状态保存到 `localStorage`，通过 `storage` 事件在同源标签页间同步。支持 SSR；存储写入不可用时可回退到内存。
+  - [juliencrn/usehooks-ts](https://github.com/juliencrn/usehooks-ts)
+    - MIT, TypeScript, React
+    - React Hooks 库，包含状态、浏览器 API 和事件处理等常用 hooks。
 - [streamich/react-use](https://github.com/streamich/react-use)
   - 74kB/20kB
 - [alibaba/hooks](https://github.com/alibaba/hooks)
 - [riktar/uncino](https://github.com/riktar/uncino)
 
 ## 状态管理
+
+- 参考
+  - [LegendApp/legend-state](https://github.com/LegendApp/legend-state)
+    - MIT, TypeScript, React
+    - 基于 observable 的细粒度响应式状态库，提供 React 绑定以及持久化和同步插件。
 
 :::tip In React State vs Outside State
 
@@ -779,7 +845,9 @@ npm add date-fns lodash-es react-fast-compare
     - global state for React with Hooks API without Context API
   - [dai-shi/react-hooks-worker](https://github.com/dai-shi/react-hooks-worker)
     - custom hooks for web workers
-- [effector](https://github.com/effector/effector)
+- [effector/effector](https://github.com/effector/effector)
+  - MIT, TypeScript
+  - 基于 event、store 和 effect 的状态管理库。
   - Application stores should be as light as possible
   - Application stores should be freely combined
   - Autonomy from controversial concepts
@@ -871,6 +939,10 @@ npm add date-fns lodash-es react-fast-compare
 
 ## 开发工具/生态
 
+- 参考
+  - [open-source-labs/ReacType](https://github.com/open-source-labs/ReacType)
+    - MIT, TypeScript, React
+    - 拖拽搭建 React 组件原型，可预览组件代码并导出 React / TypeScript 工程。
 - [storybookjs/storybook](https://github.com/storybookjs/storybook)
   将 UI 开发从主应用分离
   - 不清楚如何选择，那就选择 Storybook
@@ -933,6 +1005,18 @@ npm add date-fns lodash-es react-fast-compare
 
 ## 参考
 
+- [saas-js/saas-ui](https://github.com/saas-js/saas-ui)
+  - MIT, TypeScript, Chakra UI
+  - 面向 B2B 应用和仪表盘的 React 组件与样式配置。
+- [artsy/fresnel](https://github.com/artsy/fresnel)
+  - MIT, TypeScript, React
+  - 基于媒体查询的响应式布局；SSR 默认渲染所有断点并用 CSS 显示匹配项，客户端启动后移除不需要的内容。
+- [ahmadbilaldev/langui](https://github.com/ahmadbilaldev/langui)
+  - MIT, HTML, Tailwind CSS
+  - 可复制的 AI 应用界面组件，包括聊天和提示词界面。
+- [zerosoul/rc-bullets](https://github.com/zerosoul/rc-bullets)
+  - MIT, JavaScript, React
+  - 基于 CSS 动画的弹幕组件，支持自定义 React 弹幕内容。
 - [alan2207/bulletproof-react](https://github.com/alan2207/bulletproof-react)
 - [Shopify/hydrogen](https://github.com/Shopify/hydrogen)
 
@@ -995,6 +1079,7 @@ npm add date-fns lodash-es react-fast-compare
   - [wojtekmaj/react-pdf](https://github.com/wojtekmaj/react-pdf)
     - 显示 PDF - 使用 pdfjs 并非 React 渲染
 - [chentsulin/awesome-react-renderer](https://github.com/chentsulin/awesome-react-renderer)
+  - React renderer 资源列表。
 
 ## 有趣
 

@@ -11,6 +11,8 @@ title: OLAP Database Awesome
     - ClickHouse 官方 JavaScript client。
 - kylin
 - [trinodb/trino](https://github.com/trinodb/trino)
+  - Apache-2.0, Java
+  - 分布式 SQL 查询引擎，通过连接器查询不同数据源，适用于大规模分析。
   - [之前的 presto](https://trino.io/blog/2020/12/27/announcing-trino.html)
 - greenplum
 - [apache/pinot](https://github.com/apache/pinot)

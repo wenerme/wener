@@ -15,6 +15,9 @@ title: etcd
 - 存储 [etcd-io/bbolt](https://github.com/etcd-io/bbolt)
 - 参考
   - https://etcd.io/docs/v3.5/integrations/
+  - [evildecay/etcdkeeper](https://github.com/evildecay/etcdkeeper)
+    - MIT, JavaScript
+    - ETCD Keeper 是 etcd 2.x 和 3.x 的 Web 客户端；最近发行版 v0.7.8 为 2024-09。
 - v3 API
 - RBAC
 

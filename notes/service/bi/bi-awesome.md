@@ -18,6 +18,10 @@ tags:
   - ISC, JS
   - https://observablehq.com/plot/
 - BI/Business Intelligence
+  - 参考
+    - [ankane/blazer](https://github.com/ankane/blazer)
+      - MIT, Ruby, Rails
+      - 在 Rails 中使用 SQL 探索数据，创建图表和仪表盘。
   - Metabase
   - Redash
   - Superset

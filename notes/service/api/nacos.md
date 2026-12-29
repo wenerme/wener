@@ -24,6 +24,10 @@ title: nacos
 - [alibaba/nacos](https://github.com/alibaba/nacos)
   - dynamic Naming And COnfiguration Service
   - 服务发现、配置管理、服务管理
+- 参考
+  - [nacos-group/nacos-sdk-nodejs](https://github.com/nacos-group/nacos-sdk-nodejs)
+    - Apache-2.0, TypeScript
+    - Nacos Node.js SDK；仓库中的 3.x 尚未发布，目标支持 Node.js 18+ 和 Nacos Server 2.5+。
 - https://github.com/alibaba/nacos/blob/master/distribution/conf/application.properties
   - server.servlet.contextPath=/nacos
 - https://github.com/alibaba/nacos/blob/master/distribution/bin/startup.sh

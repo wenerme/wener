@@ -324,11 +324,14 @@ npx --package @7nohe/openapi-react-query-codegen openapi-rq -i ./petstore.yaml
 - widdershins
   - OpenAPI -> slate markdown
 - [Redocly/redoc](https://github.com/Redocly/redoc)
+  - MIT, TypeScript
+  - 将 OpenAPI 等 API 定义渲染为 API 参考文档。
 - swagger
 - graphql
 - OpenAPI
 - [syroegkin/swagger-markdown](https://github.com/syroegkin/swagger-markdown)
-  - 只支持 v2
+  - MIT, TypeScript
+  - 将 Swagger 2.0、OpenAPI 3.0 和 3.1 定义转换为 Markdown。
 
 ## API IDE/Client
 
@@ -415,6 +418,8 @@ npx --package @7nohe/openapi-react-query-codegen openapi-rq -i ./petstore.yaml
 ## 参考
 
 - [public-apis/public-apis](https://github.com/public-apis/public-apis)
+  - MIT, Python
+  - 按类别整理公开 API，列出认证、HTTPS 和 CORS 等信息；各 API 的使用条件以提供方为准。
 - https://www.postman.com/ai-engineer/generative-ai-apis/overview
 - [How Uber Engineering Evaluated JSON Encoding and Compression Algorithms to Put the Squeeze on Trip Data](https://eng.uber.com/trip-data-squeeze-json-encoding-compression/)
   - 2016-02

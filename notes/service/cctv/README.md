@@ -48,6 +48,8 @@ UVA|
   - https://github.com/nathan242/ipcam-cctv
   - https://github.com/zgwit/webrtc-streamer
 - 参考
+  - [ispysoftware/iSpy](https://github.com/ispysoftware/iSpy)
+    - Windows 视频监控软件，可对自有摄像头做预览、按画面变化触发录像。这里是 iSpy 源码仓库，与厂商另行提供的 Agent DVR 不同。
   - GB/T 28181 https://github.com/GB28181/Awesome
   - GB/T 28181-2016 公共安全视频监控联网系统信息传输、交换、控制技术要求
   - https://learncctv.com/ultimate-security-camera-guide-1/

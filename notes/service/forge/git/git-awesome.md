@@ -14,6 +14,13 @@ tags:
   - [HN](https://news.ycombinator.com/item?id=26980731)
 - https://monorepo.tools/
 - Things I wish everyone knew about Git https://blog.plover.com/prog/git/tips.html
+- 参考
+  - [neel1996/gitconvex](https://github.com/neel1996/gitconvex)
+    - Apache-2.0, JavaScript
+    - Git 仓库管理 Web 界面，提供桌面和 Docker 发行方式；从源码构建需要 libgit2。
+  - [tummychow/git-absorb](https://github.com/tummychow/git-absorb)
+    - BSD-3-Clause, Rust, Git
+    - 判断暂存改动对应当前分支的哪些提交，并生成 `fixup!` 提交。可先检查结果，再决定是否用 autosquash 合并。
 
 ## Learn
 

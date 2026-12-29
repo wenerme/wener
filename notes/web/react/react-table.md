@@ -4,9 +4,11 @@ title: react-table
 
 # react-table
 
-- [tannerlinsley/react-table](https://github.com/tannerlinsley/react-table)
-  - 基于 Hook 功能强大的 Table 组件
-- v8+ 框架无关,不再使用插件模式
+- 参考
+  - [TanStack/table](https://github.com/TanStack/table)
+    - MIT, TypeScript
+    - v8 起将排序、过滤、分页等逻辑放在框架无关的核心中，React 用 `@tanstack/react-table` 适配。
+    - 从 v7 升级时需将插件模式换成 v8 的 API。
 
 :::caution
 

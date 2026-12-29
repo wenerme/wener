@@ -6,9 +6,11 @@
 -- atlas:import service-account/main.sql
 -- atlas:import auth/main.sql
 -- atlas:import rbac/main.sql
+-- atlas:import project/main.sql
 -- atlas:import oauth/main.sql
 -- atlas:import system/main.sql
 -- atlas:import entity/main.sql
+-- atlas:import case/main.sql
 -- atlas:import service/main.sql
 -- atlas:import channel/main.sql
 -- atlas:import subscription/main.sql
@@ -19,8 +21,12 @@
 -- atlas:import edms/main.sql
 -- atlas:import crm/main.sql
 -- atlas:import hub/main.sql
+-- atlas:import linear/main.sql
+-- atlas:import gitlab/main.sql
+-- atlas:import feishu/main.sql
 -- atlas:import telegram/main.sql
 -- atlas:import wechat/main.sql
 -- atlas:import wecom/main.sql
 -- atlas:import ai/main.sql
 -- atlas:import entity/entity_comment.fk.pg.sql
+-- atlas:import entity/entity_case.fk.pg.sql

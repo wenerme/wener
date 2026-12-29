@@ -96,3 +96,9 @@ END:VCALENDAR
 - `DTSTART;VALUE=DATE:20261207` 表示全天事件的起始日期。`VEVENT` 的 `DTEND` 不含结束边界；单日全天事件如显式写 `DTEND`，应写 `DTEND;VALUE=DATE:20261208`。
 - 内容行形如 `NAME;PARAM=VALUE:内容`，以 CRLF 结束。超过 75 字节的行应折行，续行用空格或制表符开头；解析前先去掉折行标记。
 - `RRULE`、`RDATE` 和 `EXDATE` 定义重复时点；规则语法见 [RRULE](../../languages/dsl/rrule.md)。[CalDAV](https://www.rfc-editor.org/rfc/rfc4791) 是访问和同步日历的协议。
+
+## 参考
+
+- [adamgibbons/ics](https://github.com/adamgibbons/ics)
+  - ISC, JavaScript
+  - 生成 iCalendar 事件和 `.ics` 文件。

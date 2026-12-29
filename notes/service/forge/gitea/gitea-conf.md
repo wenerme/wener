@@ -57,6 +57,11 @@ REQUIRE_SIGNIN_VIEW=false
   - [中文](https://docs.gitea.io/zh-cn/config-cheat-sheet/)
 - [app.example.ini](https://github.com/go-gitea/gitea/blob/main/custom/conf/app.example.ini)
 
+## LFS 对象存储
+
+- LFS 对象可以存到 MinIO/S3 兼容存储。使用 `[lfs]` 下的 `STORAGE_TYPE` 选择后端，可引用命名的 `[storage.*]` 配置；实际配置项按部署版本的 [Configuration Cheat Sheet](https://docs.gitea.com/administration/config-cheat-sheet) 核对。
+- 改后端不等于旧对象已迁移。先核对现有 LFS 对象的复制和读取结果，再考虑清理源存储。[go-gitea/gitea#12518](https://github.com/go-gitea/gitea/pull/12518/files) 是 LFS 引入 MinIO 支持时的实现记录。
+
 ## action
 
 ```ini

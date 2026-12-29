@@ -22,7 +22,8 @@ tags:
   - [gitpod-io/gitpod](https://github.com/gitpod-io/gitpod)
     - AGPLv3, Go
   - [gitpod-io/openvscode-server](https://github.com/gitpod-io/openvscode-server)
-    - MIT
+    - MIT, TypeScript
+    - 在远程机器运行 VS Code，通过浏览器访问。
   - [eclipse/openvsx](https://github.com/eclipse/openvsx)
     - ELPv2, Java
     - open-source registry for VS Code extensions

@@ -22,7 +22,7 @@ tags:
 
 ## Agent Session
 
-`ai_agent_session.id` 是 [Agent Session Service](../../../service/agent-session.md) 的会话 ID。一个 Session 可以跨多次 Run、进程重启和 Sandbox 重建；服务通过 Adapter 接入各运行器。
+`ai_agent_session.id` 是 [Agent Session Service](../../../service/agent/session.md) 的会话 ID。一个 Session 可以跨多次 Run、进程重启和 Sandbox 重建；服务通过 Adapter 接入各运行器。
 
 | `runtime_mode` | 执行与控制                                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------------------------- |

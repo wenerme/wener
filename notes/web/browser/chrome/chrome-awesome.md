@@ -6,9 +6,8 @@ tags:
 # Chrome Awesome
 
 - [ChromeDevTools/awesome-chrome-devtools](https://github.com/ChromeDevTools/awesome-chrome-devtools)
-- [Chrome Flags for Tooling](https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md)
+  - Chrome DevTools 与 CDP 工具和资源索引。
 - https://chromedevtools.github.io/devtools-protocol/
-- https://github.com/GoogleChrome/chrome-launcher/blob/master/docs/chrome-flags-for-tools.md
 - https://niek.github.io/chrome-features/
 - [blink features](https://source.chromium.org/chromium/chromium/src/+/master:out/Debug/gen/third_party/blink/renderer/platform/runtime_enabled_features.cc;l=1559;drc=170473ad887b7990079f1f996b126548569c5902)
 - [RuntimeEnabledFeatures](https://chromium.googlesource.com/chromium/src/+/master/third_party/blink/renderer/platform/RuntimeEnabledFeatures.md)
@@ -18,6 +17,15 @@ tags:
 - CDP
   - [gildas-lormeau/simple-cdp](https://github.com/gildas-lormeau/simple-cdp)
     - 用于通过 Chrome DevTools Protocol 操作 Chromium 浏览器的轻量 JS 库。
+- 参考
+  - [deathau/markdownload](https://github.com/deathau/markdownload)
+    - Apache-2.0, JavaScript
+    - 浏览器扩展，将网页裁剪并下载为 Markdown；不保证适用于所有网站。
+  - [Chrome Flags for Tooling](https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md)
+    - 按截图、性能测量等浏览器测试场景解释启动参数。按用途和 Chrome 版本选择，不宜整份照搬。
+  - [dutiyesh/chrome-extension-cli](https://github.com/dutiyesh/chrome-extension-cli)
+    - MIT, JavaScript, Webpack
+    - 生成预配置 Webpack 的 Chrome 扩展项目。
 
 ## Awesome
 

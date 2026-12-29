@@ -32,8 +32,13 @@ tags:
   - Chinese text-to-speech engine
 - https://gist.github.com/alotaiba/1728771
   - https://cloud.google.com/speech/docs/languages
-- [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)
 - [see2023/Bert-VITS2-ext](https://github.com/see2023/Bert-VITS2-ext)
+- 参考
+  - [RVC-Boss/GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS)
+    - 少样本语音合成和声音克隆工具；支持跨语言推理，训练与推理环境需按上游的 Python、PyTorch 和设备组合选择。
+  - [huggingface/speech-to-speech](https://github.com/huggingface/speech-to-speech)
+    - Apache-2.0, Python
+    - 本地语音对话，VAD、STT、LLM、TTS 可分别替换；服务端通过 WebSocket 或 WebRTC 提供 OpenAI Realtime 协议。
 
 ```bash
 # Google TTS

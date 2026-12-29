@@ -4,8 +4,7 @@ title: OpenRC
 
 # OpenRC
 
-- [OpenRC](https://github.com/OpenRC/openrc) 是什么？
-  - BSD-2, C, Shell
+- OpenRC
   - 跨平台轻量级 init 系统
     - 支持 Linux, FreeBSD, NetBSD
     - 核心 900k
@@ -20,6 +19,10 @@ title: OpenRC
   - PREFIX
 - https://github.com/OpenRC/openrc/blob/master/init.d/bootmisc.in
 - https://github.com/OpenRC/openrc/blob/master/etc/rc.conf
+- 参考
+  - [OpenRC/openrc](https://github.com/OpenRC/openrc)
+    - BSD-2-Clause, C, Shell
+    - 基于依赖关系的 init 系统，通常与系统提供的 `/sbin/init` 配合使用；静态构建不支持 PAM。
 
 | rc_sys         | for                                         |
 | -------------- | ------------------------------------------- |

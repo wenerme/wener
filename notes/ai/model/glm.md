@@ -17,6 +17,13 @@ title: GLM
 - `<answer>`
 - `</answer>`
 
+## ChatGLM2-6B
+
+- 参考
+  - [lewangdev/chatglm2-6b-colab](https://github.com/lewangdev/chatglm2-6b-colab)
+    - Apache-2.0, Jupyter Notebook
+    - 在 Colab 运行 ChatGLM2-6B 的 notebook，提供 INT4 和 FP16 示例；实际运行受 Colab 资源可用性影响。
+
 ## glm-ocr
 
 ```yaml

@@ -19,6 +19,10 @@ tags:
 :::
 
 - supervisor ~= process manager/monitor
+- 参考
+  - [davmac314/dinit](https://github.com/davmac314/dinit)
+    - Apache-2.0, C++
+    - 支持依赖管理的服务监督器，也可作为 init 系统。
 - [supervisor](https://github.com/Supervisor/supervisor)
   - size: 4161536
   - Python

@@ -8,6 +8,10 @@ tags:
 
 https://promptup.net/
 
+- 参考
+  - [JushBJJ/Mr.-Ranedeer-AI-Tutor](https://github.com/JushBJJ/Mr.-Ranedeer-AI-Tutor)
+    - 可配置学习深度和教学风格的 GPT-4 导师提示词；项目已停止维护，上游推荐使用带 Code Interpreter 的 ChatGPT。
+
 # base
 
 我更喜欢中文回答。我希望你搜索的时候使用英文搜索，尽量使用英文的信源。

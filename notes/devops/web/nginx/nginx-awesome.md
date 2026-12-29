@@ -7,6 +7,10 @@ tags:
 
 - [nginx documentation](http://nginx.org/en/docs/)
 - [NGINX 3rd Party Modules](https://www.nginx.com/resources/wiki/modules/)
+- 参考
+  - [nginx/nginx-prometheus-exporter](https://github.com/nginx/nginx-prometheus-exporter)
+    - Apache-2.0, Go, Prometheus
+    - 将 NGINX 的 `stub_status` 或 NGINX Plus API 指标转为 Prometheus 可抓取的格式。
 - [agile6v/awesome-nginx](https://github.com/agile6v/awesome-nginx)
 - WebUI
   - [digitalocean/nginxconfig.io](https://github.com/digitalocean/nginxconfig.io)

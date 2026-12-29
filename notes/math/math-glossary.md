@@ -45,6 +45,10 @@ tags:
   - Mathlab Symbolic Math Toolbox
   - SageMath
   - Maxima
+  - 参考
+    - [Mathics3/mathics-core](https://github.com/Mathics3/mathics-core)
+      - GPL-3.0, Python, Wolfram Language
+      - 用 Python 实现的开源符号计算内核，支持一部分 Wolfram Language；不等同于完整的 Mathematica 桌面界面。
 
 ## 数值计算 {#numerical-computation}
 

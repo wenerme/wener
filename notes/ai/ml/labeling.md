@@ -19,6 +19,9 @@ tags:
   - txt
 - VGG Image Annotator (VIA)
 - 参考
+  - [doccano/doccano](https://github.com/doccano/doccano)
+    - MIT, Python
+    - 文本标注工具，支持分类、序列标注和序列到序列任务，以及协作标注。
   - https://github.com/KKKSQJ/DeepLearning/tree/master/others/label_convert
   - https://openvinotoolkit.github.io/datumaro/latest/docs/data-formats/formats/index.html
   - [A Guide to Bounding Box Formats](https://dragoneye.ai/blog/a-guide-to-bounding-box-formats)

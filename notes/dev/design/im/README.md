@@ -11,8 +11,8 @@ title: IM
 - [消息留存](#消息留存) / [实现对照](#实现对照)
 - [IM Glossary](./im-glossary.md) / [IM FAQ](./im-faq.md)
 - 参考
-  - [Channel Schema](../schema/channel/README.md) / [Channel Service](../service/channel.md)
-  - [Event driven](../design-event-driven.md)
+  - [Channel Schema](../schema/channel/README.md) / [Channel Service](../service/channel/README.md)
+  - [Event driven](../event/README.md)
   - [Webhook](../design-webhook.md)
 
 ## 概念模型
@@ -174,7 +174,7 @@ sequenceDiagram
 
 - 发送幂等：按租户、会话和发送主体约束 `client_msg_id`（或 API 的 `idempotencyKey`）；同键同输入返回原消息，同键不同输入拒绝。[Idempotency Key](../schema/pattern/idempotency.md)
 - 新消息按 `message_id` 合并；编辑、撤回和 Reaction 仍引用同一消息，按事件 ID 去重、按版本应用，不能因为见过这个 `message_id` 就跳过。
-- 持久化成功才给发送 ACK；[Transactional Outbox](../design-event-driven.md#transactional-outbox) 在同一事务留下待发布事件，提交后才通知。目标入队、设备送达和人已读分别确认。
+- 持久化成功才给发送 ACK；[Transactional Outbox](../event/README.md#transactional-outbox) 在同一事务留下待发布事件，提交后才通知。目标入队、设备送达和人已读分别确认。
 
 ## 架构组件
 

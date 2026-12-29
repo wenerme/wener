@@ -4,7 +4,10 @@ title: .gitignore
 
 # .gitignore
 
-- https://github.com/github/gitignore
+- 参考
+  - [github/gitignore](https://github.com/github/gitignore)
+    - CC0-1.0
+    - 按语言和工具整理的 .gitignore 模板集合。
 - https://www.toptal.com/developers/gitignore
 - https://gitignore.itranswarp.com/
 - https://git-scm.com/docs/gitignore

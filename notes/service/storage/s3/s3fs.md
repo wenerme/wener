@@ -24,6 +24,9 @@ tags:
   - GPLv2, C++
 - 参考
   - https://github.com/s3fs-fuse/s3fs-fuse#limitations
+  - [yandex-cloud/geesefs](https://github.com/yandex-cloud/geesefs)
+    - Apache-2.0, Go
+    - S3 FUSE 文件系统，并非完整 POSIX；不支持硬链接和文件锁，权限、符号链接等元数据仅在 Yandex S3 上正确恢复。
 
 ```bash
 # S3 -> FS

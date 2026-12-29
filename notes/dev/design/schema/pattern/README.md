@@ -8,6 +8,7 @@ tags:
 
 ## 专题
 
+- [Data Mirror](./data-mirror.md) - 来源身份、当前值、原生历史与采集覆盖范围。
 - [Resource](./resource.md) - 资源表、基础字段、来源字段与扩展字段。
 - [State](./state.md) - `state` / `status` / `*_changed_at` / reason / 软删除。
 - [Ownership](./ownership.md) - `created_by`、`owner_user_id`、`owner_type`、visibility、共享授权。
@@ -88,12 +89,12 @@ Read Model (信息提取大宽表)                                 State / Snaps
 
 以 [WeChat Archive Schema](../wechat/README.md)（`wechat_*`）、[Telegram Schema](../telegram/README.md)（`telegram_*`）、[WeCom Schema](../wecom/README.md)（`wecom_*`）与 [`channel/`](../channel/README.md) 为例，区分**统一交互适配层**与**外部平台保真建模层**：
 
-- **外部系统保真轨道**：忠实保留平台一等原语与原始报文（微信 `wxid`/`MsgSvrId`/`wx_type`/`xml`、Telegram `peer_id`/`topic`/`pts`/`entities`、企微 `corp_id`/`MsgAudit sequence`/`sdk_file_id`），服务于全量归档、合规留痕与深度同步。
+- **外部系统保真轨道**：保留授权范围内的平台原生标识、字段和报文。离线导入也成立，不以是否有在线接收器判断历史是否完整。
 - **统一渠道轨道（`channel_*`）**：为上层（`Agent <-> Channel`、内置 IM）提供单一、一致的收发与订阅契约，屏蔽平台差异；详见 [FAQ](../schema-faq.md#channel-vs-telegram--wechat--wecom)。
 
 ## 通用跨实体挂载模式（`entity_*`）
 
-跨业务域复用的辅助能力统一收口在 [`entity/`](../entity/README.md)（`entity_link`、`entity_label`、`entity_comment`、`entity_attribute`、`entity_revision`、`note`）与 [`rbac/`](../rbac/README.md)（`entity_access_control`）：
+跨业务域复用的辅助能力统一收口在 [`entity/`](../entity/README.md)（`entity_link`、`entity_label`、`entity_comment`、`entity_activity`、`entity_attribute`、`entity_revision`、`note`）与 [`rbac/`](../rbac/README.md)（`entity_access_control`）：
 
 - 通过 `(entity_type, entity_id)` 多态定位目标实体（`entity_type` 采用 `PascalCase`，如 `CrmAccount`、`CrmLead`、`ChannelConversation`）。
 - 对需要数据库级强参照完整性的热点目标类型，利用 PostgreSQL `generated always as (case when entity_type = '...' then entity_id end) stored references ...` 补充条件外键，兼顾扩展性与约束力。

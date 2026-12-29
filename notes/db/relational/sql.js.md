@@ -4,9 +4,11 @@ title: sql.js
 
 # sql.js
 
-- [sql-js/sql.js](https://github.com/sql-js/sql.js) - [NPM](https://www.npmjs.com/package/sql.js) - [DEMO](https://kripken.github.io/sql.js/examples/GUI/index.html)
-  - MIT, JS
-  - SQLite emscripten
+- 参考
+  - [sql-js/sql.js](https://github.com/sql-js/sql.js)
+    - MIT, JavaScript, WebAssembly
+    - 用 Emscripten 将 SQLite 编译到 WebAssembly，可从字节数组加载数据库，并把内存中的修改导出为 SQLite 文件。
+    - [NPM](https://www.npmjs.com/package/sql.js)，[DEMO](https://kripken.github.io/sql.js/examples/GUI/index.html)
 
 :::tip
 

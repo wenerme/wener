@@ -12,8 +12,10 @@ tags:
 - [plausible/analytics](https://github.com/plausible/analytics)
   - AGPLv3, Elixir
   - 轻量，面向 Web
-- [zgoat/goatcounter](https://github.com/zgoat/goatcounter)
-  - EUPL, Go
+- 参考
+  - [arp242/goatcounter](https://github.com/arp242/goatcounter)
+    - EUPL, Go
+    - 可自托管的 Web 流量统计工具，不用唯一标识符追踪访客。旧仓库链接 `zgoat/goatcounter` 仍会转到现仓库。
 - [pirsch-analytics/pirsch](https://github.com/pirsch-analytics/pirsch)
   - AGPLv3, Go
   - drop-in, server-side, no-cookie, privacy-focused analytics solution for Go

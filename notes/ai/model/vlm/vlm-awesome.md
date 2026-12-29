@@ -32,6 +32,11 @@ tags:
 - Video Understanding。
 - Object Detection / Object Counting。
 - Object Grounding：返回目标 Bounding Box 坐标。
+- Monocular Depth Estimation：从单相机输入估计逐像素深度。
+  - 参考
+    - [LiheYoung/Depth-Anything](https://github.com/LiheYoung/Depth-Anything)
+      - Apache-2.0, Python
+      - 单目相对深度估计模型；度量深度使用 NYUv2 或 KITTI 微调，后续 V2 另有仓库。
 - Computer Agent：屏幕理解与交互操作。
 
 ## Models 与资源
@@ -53,8 +58,13 @@ tags:
   - 视觉规划、机器人操作、环境交互和视觉导航。
 - [OpenGVLab/VisualPRM-8B-v1_1](https://huggingface.co/OpenGVLab/VisualPRM-8B-v1_1)
   - Process Reward Model。
+- [Apple Depth Pro 2](https://huggingface.co/apple/DepthPro2)
+  - 单目绝对深度估计，支持图片和视频，视频推理考虑跨帧一致性。权重使用 Apple Machine Learning Research Model License。
 
 ## 参考
 
+- [DLYuanGod/TinyGPT-V](https://github.com/DLYuanGod/TinyGPT-V)
+  - BSD-3-Clause, Python
+  - 基于 Phi-2 小型语言模型的视觉语言模型，提供分阶段训练和评估代码。
 - [Roboflow: Multimodal Vision Models](https://blog.roboflow.com/multimodal-vision-models/)
 - [Gemini bounding boxes 讨论](https://simedw.com/2025/07/10/gemini-bounding-boxes/)

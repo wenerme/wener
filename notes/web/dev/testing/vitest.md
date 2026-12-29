@@ -14,6 +14,9 @@ title: vitest
 - [Vitest API Reference](https://vitest.dev/api)
 - 如果已经用 Vite 开发，则非常推荐
 - 参考
+  - [capricorn86/happy-dom](https://github.com/capricorn86/happy-dom)
+    - MIT, TypeScript
+    - 无图形界面的浏览器实现，可作为 Vitest 的 DOM 测试环境。
   - webstrom [Vitest Runner](https://plugins.jetbrains.com/plugin/19220-vitest-runner)
     - [linux-china/vitest-jetbrains-plugin](https://github.com/linux-china/vitest-jetbrains-plugin)
 

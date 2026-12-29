@@ -30,6 +30,10 @@ tags:
 - 客户端
   - [transloadit/uppy](https://github.com/transloadit/uppy)
     - by Transloadit
+  - 参考
+    - [rpldy/react-uploady](https://github.com/rpldy/react-uploady)
+      - MIT, JavaScript, React
+      - 浏览器文件上传组件和 hooks；可接续传实现，由应用负责服务端接口与存储。
 
 ---
 

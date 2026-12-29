@@ -19,6 +19,7 @@ Decision Model / 决策模型把输入状态和限定的问题 schema 一起送�
 | [Clef](https://huggingface.co/Cloudflare/clef)             | open-weight decision model            | Qwen3.8-27B                          | text、JSON、image、video        | Apache-2.0、local / Workers AI | Jev / System One API compatible；joint schema head；单次 forward pass 返回各选项概率                                |
 | [Clef-Flash](https://huggingface.co/Cloudflare/clef-flash) | open-weight decision model            | Qwen3.5-9B                           | text、JSON、image、video        | Apache-2.0、local / Workers AI | Clef 的小模型版本，面向 latency-sensitive workflow                                                                  |
 | [Clef-Omni](https://huggingface.co/Cloudflare/clef-omni)   | open-weight multimodal decision model | Qwen3-Omni-30B-A3B-Instruct          | text、JSON、image、audio、video | Apache-2.0、local / Workers AI | 将音频和视频纳入同一次决策请求；本地推理约需 64 GB GPU memory（BF16）                                               |
+| [d3-flash](https://huggingface.co/vllm-sr/d3-flash) | open-weight multimodal decision model | Qwen3.5-9B | text、JSON、image、video | Apache-2.0、local | vLLM Semantic Router 的 Decision 3.0 模型，支持选项、是非和评分；[GGUF](https://huggingface.co/ggml-org/vllm-d3-flash-GGUF) 提供 llama.cpp `/v1/systemone` 用法 |
 | [Kev](https://github.com/jaredpalmer/kev)                  | open-weight Jev-like model            | Qwen3.5 / Qwen3.8，0.8B、4B、9B、27B | text、JSON                      | Apache-2.0、local              | API 兼容 TypeSafe System One；支持 CUDA 和 Apple Silicon MLX，可自行 fine-tune                                      |
 | [Laya](https://huggingface.co/convaiinnovations/laya)      | open-weight System 1 decision model   | ModernBERT-large，421M               | text、JSON                      | Apache-2.0、local              | 双向 encoder + decision head；另有 multilingual 和 typed-decisions checkpoint                                       |
 | DiffusionGemma Jev                                         | Jev-like adaptation                   | Google DiffusionGemma 26B-A4B        | text、image、video              | Apache-2.0 base、local         | 用 constrained generation 把通用 diffusion text model 适配成决策服务；不是 Google 官方决策模型，也不是 TypeSafe Jev |
@@ -155,3 +156,9 @@ TypeSafe 的 System One 请求以 `state` 描述上下文，以 `questions` 声�
 - [Hugging Face: convaiinnovations/laya](https://huggingface.co/convaiinnovations/laya)
 - [jaredpalmer/kev](https://github.com/jaredpalmer/kev)
 - [xingwudao/OpenJev](https://github.com/xingwudao/OpenJev)
+- [nokia-applied-research/AnyJev](https://github.com/nokia-applied-research/AnyJev)
+  - Apache-2.0, Python
+  - 从开放 LLM 的选项 logits 中读取 typed decisions；可先用无需训练的 `Decider`，再比较单独训练的 Tacit 权重。
+- [mizorewww/laya-mlx](https://github.com/mizorewww/laya-mlx)
+  - Apache-2.0, Python, MLX
+  - 在 Apple Silicon 上本地运行 Laya 权重，输出结构化决策，不生成开放式文本。

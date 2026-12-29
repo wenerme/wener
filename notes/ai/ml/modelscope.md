@@ -4,6 +4,11 @@ title: modelscope
 
 # modelscope
 
+- 参考
+  - [modelscope/modelscope](https://github.com/modelscope/modelscope)
+    - Apache-2.0, Python
+    - ModelScope Hub 的 Python SDK，提供模型与数据集下载、`pipeline` 推理和 `Trainer` 微调接口。
+
 ```bash
 # 国内镜像下载 HF Repo
 pip install modelscope

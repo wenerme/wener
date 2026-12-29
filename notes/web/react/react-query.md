@@ -14,6 +14,9 @@ title: React Query
     - vs SWR - 支持修改，更好的缓存状态管理
     - vs Apollo - 支持 GraphQL 和 一般请求，针对 GraphQL 的 entity 缓存没有 apollo 强
   - [dano-inc/react-query-helper](https://github.com/dano-inc/react-query-helper)
+  - [lukemorales/query-key-factory](https://github.com/lukemorales/query-key-factory)
+    - MIT, TypeScript
+    - 为 TanStack Query 集中定义类型安全的 query key，方便管理和失效缓存。
   - [Practical React Query](https://tkdodo.eu/blog/practical-react-query)
   - [Important Defaults](https://react-query.tanstack.com/guides/important-defaults)
 

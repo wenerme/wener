@@ -234,10 +234,12 @@ const arr = await Array.fromAsync(fetchPages());
 - https://github.com/tc39/proposal-upsert
 - https://github.com/tc39/proposal-json-parse-with-source
 - https://github.com/tc39/proposal-iterator-sequencing
-- https://github.com/tc39/proposal-arraybuffer-base64
 - https://github.com/tc39/proposal-math-sum
 - https://github.com/tc39/proposal-is-error
 - https://github.com/tc39/proposal-array-from-async
+- 参考
+  - [tc39/proposal-arraybuffer-base64](https://github.com/tc39/proposal-arraybuffer-base64)
+    - 已进入标准的提案，添加 `Uint8Array` 字节数组与 Base64 或 Hex 字符串之间的转换方法。
 
 ## ECMAScript 2025
 

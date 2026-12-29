@@ -17,6 +17,10 @@ title: Docker 仓库
   - registry:2
 - [docker-archive/docker-registry](https://github.com/docker-archive/docker-registry)
   - registry
+- 参考
+  - [TritonDataCenter/node-docker-registry-client](https://github.com/TritonDataCenter/node-docker-registry-client)
+    - MPL-2.0, JavaScript, Node.js
+    - Docker Registry 的 Node.js 客户端，可直接在程序中访问 Registry API。
 
 ## docker registry
 

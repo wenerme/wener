@@ -32,5 +32,6 @@ create table if not exists channel_chat
   deleted_at timestamptz,
   --endregion
 
+  unique (channel_id, id),
   unique (channel_id, external_chat_id)
 );

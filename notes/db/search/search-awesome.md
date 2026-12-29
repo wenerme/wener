@@ -69,6 +69,7 @@ tags:
   - BucketSort
 - [wibyweb/wiby](https://github.com/wibyweb/wiby)
   - GPLv2
+  - 面向网页的搜索引擎，与用于应用内搜索的索引服务不同。
 - [wilsonzlin/edgesearch](https://github.com/wilsonzlin/edgesearch)
   - MIT, Rust
   - WASM code at Cloudflare Worker
@@ -77,6 +78,10 @@ tags:
 - [tinysearch/tinysearch](https://github.com/tinysearch/tinysearch)
   - Apache-2.0,MIT, Rust
 - Web Search
+  - 参考
+    - [ekzhang/classes.wtf](https://github.com/ekzhang/classes.wtf)
+      - MIT, Go, Redis
+      - 用公开课程标题和简介构建全文检索索引；可参考其数据导入与搜索实现，不是官方教务系统。
   - https://searchhut.org/
     - 提交域名索引 https://searchhut.org/about
     - https://sr.ht/~sircmpwn/searchhut/

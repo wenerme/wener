@@ -77,6 +77,8 @@ tags:
         - dom.toJSON()
     - [zeed-dom](https://github.com/holtwick/zeed-dom)
   - [focus-trap/focus-trap](https://github.com/focus-trap/focus-trap)
+    - MIT, JavaScript
+    - 将键盘焦点限制在 DOM 节点内；不负责完整的无障碍交互。
 - Communication/Network/Websocket/proxy
   - WebSockets
     - 浏览器 Chrome 17+, Safari 7+, Android 4.4+ - 2013+
@@ -85,11 +87,7 @@ tags:
     - MIT, JS
     - JS 实现
     - binary 加速包 bufferutil, utf-8-validate
-  - [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js)
-    - 基于 [uWebSockets](https://github.com/uNetworking/uWebSockets) C++ 库
-      - 基于 [uNetworking/uSockets](https://github.com/uNetworking/uSockets)
-    - 性能好
-    - 针对 Linux 优化
+  - uWebSockets.js - 见 [Node.js WebSocket 工具](../../nodejs/nodejs-awesome.md)
   - [theturtle32/WebSocket-Node](https://github.com/theturtle32/WebSocket-Node)
     - Apache-2.0, JS
     - JS 实现
@@ -137,7 +135,10 @@ tags:
       - https://cdn.jsdelivr.net/gh/jshttp/mime-db@master/db.json
         - 200KB
 - WebWorker
-  - [GoogleChromeLabs/comlink](https://github.com/GoogleChromeLabs/comlink)
+  - 参考
+    - [GoogleChromeLabs/comlink](https://github.com/GoogleChromeLabs/comlink)
+      - Apache-2.0, TypeScript
+      - 封装 Web Worker 消息通信为远程对象调用；SharedWorker 需要使用其 port。
   - https://vitejs.dev/guide/features.html#web-workers
     - https://vitejs.dev/config/worker-options.html
     - `const worker = new Worker(new URL('./worker.ts', import.meta.url, { type: 'module', }))`
@@ -206,8 +207,13 @@ tags:
   - ~~moment~~
     - 不再维护
   - d3-time-format
-  - [chrono-node](https://github.com/wanasit/chrono)
-    - natural language date parser
+  - 参考
+    - [wanasit/chrono](https://github.com/wanasit/chrono)
+      - MIT, TypeScript
+      - npm 包 `chrono-node`，从自然语言文本解析日期和时间。
+    - [WesSouza/calendar-base](https://github.com/WesSouza/calendar-base)
+      - MIT, TypeScript
+      - 生成月历的日期与星期数据，也可补齐上一月和下一月的日期，不提供日历界面。
   - [moment/luxon](https://github.com/moment/luxon)
     - 70kB, 21kB
 - format/intl/unit - number, time, money
@@ -251,6 +257,10 @@ tags:
   - underscore
   - [stdlib-js/stdlib](https://github.com/stdlib-js/stdlib)
 - Error
+  - 参考
+    - [ehmicky/modern-errors](https://github.com/ehmicky/modern-errors)
+      - MIT, JavaScript
+      - 创建和包装错误类，并通过插件扩展错误处理。
   - verror
   - @netflix/nerror
   - [voxpelli/pony-cause](https://github.com/voxpelli/pony-cause)
@@ -861,8 +871,11 @@ tags:
   - url-js
   - url
 - AST/parser
-  - [meriyah/meriyah](https://github.com/meriyah/meriyah)
-    - 127kB, 40kB
+  - 参考
+    - [meriyah/meriyah](https://github.com/meriyah/meriyah)
+      - ISC, TypeScript
+      - JavaScript parser，可选 JSX；不支持 TypeScript 或 Flow 语法。
+      - 127kB, 40kB
   - [acornjs/acorn](https://github.com/acornjs/acorn)
     - 107kB, 31.1kB
     - acorn-jsx
@@ -970,7 +983,10 @@ tags:
 - useragent/figureprint
   - [51Degrees/Renderer](https://github.com/51Degrees/Renderer)
     - return the GPU renderer string for iPhone and iPad
-  - [pmndrs/detect-gpu](https://github.com/pmndrs/detect-gpu)
+  - 参考
+    - [pmndrs/detect-gpu](https://github.com/pmndrs/detect-gpu)
+      - MIT, TypeScript
+      - 根据渲染基准对 GPU 分级；默认从 CDN 加载基准数据，也可自行托管。
   - https://shaka-player-demo.appspot.com/support.html
 - webcomponents
   - [google/model-viewer](https://github.com/google/model-viewer)
@@ -1010,8 +1026,10 @@ tags:
   - [kentcdodds/match-sorter](https://github.com/kentcdodds/match-sorter)
     - MIT, TS
     - npm:match-sorter
-  - [leeoniya/uFuzzy](https://github.com/leeoniya/uFuzzy)
-    - MIT, JS
+  - 参考
+    - [leeoniya/uFuzzy](https://github.com/leeoniya/uFuzzy)
+      - MIT, JavaScript
+      - 面向短查询和短至中等长度字符串列表的模糊搜索；默认针对拉丁字母优化。
   - [Nozbe/microfuzz](https://github.com/Nozbe/microfuzz)
     - MIT, JS
     - npm:microfuzz
@@ -1078,6 +1096,10 @@ tags:
   - NodeJS
   - Deno
   - Bun
+  - 参考
+    - [awslabs/llrt](https://github.com/awslabs/llrt)
+      - Apache-2.0, Rust, QuickJS
+      - 实验性的轻量 JavaScript runtime，可作为 AWS Lambda 自定义运行时；上游注明仅供评估，可能发生变化。
   - [andrewmd5/hako](https://github.com/andrewmd5/hako)
     - fork of PrimJS
   - [lynx-family/primjs](https://github.com/lynx-family/primjs)
@@ -1377,6 +1399,7 @@ tags:
   - [farm-fe/farm](https://github.com/farm-fe/farm)
     - MIT, Rust, TS, SWC, NAPI-RS
   - [alangpierce/sucrase](https://github.com/alangpierce/sucrase)
+    - 面向现代 JavaScript 运行时的快速语法转换工具，不执行类型检查。
   - turbopack
   - [rolldown](https://github.com/rolldown/rolldown)
   - webpack

@@ -35,6 +35,10 @@ title: ONNX
   - https://onnx.ai/models/
     - [onnx/models](https://github.com/onnx/models)
 - [github.com/onnx](https://github.com/onnx)
+- 参考
+  - [elliotwaite/pytorch-to-javascript-with-onnx-js](https://github.com/elliotwaite/pytorch-to-javascript-with-onnx-js)
+    - MIT, Python, ONNX.js
+    - 将 PyTorch MNIST 模型转换为 ONNX 并在浏览器运行的概念验证，示例模型准确率有限。
 
 | abbr. | stand for                    | meaning          |
 | ----- | ---------------------------- | ---------------- |

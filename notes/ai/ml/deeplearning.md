@@ -13,6 +13,14 @@ tags:
 - [Deep Learning Book](http://www.deeplearningbook.org/)
 - [HFTrader/DeepLearningBook](https://github.com/HFTrader/DeepLearningBook)
 - [HFTrader/awesome-free-deep-learning-papers](https://github.com/HFTrader/awesome-free-deep-learning-papers)
+- 参考
+  - [louisfb01/best_AI_papers_2022](https://github.com/louisfb01/best_AI_papers_2022)
+    - 2022 年 AI 论文选集，提供论文、讲解视频及可用的代码链接，覆盖图像、语言等领域。
+  - [iamtrask/Grokking-Deep-Learning](https://github.com/iamtrask/Grokking-Deep-Learning)
+    - 《Grokking Deep Learning》配套章节 notebook，涵盖激活函数、词嵌入等主题。
+  - [labmlai/annotated_deep_learning_paper_implementations](https://github.com/labmlai/annotated_deep_learning_paper_implementations)
+    - MIT, Python, PyTorch
+    - 深度学习论文和算法的 PyTorch 实现，配有并排注释说明。
 - [josephmisiti/awesome-machine-learning](https://github.com/josephmisiti/awesome-machine-learning)
 - [ty4z2008/Qix](https://github.com/ty4z2008/Qix)
 - [Deep Learning Cheat Sheet](https://hackernoon.com/deep-learning-cheat-sheet-25421411e460)

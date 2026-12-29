@@ -196,6 +196,9 @@ docker buildx build --platform linux/arm64,linux/arm/v7 .
   - https://docs.kernel.org/admin-guide/binfmt-misc.html
   - https://docs.docker.com/build/building/multi-platform/
   - https://github.com/tonistiigi/binfmt
+- [jart/blink](https://github.com/jart/blink)
+  - ISC, C
+  - 在 ARM 等架构上运行 x86-64 Linux 用户态程序，附终端调试器 Blinkenlights；不是整板模拟器。
 - Renode
   - [Renode Official Site](https://renode.io/)
   - [Supported boards](https://renode.readthedocs.io/en/latest/introduction/supported-boards.html)

@@ -13,6 +13,8 @@ title: bun
 - 参考
   - [SaltyAom/bun-http-framework-benchmark](https://github.com/SaltyAom/bun-http-framework-benchmark)
   - [oven-sh/awesome-bun](https://github.com/oven-sh/awesome-bun)
+  - [Bun v0.2.0（2022-10-13）](https://github.com/oven-sh/bun/releases/tag/bun-v0.2.0)
+    - 早期版本加入服务器端 `bun --hot`、`Bun.spawn` / `Bun.spawnSync`，并支持通过 `Request.body` 以 `ReadableStream` 读取入站 HTTP 请求体。
 
 :::caution
 
@@ -28,8 +30,7 @@ title: bun
   - 库的开发者一般也不会针对 bun 测试
 - deploy [bun#211](https://github.com/oven-sh/bun/issues/211)
 - 未实现 ~~dns~~, ~~http2~~, https, child_process, vm, tls, async_hooks, worker_threads, inspector
-- 未实现 HTTP request body streaming
-  - Streaming upload with fetch [#6017](https://github.com/oven-sh/bun/issues/6017)
+- 入站请求体流式读取与客户端上传是两件事：[Streaming upload with fetch #6017](https://github.com/oven-sh/bun/issues/6017) 是客户端侧的历史兼容记录。
 - 兼容
   - 支持 vitest [#4145](https://github.com/oven-sh/bun/issues/4145)
   - 支持 ReactNative [#123](https://github.com/oven-sh/bun/issues/123)

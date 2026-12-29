@@ -15,6 +15,7 @@ OCR、文档解析、版面分析、表格和公式识别资源索引。
 
 | release | model | params |
 | --- | --- | --- |
+| 2026-10 | [LightOnOCR-3-4B](https://huggingface.co/lightonai/LightOnOCR-3-4B) | 4B |
 | 2026-02 | [GLM-OCR](https://huggingface.co/THUDM/glm-ocr) | 0.9B |
 | 2026-01 | [DeepSeek-OCR-2-3B](https://huggingface.co/deepseek-ai/deepseek-ocr-2-3b) | 3B |
 | 2026-01 | [PaddleOCR-VL-1.5](https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.5) | 0.9B |
@@ -25,6 +26,8 @@ OCR、文档解析、版面分析、表格和公式识别资源索引。
 
 ## Document Understanding
 
+- [LightOnOCR-3 发布说明](https://huggingface.co/blog/lightonai/lightonocr-3)
+  - Apache-2.0，0.8B、1B、4B；默认转写整页 Markdown，`grounding` 模式给各内容块加类型与坐标。
 - [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
 - RapidOCR
 - Tesseract

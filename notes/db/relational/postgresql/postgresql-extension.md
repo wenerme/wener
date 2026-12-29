@@ -33,9 +33,9 @@ make install USE_PGXS=1
     - Draft4
   - [gavinwahl/postgres-json-schema](https://github.com/gavinwahl/postgres-json-schema)
     - PLpgSQL
-- [tcdi/pgx](https://github.com/tcdi/pgx)
-  - MIT, Rust
-  - Postgres Extensions with Rust
+- 参考
+  - [pgcentralfoundation/pgrx](https://github.com/pgcentralfoundation/pgrx)
+    - Rust 开发 PostgreSQL 扩展的框架；原仓库 tcdi/pgx 已迁移。
 
 ```
 # https://github.com/Mooncake-Labs/pg_mooncake/blob/main/Dockerfile
@@ -52,7 +52,8 @@ make install USE_PGXS=1
 - 部分语言可以 TRUSTED/UNTRUSTED 的方式运行
   - https://wiki.postgresql.org/wiki/PL_Matrix
 - 参考
-  - https://github.com/aws/pg_tle
+  - [aws/pg_tle](https://github.com/aws/pg_tle)
+    - 使用可信语言和 SQL API 创建、安装和管理 PostgreSQL 扩展，适合无法直接访问数据库文件系统的环境。
   - https://supabase.com/blog/pg-tle
 
 ## Extensions

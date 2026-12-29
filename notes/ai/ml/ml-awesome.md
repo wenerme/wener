@@ -148,6 +148,10 @@ tags:
   - GOT - Generic Object Tracking
     - [GOT-10k](http://got-10k.aitestunion.com/)
     - [GOT-10k: A Large High-Diversity Benchmark for Generic Object Tracking in the Wild](https://arxiv.org/abs/1810.11981)
+  - 参考
+    - [nwojke/deep_sort](https://github.com/nwojke/deep_sort)
+      - GPL-3.0, Python
+      - Deep SORT 使用深度外观特征关联检测结果；仓库示例模型由 TensorFlow 1.5 生成，版本不兼容时需重新导出。
 - audio/music/speech/voice/tts
   - [microsoft/muzic](https://github.com/microsoft/muzic)
   - [yl4579/StyleTTS2](https://github.com/yl4579/StyleTTS2)
@@ -214,13 +218,19 @@ tags:
 - [tangramdotdev/tangram](https://github.com/tangramdotdev/tangram)
   - [HN](https://news.ycombinator.com/item?id=28221043)
 - [facebookresearch/moco-v3](https://github.com/facebookresearch/moco-v3)
-- [facebookresearch/ParlAI](https://github.com/facebookresearch/ParlAI)
-  - [BlenderBot 2.0: An open source chatbot that builds long-term memory and searches the internet](https://parl.ai/projects/blenderbot2/)
-  - InfoQ [BlenderBot 2.0 Chatbot](https://www.infoq.com/news/2021/08/facebook-blenderbot-2/)
+- 参考
+  - [facebookresearch/ParlAI](https://github.com/facebookresearch/ParlAI)
+    - MIT, Python
+    - 在多种公开对话数据集上训练和评估模型的历史研究框架；上游仓库已归档。
+    - [BlenderBot 2.0: An open source chatbot that builds long-term memory and searches the internet](https://parl.ai/projects/blenderbot2/)
+    - InfoQ [BlenderBot 2.0 Chatbot](https://www.infoq.com/news/2021/08/facebook-blenderbot-2/)
 - [JianshuZhang/WAP](https://github.com/JianshuZhang/WAP)
 - [salesforce/warp-drive](https://github.com/salesforce/warp-drive)
 - [isl-org/MiDaS](https://github.com/isl-org/MiDaS)
 - [NVlabs/stylegan3](https://github.com/NVlabs/stylegan3)
+  - StyleGAN3 的官方 PyTorch 实现，预训练网络以 `.pkl` 提供；README 要求 NVIDIA GPU 和 CUDA toolkit 11.1 以上。
+  - 代码使用 [NVIDIA Source Code License](https://github.com/NVlabs/stylegan3/blob/main/LICENSE.txt)，使用前应核对许可和权重条款。
+  - [预训练模型](https://ngc.nvidia.com/catalog/models/nvidia:research:stylegan3)
 - [PaddlePaddle/Knover](https://github.com/PaddlePaddle/Knover)
 - [google-research-datasets/timedial](https://github.com/google-research-datasets/timedial)
   - https://arxiv.org/abs/2106.04571
@@ -513,12 +523,18 @@ tags:
   - [BrainJS/brain.js](https://github.com/BrainJS/brain.js)
     - MIT, TS
     - GPU accelerated Neural networks in JavaScript for Browsers and Node.js
-  - [@tensorflow/tfjs](https://github.com/tensorflow/tfjs)
-    - https://www.tensorflow.org/js/
-    - tfjs-vis
-    - @tensorflow/tfjs-node
-    - @tensorflow/tfjs-node-gpu - Linux
+  - 参考
+    - [tensorflow/tfjs](https://github.com/tensorflow/tfjs)
+      - Apache-2.0, TypeScript
+      - 在浏览器和 Node.js 训练、运行机器学习模型的 JavaScript 库。
+      - 浏览器支持 CPU、WebGL、WASM 和 WebGPU 后端；Node.js 可通过原生 TensorFlow 后端运行。
+      - https://www.tensorflow.org/js/
+      - tfjs-vis
+      - @tensorflow/tfjs-node
+      - @tensorflow/tfjs-node-gpu - Linux
     - [tensorflow/tfjs-models](https://github.com/tensorflow/tfjs-models)
+      - Apache-2.0, TypeScript
+      - TensorFlow.js 预训练模型及任务 API，例如姿态检测；具体模型和权重需分别核对。
   - [spencermountain/compromise](https://github.com/spencermountain/compromise)
     - MIT, JS
     - modest NLP

@@ -233,6 +233,9 @@ echo -n "secret" | argon2 "saltsalt" -e
 
 ## xxHash vs MurmurHash
 
+- 参考
+  - [Cyan4973/xxHash](https://github.com/Cyan4973/xxHash)
+    - 非密码学哈希算法，提供 C 实现及头文件集成方式，不适用于密码学用途。
 - xxHash3
 - MurmurHash3
 

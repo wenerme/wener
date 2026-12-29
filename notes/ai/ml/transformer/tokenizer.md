@@ -51,12 +51,18 @@ title: Tokenizer
   - MIT, Rust
   - https://crates.io/crates/tiktoken-rs
 - Typescript/JS/Wasm
+  - 参考
+    - [latitudegames/GPT-3-Encoder](https://github.com/latitudegames/GPT-3-Encoder)
+      - MIT, JavaScript
+      - GPT-2 / GPT-3 时代的 BPE 编解码实现；不适用于 `cl100k_base`、`o200k_base`，应按目标模型选择编码器。
   - [niieani/gpt-tokenizer](https://github.com/niieani/gpt-tokenizer)
   - https://github.com/anthropics/anthropic-tokenizer-typescript
     - < Claude 3
 - Golang
   - [tiktoken-go/tokenizer](https://github.com/tiktoken-go/tokenizer)
     - MIT, Go
+    - OpenAI tiktoken 的纯 Go 实现，支持编码和解码；词表编译进二进制，而非运行时下载。
+    - README 列出 `cl100k_base`、`o200k_base` 等编码；特殊 token 支持及模型映射需按所用版本核对。
   - [pkoukk/tiktoken-go](https://github.com/pkoukk/tiktoken-go)
     - MIT, Go
 - https://platform.openai.com/tokenizer

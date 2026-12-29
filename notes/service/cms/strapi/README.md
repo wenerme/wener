@@ -24,6 +24,8 @@ title: Strapi
   - [strapi/strapi-examples](https://github.com/strapi/strapi-examples) - 集成参考
 - 参考
   - [将 Strapi 转为 Typescript](https://medium.com/@alexdevmotion/1cc852fbf504)
+  - [strapi/strapi#18697](https://github.com/strapi/strapi/pull/18697) - admin 使用 Vite 的初始实现，列入 [v4.19.0 release](https://github.com/strapi/strapi/releases/tag/v4.19.0)
+  - [Strapi 5 Vite 迁移说明](https://docs.strapi.io/cms/migration/v4-to-v5/breaking-changes/vite) - v4 默认 webpack，v5 默认 Vite；自定义 webpack 配置需迁移或通过 `--bundler=webpack` 保留旧行为
 - ./config/env/{env}/plugins.js
 
 ```bash

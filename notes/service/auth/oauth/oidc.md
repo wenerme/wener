@@ -9,6 +9,9 @@ OIDC/OpenID Connect 是基于 OAuth 2.0 的 认证/AuthN 协议，OAuth 2.0 只�
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)
   - [错误码](https://openid.net/specs/openid-connect-core-1_0.html#ErrorContents)
 - 参考
+  - [zitadel/oidc](https://github.com/zitadel/oidc)
+    - Apache-2.0, Go
+    - OIDC 客户端和服务端库，可用于实现 Relying Party 和 OpenID Provider
   - Mozilla [OIDC](https://infosec.mozilla.org/guidelines/iam/openid_connect.html)
   - [Token Storage](https://auth0.com/docs/security/data-security/token-storage)
   - [Authentication and Authorization Flows](https://auth0.com/docs/authorization/flows)

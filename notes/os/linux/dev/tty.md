@@ -16,6 +16,9 @@ tags:
 - [Linux Terminals, TTY, PTY and Shell](https://dev.to/napicella/linux-terminals-tty-pty-and-shell-192e)
 - [Reverse Shell Cheat Sheet](http://pentestmonkey.net/cheat-sheet/shells/reverse-shell-cheat-sheet)
 - [ttys(4) - Linux man page](https://man7.org/linux/man-pages/man4/ttys.4.html)
+- 参考
+  - [microsoft/node-pty](https://github.com/microsoft/node-pty)
+    - Node.js 的 PTY 绑定，在 Linux/macOS 使用伪终端；Windows 通过 ConPTY 支持终端输入输出。
 
 ## 常用命令 (Common Commands) {#common-commands}
 

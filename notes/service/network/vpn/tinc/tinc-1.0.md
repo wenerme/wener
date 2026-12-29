@@ -1,5 +1,7 @@
 ---
 title: tinc 1.0
+tags:
+  - Legacy
 ---
 
 # tinc 1.0

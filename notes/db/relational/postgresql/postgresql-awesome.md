@@ -6,6 +6,11 @@ tags:
 
 # PostgreSQL Awesome
 
+- 参考
+  - [snaplet/postgres-wasm](https://github.com/snaplet/postgres-wasm)
+    - MIT, Shell
+    - 在浏览器的 x86 虚拟机中运行 PostgreSQL 的概念验证；不是 PostgreSQL 的原生 WASM 构建。
+
 **扩展插件功能**
 
 1. 数据功能 - 数据类型、操作类型、索引类型
@@ -112,6 +117,9 @@ tags:
 
 ## 参考
 
+- [sraoss/pg_ivm](https://github.com/sraoss/pg_ivm)
+  - PostgreSQL, C
+  - 通过触发器在基表变化的同一事务增量维护物化视图；并非给普通物化视图的 `REFRESH` 自动提速。
 - [Implementing Incremental View Maintenance for PostgreSQL](https://yugonagata-pgsql.blogspot.com/2021/06/implementing-incremental-view.html?m=1)
 - [HN](https://news.ycombinator.com/item?id=28425379)
 - [Waiting for PostgreSQL 14 – Improvements for handling large number of connections](https://www.depesz.com/2020/08/25/waiting-for-postgresql-14-improvements-for-handling-large-number-of-connections/)
@@ -130,6 +138,16 @@ tags:
 ## 工具
 
 - https://pgmodeler.io/
+- 参考
+  - [porsager/postgres](https://github.com/porsager/postgres)
+    - Unlicense, JavaScript
+    - Postgres.js 客户端，用 tagged template 将普通查询值作为参数发送，并支持通过流处理 `COPY`。
+  - [supabase/postgres-meta](https://github.com/supabase/postgres-meta)
+    - Apache-2.0, TypeScript
+    - 将 PostgreSQL 的 schema、表和角色管理封装为 REST API，供管理界面使用。
+  - [kristiandupont/kanel](https://github.com/kristiandupont/kanel)
+    - MIT, TypeScript
+    - 从运行中的 PostgreSQL 数据库生成 TypeScript 类型。
 - ankane
   - [ankane/pghero](https://github.com/ankane/pghero)
   - [ankane/dexter](https://github.com/ankane/dexter)
@@ -171,6 +189,7 @@ tags:
 - [toluaina/pgsync](https://github.com/toluaina/pgsync)
   - to elasticsearch
 - [eulerto/wal2json](https://github.com/eulerto/wal2json)
+  - PostgreSQL 逻辑解码输出插件，将行变更输出为 JSON，供逻辑复制槽或 SQL API 消费。
 - [jackc/pglogrepl](https://github.com/jackc/pglogrepl)
   - PostgreSQL logical replication library for Go
 

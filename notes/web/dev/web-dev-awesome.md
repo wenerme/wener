@@ -5,6 +5,19 @@ tags:
 
 # Web Dev Awesome
 
+- 参考
+  - [liriliri/eruda](https://github.com/liriliri/eruda)
+    - MIT, JavaScript, Debug
+    - Eruda 是嵌入页面的移动浏览器调试控制台。
+  - [pahen/madge](https://github.com/pahen/madge)
+    - MIT, JavaScript
+    - 生成模块依赖图并查找循环依赖；可通过 TypeScript 或 Webpack 配置解析别名。
+  - [depcheck/depcheck](https://github.com/depcheck/depcheck)
+    - MIT, JavaScript
+    - 检查未使用和缺失的依赖；上游提示对现代工具链支持可能不足，推荐使用 Knip。
+  - [GoogleChromeLabs/critters](https://github.com/GoogleChromeLabs/critters)
+    - Apache-2.0, JavaScript
+    - 内联关键 CSS 并延迟加载其余样式；不使用浏览器渲染，因此不区分首屏与页面其他区域。
 - bundle size
   - [bundlejs](https://bundlejs.com/)
   - [Bundlephobia](https://bundlephobia.com/)

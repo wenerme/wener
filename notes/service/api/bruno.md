@@ -21,6 +21,14 @@ npm install -g @usebruno/cli
 
 # FAQ
 
+## 怎么查看 SSE 响应？
+
+- 在 HTTP 请求中加 `Accept: text/event-stream`。Bruno 会保持连接，把收到的数据实时追加到 Response 面板。
+- 点击 **Cancel** 停止当前流；已经收到的数据仍留在面板中。
+- 参考
+  - [Bruno: Server-Sent Events](https://docs.usebruno.com/send-requests/REST/sse)
+  - [usebruno/bruno#498](https://github.com/usebruno/bruno/issues/498)
+
 ## 目录结构与数据格式
 
 Bruno 的核心理念是将 API 集合（Collection）作为普通目录保存在文件系统中，不依赖任何云端数据库同步，非常适合使用 Git 进行团队协作和版本控制。

@@ -7,6 +7,9 @@ tags:
 # Software Theory
 
 - [Category theory is a universal modeling language](https://news.ycombinator.com/item?id=26983192)
+- 参考
+  - [hmemcpy/milewski-ctfp-pdf](https://github.com/hmemcpy/milewski-ctfp-pdf)
+    - 经作者许可整理的《Category Theory for Programmers》非官方 PDF 与 LaTeX 源码，提供 Haskell、Scala 等版本。
 - [Fallacies of Distributed Computing Explained](http://www.rgoarchitects.com/Files/fallacies.pdf)
 - [The Fallacy Of ReUse](http://udidahan.com/2009/06/07/the-fallacy-of-reuse/)
 - [Wrong Ways of Defining Service Boundaries](https://medium.com/@wrong.about/wrong-ways-of-defining-service-boundaries-d9e313007bcc)

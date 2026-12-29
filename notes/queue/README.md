@@ -25,6 +25,11 @@ title: Queue
   - SIP/SIMPLE
   - XMPP
 - [Benchmarking Message Queue Latency](https://bravenewgeek.com/benchmarking-message-queue-latency/)
+- 参考
+  - [Muriel-Salvan/mq-benchmarks](https://github.com/Muriel-Salvan/mq-benchmarks)
+    - 2013 年消息代理对比的 Ruby 测试代码，含内存 ZeroMQ 实现。用于追溯当时的测试方法，不应拿结果比较现行版本。
+  - [chirino/jms-benchmark](https://github.com/chirino/jms-benchmark)
+    - 针对 JMS 1.1 服务端的基准测试，覆盖多种消息场景。解读结果前要核对各实现的版本和测试条件。
 
 ## Notes
 

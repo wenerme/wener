@@ -9,7 +9,7 @@ create table if not exists channel_message
   --region location
   channel_id                text   not null references channel (id),
   channel_type              text,
-  chat_id                   text   not null references channel_chat (id),
+  chat_id                   text   not null,
   chat_type                 text   check (chat_type in ('Direct', 'Group', 'Channel')),
   chat_name                 text,
   thread_id                 text,   -- internal discussion thread within the chat
@@ -27,8 +27,8 @@ create table if not exists channel_message
   --endregion sender
 
   --region relation
-  event_id                  text   unique references channel_event (id),
-  command_id                text   unique references channel_command (id),
+  event_id                  text   unique,
+  command_id                text   unique,
   reply_to_message_id       text   references channel_message (id),
   reply_quote               text,   -- quoted snippet from the replied message
   forwarded_from            jsonb,  -- original sender / chat snapshot for forwarded messages
@@ -36,7 +36,7 @@ create table if not exists channel_message
 
   --region external
   external_chat_id          text,
-  external_message_id       text,
+  external_message_id       text check (btrim(external_message_id) <> ''),
   external_thread_id        text,   -- upstream thread identifier within the chat
   external_message_group_id text,   -- album / media group id (e.g. Telegram media_group_id / grouped_id)
   external_sender_id        text,   -- upstream sender id
@@ -54,7 +54,8 @@ create table if not exists channel_message
   reaction                  jsonb,      -- reaction summary object: {count, counts: {<key>: num}, items?: [{key, by, at, ...}]}
   message_at                timestamptz not null default current_timestamp,
   edited_at                 timestamptz,
-  recalled_at               timestamptz, -- non-null when message has been recalled/revoked (distinct from deleted_at)
+  is_recalled               boolean     not null default false,
+  recalled_at               timestamptz, -- source recall time, if provided
   --endregion content
 
   --region flags
@@ -79,6 +80,11 @@ create table if not exists channel_message
   deleted_at timestamptz,
   --endregion
 
+  foreign key (channel_id, chat_id) references channel_chat (channel_id, id),
+  foreign key (channel_id, event_id) references channel_event (channel_id, id),
+  foreign key (channel_id, chat_id, command_id) references channel_command (channel_id, chat_id, id),
+  check (is_recalled or recalled_at is null),
+  unique (channel_id, chat_id, external_message_id),
   unique (channel_id, channel_sequence),
   unique (chat_id, sequence)
 );

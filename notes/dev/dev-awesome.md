@@ -15,6 +15,9 @@ tags:
 - [geek-cookbook/geek-cookbook](https://github.com/geek-cookbook/geek-cookbook)
 - [jlevy/the-art-of-command-line](https://github.com/jlevy/the-art-of-command-line)
 - [papers-we-love/papers-we-love](https://github.com/papers-we-love/papers-we-love)
+- 参考
+  - [GitHubDaily/GitHubDaily](https://github.com/GitHubDaily/GitHubDaily)
+    - 按年度和类别整理开源项目、开发工具与技术资料。
 - jobs
   - [poteto/hiring-without-whiteboards](https://github.com/poteto/hiring-without-whiteboards)
   - http://goo.gl/FsgnGi
@@ -84,6 +87,13 @@ tags:
         - https://github.com/warpdotdev/warp/issues/7936
     - `brew install --cask warp`
 - dotfiles
+  - 参考
+    - [volllly/rotz](https://github.com/volllly/rotz)
+      - MIT, Rust
+      - 跨平台管理 dotfiles 链接并安装开发环境所需应用。
+    - [comtrya/comtrya](https://github.com/comtrya/comtrya)
+      - MIT, Rust
+      - 通过 manifest 为新系统配置软件包和 dotfiles。
   - [twpayne/chezmoi](https://github.com/twpayne/chezmoi)
   - [Dotfiles Utilities](https://dotfiles.github.io/utilities/)
   - yadm
@@ -108,6 +118,7 @@ tags:
 - ide/editor
   - Jetbrains IDE
   - [zed-industries/zed](https://github.com/zed-industries/zed)
+    - 用 Rust 实现的代码编辑器，支持多用户协作编辑；见 [Zed 专题](./ide/zed.md)。
   - vsc
   - windsurf
   - cursor
@@ -259,7 +270,10 @@ scc --exclude-dir={vendor,.gen,node_modules} --by-file --sort=lines --include-ex
 
 > Benchmark, Load-testing
 
-- vegeta
+- 参考
+  - [tsenart/vegeta](https://github.com/tsenart/vegeta)
+    - MIT, Go
+    - 用固定请求速率测试自有或获授权的 HTTP 服务；既是命令行工具，也可作为 Go 库使用。
 - jmeter
   - Java
 - microbenchmark

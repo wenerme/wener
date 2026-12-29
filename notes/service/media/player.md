@@ -1,5 +1,11 @@
 # Player
 
+## 参考
+
+- [Spotifyd/spotifyd](https://github.com/Spotifyd/spotifyd)
+  - GPL-3.0, Rust
+  - UNIX 后台 Spotify 客户端，支持通过 Spotify Connect 控制；需要 Spotify Premium 账号
+
 ## ExoPlayer
 * [google/ExoPlayer](https://github.com/google/ExoPlayer)
 * An extensible media player for Android

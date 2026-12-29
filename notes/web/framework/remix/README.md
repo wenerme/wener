@@ -13,6 +13,9 @@ title: Remix
   - 默认 node-cjs
   - arc, cloudflare-pages, cloudflare-workers, deno, netlify, node-cjs, vercel,
 - 参考
+  - [sergiodxa/remix-hono](https://github.com/sergiodxa/remix-hono)
+    - MIT, TypeScript
+    - 在 Hono 中接入 React Router 请求处理和中间件；当前 README 使用 React Router 集成。
   - https://remix.run/blog/remix-vs-next
 
 :::caution

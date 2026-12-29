@@ -7,10 +7,18 @@ title: Rollup
 - [rollupjs](https://rollupjs.org/)
 - [Repl](https://rollupjs.org/repl/)
 - 注意
-  - `d.ts` 需要使用 tsc 生成
+  - `d.ts` 可由 `tsc` 或 `@rollup/plugin-typescript` 根据 TypeScript 配置生成
 - 参考
   - [rollup/awesome](https://github.com/rollup/awesome)
   - [Repl](https://rollupjs.org/repl/)
+  - [rollup/rollup#3012](https://github.com/rollup/rollup/issues/3012)
+    - 浏览器中需提供模块解析和加载逻辑；官方提供 `@rollup/browser`，用 `bundle.generate` 获取输出而非写入文件。
+  - [rollup/plugins#394](https://github.com/rollup/plugins/issues/394)
+    - 该问题记录了旧版 TypeScript 插件生成声明文件的配置困惑；设置 `noForceEmit: true` 可让插件遵循 `emitDeclarationOnly` 配置。
+  - https://rollupjs.org/faqs/#how-do-i-run-rollup-itself-in-a-browser
+  - https://github.com/rollup/plugins/tree/master/packages/typescript#noforceemit
+
+- [`plugins`](https://rollupjs.org/configuration-options/#plugins) 从 v3.2.0 起接受返回插件的 Promise，可用于需要异步初始化的插件。[Rollup v3.2.0](https://github.com/rollup/rollup/releases/tag/v3.2.0)
 
 :::caution
 

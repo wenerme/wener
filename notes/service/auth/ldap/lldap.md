@@ -4,12 +4,14 @@ title: LLDAP
 
 # LLDAP
 
-- [nitnelave/lldap](https://github.com/nitnelave/lldap)
-  - GPLv3, Rust
-  - 支持 totp, mfa
-  - 支持 sqlite3, mysql ,postgresql
-    - by sea-orm
-  - 内置 WebUI, 支持 GraphQL
+- 参考
+  - [lldap/lldap](https://github.com/lldap/lldap)
+    - GPL-3.0, Rust
+    - 用于认证的轻量 LDAP 实现；上游说明开发速度放缓，非紧急修复的审查也可能需要数月。
+    - 支持 TOTP、MFA
+    - 支持 SQLite、MySQL、PostgreSQL
+      - by sea-orm
+    - 内置 WebUI，支持 [GraphQL](https://github.com/lldap/lldap/blob/main/schema.graphql)
 
 ```bash
 # http://127.0.0.1:17170

@@ -1,4 +1,11 @@
 http://hapijs.com/
+- 参考
+  - [platformatic/platformatic](https://github.com/platformatic/platformatic)
+    - Apache-2.0, JavaScript, Node.js
+    - Platformatic 开源 monorepo，包含运行和管理 Node.js 应用的 Watt 平台，而非单一 HTTP 框架。
+  - [lukeed/sirv](https://github.com/lukeed/sirv)
+    - MIT, JavaScript, Node.js
+    - 静态文件服务中间件和 CLI，可用于现有 Node.js 服务或预览静态站点。
 https://github.com/koajs/koa
 https://github.com/koajs/examples
 

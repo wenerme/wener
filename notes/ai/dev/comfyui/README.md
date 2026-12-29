@@ -18,6 +18,9 @@ title: ComfyUI
   - 调用 /prompt
 - 参考
   - [BennyKok/comfyui-deploy](https://github.com/BennyKok/comfyui-deploy)
+  - [thecooltechguy/ComfyUI-ComfyRun](https://github.com/thecooltechguy/ComfyUI-ComfyRun)
+    - AGPL-3.0, Python, ComfyUI
+    - 上传工作流到 ComfyRun 云端分享运行，或导入在线工作流及依赖到本地；依赖 ComfyUI-Manager 的实验性 Snapshots 功能。
   - [Comfy-Org/ComfyUI-Manager](https://github.com/Comfy-Org/ComfyUI-Manager)
   - https://docs.comfy.org/tutorials/
   - Transform Your Videos with Professional Quality: WAN-VACE V2V Complete Workflow for ComfyUI https://civitai.com/articles/16401

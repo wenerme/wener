@@ -43,9 +43,9 @@ tags:
   - MIT, Go
   - LDAP server for development, home use, or CI
   - 支持能力管理
-- [nitnelave/lldap](https://github.com/nitnelave/lldap)
+- [LLDAP](./lldap.md)
   - GPLv3, Rust
-  - GraphQL - https://github.com/nitnelave/lldap/blob/main/schema.graphql
+  - 用于认证的轻量 LDAP 实现；上游说明开发速度放缓。
   - JWT Auth
   - WebUI 管理用户
   - 不支持 LDAPS, HTTPS
@@ -65,6 +65,10 @@ tags:
     - MIT, Go
     - Build LDAP services w/ Go
 - Client
+  - 参考
+    - [ldapts/ldapts](https://github.com/ldapts/ldapts)
+      - MIT, TypeScript
+      - Node.js LDAP 客户端，支持 LDAPS 和 StartTLS。
   - [go-ldap/ldap](https://github.com/go-ldap/ldap)
     - MIT, Go
     - LDAP v3

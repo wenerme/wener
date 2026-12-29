@@ -16,6 +16,10 @@ title: archivebox
 - 输出格式
   - Chrome SingleFile
     - https://github.com/gildas-lormeau/SingleFile
+    - 参考
+      - [gildas-lormeau/single-file-cli](https://github.com/gildas-lormeau/single-file-cli)
+        - AGPL-3.0, JavaScript, Chromium
+        - 可独立运行的 SingleFile 命令行工具，将网页及其资源保存为一个 HTML 文件。
   - Chrome PDF
   - Chrome Screenshot
   - Wget HTML

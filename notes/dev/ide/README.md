@@ -10,6 +10,9 @@ title: IDE
   - https://repl.it/
 - Nodepad++
 - Vim
+  - 参考
+    - [spf13/spf13-vim](https://github.com/spf13/spf13-vim)
+      - 面向 Vim、GVim 和 MacVim 的插件与配置发行版；README 中的第 3 版使用 Vundle 管理插件。
 - Emacs
 - [styfle/awesome-online-ide](https://github.com/styfle/awesome-online-ide)
 - 参考

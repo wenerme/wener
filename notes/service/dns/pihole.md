@@ -4,8 +4,10 @@ title: Pi Hole
 
 # Pi Hole
 
-- [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole/) 是什么？
-  - 基于 DNS 的 AD/Tracker Block
+- 参考
+  - [pi-hole/pi-hole](https://github.com/pi-hole/pi-hole)
+    - EUPL-1.2, Shell
+    - 自有网络的 DNS sinkhole，按域名拦截广告和追踪请求。
 - 端口
 
 ```bash

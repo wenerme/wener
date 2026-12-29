@@ -1,0 +1,2 @@
+-- atlas:import case_definition.pg.sql
+-- atlas:import cases.pg.sql

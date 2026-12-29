@@ -56,9 +56,21 @@ sw_vers
   - AirPlay 2 Receiver
 - [sparkle-project/Sparkle](https://github.com/sparkle-project/Sparkle)
   - 应用自动升级框架
+- 输入法
+  - 参考
+    - [qingjian-team/qingjian](https://github.com/qingjian-team/qingjian)
+      - GPL-3.0, Rust
+      - 青简输入法，支持双拼、五笔和端侧整句；macOS 版目前是测试版，其他平台能力见[平台差异](https://qingjian.app/docs/platforms/differences)。
+    - [cjpais/Handy](https://github.com/cjpais/Handy)
+      - MIT, Rust
+      - 本地语音输入，按快捷键录音、离线转写，再把文本粘贴到当前输入框。
 
 ## Apps
 
+- 参考
+  - [divamgupta/diffusionbee-stable-diffusion-ui](https://github.com/divamgupta/diffusionbee-stable-diffusion-ui)
+    - AGPL-3.0, JavaScript
+    - 在 Mac 本地运行 Stable Diffusion 的图形界面。
 - [peetzweg/opendisplay](https://github.com/peetzweg/opendisplay)
   - 将 iPhone、iPad 或另一台 Mac 用作 Mac 的扩展显示器，免费开源。
 - [Tencent/lemon-cleaner](https://github.com/Tencent/lemon-cleaner)

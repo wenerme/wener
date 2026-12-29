@@ -23,6 +23,9 @@ tags:
   - Notepad++
   - UltraEdit
 - 前往 [官网](https://atom.io/) 下载
+- 参考
+  - [atom-archive/xray](https://github.com/atom-archive/xray)
+    - 基于 Electron 的实验性编辑器，探索 Atom 的后续设计；仓库已归档，GitHub 不再计划推进项目。
 
 ## script
 

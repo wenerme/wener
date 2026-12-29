@@ -4,9 +4,11 @@ title: nuclio
 
 # nuclio
 
-- [nuclio](https://github.com/nuclio/nuclio)
-  - Apache-2.0, Go
-  - Automate the Data Science Pipeline with Serverless Functions
+- 参考
+  - [nuclio/nuclio](https://github.com/nuclio/nuclio)
+    - Apache-2.0, Go
+    - 面向事件和数据处理的 serverless 函数平台，可部署在 Docker 或 Kubernetes。
+    - 构建函数容器镜像后部署；CVAT 可用它运行自动标注函数，具体版本应与 CVAT 部署配置匹配。
 
 ```bash
 # https://github.com/nuclio/nuclio/releases/

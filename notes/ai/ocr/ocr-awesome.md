@@ -35,6 +35,10 @@ tags:
     - 支持 Detection, OCR, Layout, Reading Order, Table Recognition
 - 基础 OCR/通用 OCR
   - EasyOCR
+  - 参考
+    - [robertknight/ocrs](https://github.com/robertknight/ocrs)
+      - Apache-2.0, Rust
+      - 从图像提取文字的 OCR 库和 CLI，目前支持拉丁字母。
   - tesseract
     - [naptha/tesseract.js](https://github.com/naptha/tesseract.js)
       - Apache-2.0, JS
@@ -43,7 +47,19 @@ tags:
     - 基于 RapidOCR 集成 PPOCRv4 最新版 OCR 模型
   - [jingsongliujing/OnnxOCR](https://github.com/jingsongliujing/OnnxOCR)
     - 基于PaddleOCR重构，并且脱离PaddlePaddle深度学习训练框架的轻量级OCR
+- 中文场景文字识别的早期实现
+  - 参考
+    - [chineseocr/chineseocr](https://github.com/chineseocr/chineseocr)
+      - MIT, Python
+      - 用 YOLOv3 检测文字区域，再用 CRNN 识别；上游也链接了针对 Darknet 的实现。
+    - [chineseocr/darknet-ocr](https://github.com/chineseocr/darknet-ocr)
+      - MIT, C, Darknet
+      - 用 CTPN 检测文字，再以 CNN 和 CTC 做识别，可与早期 YOLOv3、CRNN 路线对照。
 - 表格/Table/Layout/文档
+  - 参考
+    - [impira/docquery](https://github.com/impira/docquery)
+      - MIT, Python
+      - 对 PDF 和图像进行文档问答；图像 OCR 需 Tesseract，上游声明不再积极维护，仅输出文本答案。
   - [RapidAI/TableStructureRec](https://github.com/RapidAI/TableStructureRec)
     - 表格识别算法的集合库
     - wired_table_rec 有线表格识别算法

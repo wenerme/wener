@@ -6,6 +6,7 @@ title: typesense
 
 - [typesense/typesense](https://github.com/typesense/typesense)
   - GPL-3.0, C++
+  - 应用搜索引擎，支持容错搜索、排序、筛选和分面。
 
 :::caution
 

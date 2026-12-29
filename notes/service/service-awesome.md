@@ -95,7 +95,8 @@ tags:
     - notifire -> novu
     - Notification Infrastructure
   - [caronc/apprise](https://github.com/caronc/apprise)
-    - MIT, Pytho
+    - BSD-2-Clause, Python
+    - 通过统一接口和 CLI 向多种通知服务发送消息；不同于 [Go 通知库](./notification/README.md)，它使用 Python。
   - [binwiederhier/ntfy](https://github.com/binwiederhier/ntfy)
   - [uniqush/uniqush-push](https://github.com/uniqush/uniqush-push)
   - [airnotifier/airnotifier](https://github.com/airnotifier/airnotifier)
@@ -249,6 +250,10 @@ tags:
 - EDMS/文档管理系统
   - Document Management System (DMS)
     - 效率、成本、安全、协作
+  - 参考
+    - [paperless-ngx/paperless-ngx](https://github.com/paperless-ngx/paperless-ngx)
+      - GPL-3.0, Python
+      - 导入扫描件等文档后做 OCR、建立索引并归档，是 Paperless-ng 的后继项目。
   - [ciur/papermerge](https://github.com/ciur/papermerge)
   - [mayan-edms/Mayan-EDMS](https://github.com/mayan-edms/Mayan-EDMS)
     - Python
@@ -620,9 +625,7 @@ tags:
   - [judge0/judge0](https://github.com/judge0/judge0)
 - avatar
   - [getavataaars](https://getavataaars.com/)
-    - [fangpenlin/avataaars-generator](https://github.com/fangpenlin/avataaars-generator)
-    - react 组件
-    - 头像相对比较好看
+    - [头像生成器与 React 组件说明](../web/design/design-awesome.md)
   - [boringavatars](https://boringavatars.com/)
     - [boringdesigners/boring-avatars](https://github.com/boringdesigners/boring-avatars)
     - 简单的头像

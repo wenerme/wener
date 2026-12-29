@@ -29,7 +29,7 @@ tags:
 | `channel_sequence`     | 渠道维度入站提交序号（订阅游标）                       |
 | `thread_id`            | 会话内的讨论线程 ID                                    |
 | `external_*`           | 外部平台映射 ID（会话 / 消息 / 线程 / 相册组 / 发送人） |
-| `recalled_at`          | 撤回时间（区别于软删除 `deleted_at`）                  |
+| `is_recalled` / `recalled_at` | 是否已确认撤回 / 来源撤回时间（可空），与本地软删除 `deleted_at` 独立 |
 | `reaction`             | 聚合表态对象（`{count, counts, items?}`）              |
 | `last_read_sequence`   | 用户已读水位线（`marked_unread_at` 支持手动标为未读）  |
 | `title_override`       | `chat_user_state` 的个人备注名，`NULL` 时显示 `chat.title` |
@@ -39,9 +39,38 @@ tags:
 - `channel` - 独立接入实例，可以关联多个 chat。所有者用 `owner_type` / `owner_id` 表达，阅读进度和个人偏好按 `(chat_id, user_id)` 记录。
 - `chat` - 原子通讯容器（与 `telegram_chat`、`wecom_chat` 对齐，短于 `conversation`，见 [FAQ](../schema-faq.md#conversation-vs-chat)）
 - `thread` - 归到同一串讨论的消息。`reply_to_message_id` 单独记录回复的是哪条消息。
-- `topic` - 可独立投递消息的话题分区。统一层可考虑增加 `topic_id`，目前只有平台层的 `telegram_topic`。[各平台的路由差异](../../service/channel.md#topic-thread-reply)
+- `topic` - 可独立投递消息的话题分区。统一层可考虑增加 `topic_id`，目前只有平台层的 `telegram_topic`。[各平台的路由差异](../../service/channel/README.md#topic-thread-reply)
 - 数据库触发器只分配 `channel_sequence`。写入方需要以 `sequence` 推进会话消息水位；尚未进入时间线的消息可以留空。
 - 接收器只更新连接状态、租约、游标和快照，用 `runtime_revision` 做 CAS，不推进配置的 `revision`。两类更新仍共享同一行锁。
+
+## 接收、去重与历史
+
+- 直连时 `channel.cursor` 记录接收器进度。若从[平台原生数据](../pattern/data-mirror.md)投影，上游游标由采集器维护，Channel 在事件持久接收后推进自己的读取位置。投影失败重放已保存的事件，不回退上游游标。
+- `channel_event.external_id` 保留上游原值。若 ID 仅在某条流内唯一，Adapter 用 `dedupe_key` 编码流和事件标识。两种键在接入和方向内分别去重，不互相比较；同一事件重试不能切换键类型。两者都没有仍可接收，但不能承诺去重，不用接收时间或正文猜测。
+- `channel_message` 按接入、会话和稳定的 `external_message_id` 识别消息。来源 ID 作用域更小时先加命名空间；没有可靠标识时留空。编辑与撤回各自有事件键，但不新建第二条原消息。
+- 发送确认先到时，在原出站消息上回填外部 ID，回声按该 ID 关联。回声先到时，能凭发送关联键识别原消息就锁定原行并绑定；不能确认的本端回声先留在事件收件箱，待确认后再关联，不抢建入站消息。确认与回声并发时在同一事务核对命令、会话和外部 ID，冲突则回读核对，不重发。保留原消息 ID、`command_id` 和时间线位置，不推进订阅水位。
+- 历史可以由直连 Adapter 翻页返回，也可以从平台表读取。先记录实时续接位置，再读取历史并合并交界处的重复消息。不要把旧消息当成新 `Inbound` 插入，否则会分配 `channel_sequence` 并唤醒实时订阅。
+
+### 关联与撤回
+
+- 消息可不关联事件或命令。绑定的命令必须与消息同接入、同会话；事件可能尚未解析会话，外键只要求同接入。已知事件会话时写入端还应核对会话。每条事件或命令最多关联一条消息；物理删除仍被消息引用的事件或命令会被拒绝。删除没有命令或消息引用的会话时，事件只清空 `chat_id`。
+- 认定撤回看 `is_recalled`。已确认但缺来源时间写 `(true, NULL)`，不拿本地接收时间补 `recalled_at`。迁移时先将已有 `recalled_at` 的行回填为已撤回，再启用约束。撤回先到时，后到的普通正文不能清标记、覆盖已知撤回时间或恢复可见内容。正文 upsert 的 `DO UPDATE` 可加 `WHERE NOT channel_message.is_recalled`；后续可信撤回事件可单独补齐时间。读取、搜索和通知都按标记过滤。
+
+### 事件写入冲突目标
+
+按入站事件的身份选择以下 `INSERT INTO channel_event ...` 尾句之一。部分唯一索引的谓词也要写入冲突目标。
+
+```sql
+-- Adapter 提供了流内稳定键
+ON CONFLICT (channel_id, direction, dedupe_key)
+  WHERE dedupe_key IS NOT NULL DO NOTHING;
+
+-- 没有流内键，使用非空的原始事件 ID
+ON CONFLICT (channel_id, direction, external_id)
+  WHERE dedupe_key IS NULL AND external_id <> '' DO NOTHING;
+```
+
+两种键都没有时直接插入，不承诺去重。切换前核对历史记录和重试使用的键，按来源规则回填可确定的 `dedupe_key` 并处理冲突。停写或协调所有写入端，在恢复前建好两条部分索引、移除旧三列全局唯一约束、切换上述语句。旧约束会误拦不同流的同名事件，移除后旧的无谓词冲突目标也无法再推断索引。
 
 ## FAQ
 

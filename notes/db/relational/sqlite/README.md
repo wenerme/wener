@@ -60,6 +60,14 @@ tags:
 - 参考
   - https://sqlite.org/fiddle/
   - https://github.com/jlongster/absurd-sql
+  - [phiresky/sql.js-httpvfs](https://github.com/phiresky/sql.js-httpvfs)
+    - Apache-2.0, TypeScript, WebAssembly
+    - 为浏览器里的 SQLite 提供只读 HTTP Range 虚拟文件系统，按需读取静态数据库文件的部分内容，不用先下载整个文件。
+  - [mycelial/mycelite](https://github.com/mycelial/mycelite)
+    - Apache-2.0, Rust
+    - Mycelite 是 SQLite VFS 扩展，提供单写入者物理复制；不支持 WAL，最近发行版 v0.3.2 为 2023-09。
+  - [zknill/sqledge](https://github.com/zknill/sqledge)
+    - Alpha 原型，通过 PostgreSQL 逻辑复制把数据同步到边缘 SQLite，本地读、上游写。代理不转换 SQL 方言，读查询仍需满足 SQLite 语法。
 
 :::caution
 

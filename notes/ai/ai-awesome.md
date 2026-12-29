@@ -16,7 +16,10 @@ tags:
   - [wenet-e2e/wenet](https://github.com/wenet-e2e/wenet)
     - STT
 - Engine
-  - MLX
+  - 参考
+    - [ml-explore/mlx](https://github.com/ml-explore/mlx)
+      - MIT, C++, Apple Silicon
+      - Apple Silicon 上的机器学习数组框架；数组使用统一内存，CPU 和 GPU 可访问同一份数据。
   - tinygrad
   - PyTorch
   - llama.cpp
@@ -115,6 +118,7 @@ tags:
     - toolkit for AI builder
   - [hubtype/botonic](https://github.com/hubtype/botonic)
     - MIT, TS, React
+    - 用 React 构建聊天机器人和对话体验。
   - [open-webui/open-webui](https://github.com/open-webui/open-webui)
     - BSD-3, Svete, Python
     - WebUI for LLMs
@@ -316,16 +320,25 @@ tags:
   - 文档理解，QA
 - [mpaepper/content-chatbot](https://github.com/mpaepper/content-chatbot)
   - 网站内容, QA
-- [yetone/openai-translator](https://github.com/yetone/openai-translator)
-  - 翻译
+- 参考
+  - [nextai-translator/nextai-translator](https://github.com/nextai-translator/nextai-translator)
+    - AGPL-3.0, TypeScript
+    - 原 OpenAI Translator；用 LLM 做划词翻译，提供浏览器扩展及跨平台桌面端。
+  - [socketteer/loom](https://github.com/socketteer/loom)
+    - 面向 GPT-3 的实验性树状写作界面，可生成和探索文本分支并保存为 JSON。
+  - [a16z-infra/llama2-chatbot](https://github.com/a16z-infra/llama2-chatbot)
+    - 实验性的 Streamlit 聊天界面，通过 Replicate 调用 LLaMA 2；模型许可需另行核对。
 - [microsoft/visual-chatgpt](https://github.com/microsoft/visual-chatgpt)
   - 图片编辑
 - [hwchase17/langchain](https://github.com/hwchase17/langchain)
 - [LAION-AI/Open-Assistant](https://github.com/LAION-AI/Open-Assistant)
-  - 助手
+  - Apache-2.0, Python
+  - 社区构建的对话助手项目，适合参考助手训练与数据收集；项目已完成，最终数据集为 OpenAssistant/oasst2。
 - [togethercomputer/OpenChatKit](https://github.com/togethercomputer/OpenChatKit)
 - [gpt-3-experiments](https://gpt-3-experiments.com/)
 - [bhaskatripathi/pdfGPT](https://github.com/bhaskatripathi/pdfGPT)
+  - MIT, Python
+  - 用 GPT 与 PDF 内容问答，支持聊天历史；上游文档以 OpenAI 模型为例。
 - [freedmand/semantra](https://github.com/freedmand/semantra)
   - semantic search
 - https://anonymous-31415926.github.io/
@@ -519,8 +532,11 @@ tags:
 
 ## Text to Audio
 
-- [suno-ai/bark](https://github.com/suno-ai/bark)
-  - https://news.ycombinator.com/item?id=35643219
+- 参考
+  - [suno-ai/bark](https://github.com/suno-ai/bark)
+    - MIT, Jupyter Notebook
+    - 文本生成多语言语音及其他音频；生成结果可能偏离提示词，上游说明不支持自定义声音克隆。
+    - https://news.ycombinator.com/item?id=35643219
 
 ### Text to Music
 
@@ -537,6 +553,8 @@ tags:
 - [HarderThenHarder/transformers_tasks](https://github.com/HarderThenHarder/transformers_tasks)
 - [allenai/RL4LMs](https://github.com/allenai/RL4LMs)
 - [lucidrains/PaLM-rlhf-pytorch](https://github.com/lucidrains/PaLM-rlhf-pytorch)
+  - MIT, Python
+  - 基于 PaLM 架构的 RLHF PyTorch 实现；上游标记为 WIP。
 
 ## Bot
 

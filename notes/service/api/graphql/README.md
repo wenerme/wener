@@ -57,6 +57,10 @@ tags:
   - [graphql-js/graphene](https://github.com/graphql-js/graphene)
     - [graphene-js.org](http://graphene-js.org)
 - 工具
+  - 参考
+    - [Escape-Technologies/graphman](https://github.com/Escape-Technologies/graphman)
+      - MIT, TypeScript
+      - 从 GraphQL 端点生成 Postman Collection 2.1，兼容 Insomnia；CLI 使用 Deno。
   - [postgraphql/postgraphql](https://github.com/postgraphql/postgraphql)
     - A GraphQL API created by reflection over a PostgreSQL schema.
   - [2fd/graphdoc](https://github.com/2fd/graphdoc)
@@ -75,6 +79,9 @@ tags:
     - [explorer](https://help.shopify.com/api/storefront-api/graphql-explorer/graphiql)
   - https://graphcms.com/docs/api_simple/
 - 参考
+  - [graphql/graphql-http](https://github.com/graphql/graphql-http)
+    - MIT, TypeScript
+    - 实现 GraphQL over HTTP 的服务端、客户端和规范符合性检查；订阅需使用其他传输方案。
   - [Improve GraphQL Performance with Automatic Persisted Queries](https://dev-blog.apollodata.com/improve-graphql-performance-with-automatic-persisted-queries-c31d27b8e6ea)
     - 优化查询大小
     - 使用一个 Hash 值作为查询标识

@@ -20,6 +20,10 @@ title: Hono
     - cdnjs
     - Polyfill.io
     - https://ultrajs.dev/ React
+- 参考
+  - [jcs224/hono_sessions](https://github.com/jcs224/hono_sessions)
+    - MIT, TypeScript
+    - Hono 的 Session 中间件，通过 Cookie 管理会话，内置 Memory 与 Cookie 存储驱动。
 
 ```bash
 npm add hono @hono/node-server @hono/zod-openapi @hono/trpc-server

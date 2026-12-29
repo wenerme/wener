@@ -473,12 +473,18 @@ const Hello = () => {
 
 ## Server Component
 
+- React 19 的 Server Components 在独立于客户端应用和 SSR 渲染的环境里运行，可以在构建时或请求时执行。
+- RSC 决定组件代码在哪执行；SSR 决定初始 HTML 在哪渲染。二者可同时使用；Server Component 本身不需要把组件代码发给浏览器，交互和 hydration 属于客户端组件。
+- 参考
+  - [React Server Components](https://react.dev/reference/rsc/server-components)
+  - [reactwg/server-components#5](https://github.com/reactwg/server-components/discussions/5) - 早期设计讨论，现行行为以 React 19 文档为准。
+
 - 不支持特性
   - `React.Component`
   - `React.PureComponent`
   - `React.createContext`
   - hooks
 - 约定
-  - `"use client"`, `"use server"` 标记组件类型
+  - `"use client"` 标记客户端模块入口；["use server"](https://react.dev/reference/rsc/use-server) 标记可由客户端调用的 Server Functions，不是 Server Component 的标记。
   - 会使用 `react-server` exports
 - [RFC: Server Module Conventions](https://github.com/reactjs/rfcs/blob/main/text/0227-server-module-conventions.md)

@@ -313,6 +313,10 @@ const obj = await import('./something.json', {
 ---
 
 - https://devblogs.microsoft.com/typescript/announcing-typescript-5-2/
+- 参考
+  - [microsoft/TypeScript#52955](https://github.com/microsoft/TypeScript/issues/52955)
+    - 跟踪 explicit resource management 的实现；TypeScript 5.2 发布说明介绍了 `using` 和资源释放。
+  - https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-2.html#using-declarations-and-explicit-resource-management
 
 ## TypeScript 5.1
 
@@ -424,6 +428,7 @@ const names = getNamesExactly({ names: ['Alice', 'Bob', 'Eve'] });
 - `accessor` 生成 getter 和 setter
 - 参考
   - https://devblogs.microsoft.com/typescript/announcing-typescript-4-9/
+  - [microsoft/TypeScript#49705](https://github.com/microsoft/TypeScript/pull/49705) - 实现 Stage 3 Decorators 提案中的 auto-accessor。
 
 ```ts
 class Person {

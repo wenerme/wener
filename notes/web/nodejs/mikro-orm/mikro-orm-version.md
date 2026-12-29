@@ -44,6 +44,10 @@ tags:
   - GeneratedCacheAdapter
   - `npx mikro-orm cache:generate --combined`
   - 可以避免 reflect-metadata 、 @mikro-orm/reflection
+- 参考
+  - [v6.2.5](https://github.com/mikro-orm/mikro-orm/releases/tag/v6.2.5)：修复 joined 策略加载含自定义类型的关联对象，并允许显式指定 `runtimeType`。
+  - [v6.1.2](https://github.com/mikro-orm/mikro-orm/releases/tag/v6.1.2)：进程中已设置的环境变量优先于 `.env`；entity generator 可选用自定义或框架的基础实体。
+  - [v6.0.6](https://github.com/mikro-orm/mikro-orm/releases/tag/v6.0.6)：修复 `em.insertMany` 只有一个输入时未返回主键数组的问题。
 
 ```ts
 MikroORM.init({

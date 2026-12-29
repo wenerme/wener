@@ -30,6 +30,8 @@ Mattermost v10.11.0 的 `Post` 属于频道；`RootId` 为空是根帖，回复�
 
 ## 参考
 
+- [mattermost/mattermost](https://github.com/mattermost/mattermost)
+  - 可自托管的团队协作平台，提供频道聊天、语音和工作流；上面的未读计数和重连行为以 v10.11.0 为准。
 - [Mattermost v10.11.0：Post / Channel SQL store](https://github.com/mattermost/mattermost/tree/v10.11.0/server/channels/store/sqlstore)
 - [Mattermost v10.11.0：WebSocket 客户端](https://github.com/mattermost/mattermost/blob/v10.11.0/webapp/platform/client/src/websocket.ts)
 - [Mattermost API：Get posts for a channel](https://docs.mattermost.com/api/reference/get-posts-for-channel)

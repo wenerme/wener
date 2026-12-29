@@ -55,6 +55,9 @@ tags:
 
 - [fwupd](https://fwupd.org/)
   Linux Vendor Firmware Service
+- 参考
+  - [linux-surface/linux-surface](https://github.com/linux-surface/linux-surface)
+    - 为 Microsoft Surface 硬件提供 Linux 内核补丁和安装文档。
 
 ## Learn
 

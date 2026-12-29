@@ -11,8 +11,8 @@ redirects:
 Durable Workflow 是通用基础设施。文件入库后等审批再归档，和 Agent 起草后等审批再发送，都需要跨进程等待、恢复和核对外部结果。Workflow 核心不依赖模型或 Agent Session；单次调用和简单后台任务不必经过 Workflow。
 
 - [Workflow Schema](../schema/workflow/README.md) - 定义、版本、Run 和 Effect。
-- [Workflow Service](../service/workflow.md) - 创建、发布、触发、观察和取消。
-- [Task](../schema/task/README.md) / [Subscription](../service/subscription.md) - 定时与事件触发。Run 内部的等待由持久引擎负责。
+- [Workflow Service](../service/workflow/README.md) - 创建、发布、触发、观察和取消。
+- [Task](../schema/task/README.md) / [Subscription](../service/subscription/README.md) - 定时与事件触发。Run 内部的等待由持久引擎负责。
 
 ## 定义与版本
 

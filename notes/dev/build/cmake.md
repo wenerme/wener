@@ -27,6 +27,9 @@
   * [string](https://cmake.org/cmake/help/latest/command/string.html)
 * References
   * [GNUInstallDirs](https://cmake.org/cmake/help/latest/module/GNUInstallDirs.html)
+  * [pavelliavonau/cmakeconverter](https://github.com/pavelliavonau/cmakeconverter)
+    * AGPL-3.0, Python
+    * 将 Visual Studio solution 转换为 CMake 项目，支持 C/C++ 和 Fortran 项目。
 * 模块
   * [Kitware/CMake/Modules](https://github.com/Kitware/CMake/blob/master/Modules)
     * 官方模块

@@ -57,6 +57,13 @@ tags:
     - Fully private LLM chatbot that runs entirely with a browser with no server needed. Supports Mistral and LLama 3.
   - [Yonom/assistant-ui](https://github.com/Yonom/assistant-ui)
     - React Components for AI Chat
+  - 参考
+    - [getumbrel/llama-gpt](https://github.com/getumbrel/llama-gpt)
+      - MIT, TypeScript
+      - 自托管离线聊天应用；README 列出 Llama 2 和 Code Llama，自定义模型仍列在路线图，仓库最近推送于 2024 年。
+    - [OvidijusParsiunas/deep-chat](https://github.com/OvidijusParsiunas/deep-chat)
+      - MIT, TypeScript, Web Component
+      - 在网站中嵌入对话界面，可连接自有后端；接入商业模型时应由后端保管长期 API 密钥。
   - [lobehub/lobe-chat](https://github.com/lobehub/lobe-chat)
     - ~~Apache-2.0~~, TypeScript
   - [n4ze3m/page-assist](https://github.com/n4ze3m/page-assist)
@@ -75,7 +82,7 @@ tags:
   - [a16z-infra/llm-app-stack](https://github.com/a16z-infra/llm-app-stack)
   - [TavernAI](https://github.com/TavernAI/TavernAI)
     - MIT, JS
-  - [SillyTavern](https://github.com/SillyTavern/SillyTavern)
+  - [SillyTavern/SillyTavern](https://github.com/SillyTavern/SillyTavern)
     - AGPLv3, JS
     - fork TavernAI
     - LLM Frontend for Power Users
@@ -94,7 +101,12 @@ tags:
     - Apache-2.0, Pythone
     - Structured Text Generation
   - [guidance-ai/guidance](https://github.com/guidance-ai/guidance)
-    - MIT, Pythone
+    - MIT, Python
+    - 通过模板、控制流和约束生成控制语言模型输出，适合生成结构化内容。
+  - 参考
+    - [r2d4/parserllm](https://github.com/r2d4/parserllm)
+      - MIT, Python
+      - 使用上下文无关文法与解析器约束 LLM 的下一 token；达到 token 上限时不保证生成完整结果。
 - Platform/Traing/Playground
   - [lm-sys/FastChat](https://github.com/lm-sys/FastChat)
     - Apache-2.0
@@ -119,6 +131,13 @@ tags:
   - [vanna-ai/vanna](https://github.com/vanna-ai/vanna)
     - MIT
     - Text-to-SQL
+  - 参考
+    - [defog-ai/sqlcoder](https://github.com/defog-ai/sqlcoder)
+      - Apache-2.0, Jupyter Notebook
+      - 把自然语言问题转换为 SQL 的模型系列；生成查询后仍需核对目标 schema 和实际结果。
+    - [Dataherald/dataherald](https://github.com/Dataherald/dataherald)
+      - Apache-2.0, Python, Text-to-SQL
+      - 面向关系数据自然语言问答的引擎与 API；区别于 SQLCoder 模型，还包含认证、管理界面和 Slackbot 等服务组件。
   - [truefoundry/cognita](https://github.com/truefoundry/cognita)
     - Apache-2.0, TS, Python
   - [EZ-hwh/AutoCrawler](https://github.com/EZ-hwh/AutoCrawler)
@@ -134,6 +153,7 @@ tags:
     - Longterm Memory for Autonomous Agents
   - [a16z-infra/ai-town](https://github.com/a16z-infra/ai-town)
     - MIT, TS
+    - 可部署的虚拟小镇示例，可定制 AI 角色之间的生活、聊天和社交。
   - [coder-hxl/x-crawl](https://github.com/coder-hxl/x-crawl)
     - MIT, TS
     - Node.js AI-assisted crawler library
@@ -193,7 +213,12 @@ tags:
 - [tyxsspa/AnyText](https://github.com/tyxsspa/AnyText)
   - by Alibaba
 - [Hannibal046/Awesome-LLM](https://github.com/Hannibal046/Awesome-LLM)
-- [imoneoi/openchat](https://github.com/imoneoi/openchat)
+- 参考
+  - [AiHubCN/Awesome-Chinese-LLM](https://github.com/AiHubCN/Awesome-Chinese-LLM)
+    - 中文开源大语言模型资源索引，覆盖模型、应用、训练数据集和教程。
+  - [imoneoi/openchat](https://github.com/imoneoi/openchat)
+    - Apache-2.0, Python
+    - 使用混合质量数据和 C-RLFT 微调对话模型；OpenChat 3.5 提供 7B 版本，与基于 Llama 2 的 V3 系列区分。
 - [What can LLMs never do?](https://www.strangeloopcanon.com/p/what-can-llms-never-do)
   - [HN](https://news.ycombinator.com/item?id=40179232)
 

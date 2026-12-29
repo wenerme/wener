@@ -75,6 +75,13 @@ keywords:
   - [xuxueli/xxl-job](https://github.com/xuxueli/xxl-job)
     - GPLv3, Java
     - 分布式任务调度平台
+  - 参考
+    - [choria-io/asyncjobs](https://github.com/choria-io/asyncjobs)
+      - Apache-2.0, Go
+      - 异步任务队列，依赖启用 JetStream 的 NATS 2.8+；HTTP API 默认不提供认证，调度器仍可能变更。
+    - [open-job/openjob](https://github.com/open-job/openjob)
+      - Apache-2.0, Java
+      - 分布式任务调度框架，支持定时任务、延迟任务和 DAG 工作流；最新发行版 v1.0.7 发布于 2023 年。
 - Event Driven/Low-code/workflow automation/API Orchestration
   - [brigadecore/brigade](https://github.com/brigadecore/brigade)
     - Apache-2.0, Go
@@ -90,8 +97,9 @@ keywords:
   - [activepieces/activepieces](https://github.com/activepieces/activepieces)
     - MIT, Typescript
     - no-code workflow builder
-  - [PipedreamHQ/pipedream](https://github.com/PipedreamHQ/pipedream)
-    - SALv1, JS, TS
+  - 参考
+    - [PipedreamHQ/pipedream](https://github.com/PipedreamHQ/pipedream)
+      - 事件驱动的应用集成和工作流；平台为托管服务，仓库包含集成组件等源码。
   - [StackStorm/st2](https://github.com/StackStorm/st2)
     - Apache-2.0, Python
     - IFTTT for Ops

@@ -42,6 +42,11 @@ gem sources -l
 
 ## Rails
 
+- 参考
+  - [bensheldon/good_job](https://github.com/bensheldon/good_job)
+    - MIT, Ruby, PostgreSQL
+    - Rails Active Job 的多线程执行后端，用 PostgreSQL 保存任务，通过 `LISTEN/NOTIFY` 唤醒 worker。
+
 ```bash
 gem install rails
 

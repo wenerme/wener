@@ -17,6 +17,12 @@ title: HELM 包管理器
   - 仓库不是必要的，一个 helm charts 就是一个 tgz
   - 相同版本可重复安装，revision 会有变化，本地开发时经常这样
 - 参考
+  - [helmfile/helmfile](https://github.com/helmfile/helmfile)
+    - MIT, Go
+    - 声明式管理 Helm releases，调用 Helm 部署 charts，也支持 Kustomize 和 Kubernetes 清单。
+  - [helmfile/vals](https://github.com/helmfile/vals)
+    - Apache-2.0, Go
+    - 从 Vault、云服务等来源加载配置值和密钥，可用于 Helm。
   - [Helm Charts Best Practices](https://jfrog.com/blog/helm-charts-best-practices/)
   - [HELM Best practices](https://codefresh.io/docs/docs/new-helm/helm-best-practices/)
   - [Chart.yaml](https://helm.sh/docs/topics/charts/#the-chartyaml-file)

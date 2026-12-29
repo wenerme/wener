@@ -21,7 +21,7 @@ title: CMS Awesome
 
 - [strapi/strapi](https://github.com/strapi/strapi)
   - MIT+EE, Typescript, NodeJS
-  - Schema 会生成代码
+  - 可自部署的 Headless CMS。定义内容类型后生成 REST API，安装 GraphQL 插件后也可生成 GraphQL API。
 - [directus/directus](https://github.com/directus/directus)
   - GPL-3.0, Typescript, Vue
 - [agentejo/cockpit](https://github.com/agentejo/cockpit)

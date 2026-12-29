@@ -31,6 +31,10 @@ title: Typescript
 - https://tsdoc.org/
 - 参考
   - https://github.com/typescript-cheatsheets/react-typescript-cheatsheet
+  - [total-typescript/type-transformations-workshop](https://github.com/total-typescript/type-transformations-workshop)
+    - 免费的 TypeScript 类型转换练习仓库，每个练习包含题目和解答，可通过测试验证。
+  - [total-typescript/advanced-patterns-workshop](https://github.com/total-typescript/advanced-patterns-workshop)
+    - TypeScript 高级模式练习，题目和解答分别保存在 problem 和 solution 文件中；项目标注为 WIP。
 - 注意
   - `abstract` 方法不会在 prototype 里，不会生成任何内容，只是类型校验
 

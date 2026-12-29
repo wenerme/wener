@@ -180,3 +180,14 @@ ffmpeg -y -f s16le -ar 24000 -ac 1 -i a.pcm a.mp3
   - Opus codec 的前身
 - [kn007/silk-v3-decoder](https://github.com/kn007/silk-v3-decoder)
 - wikipedia [SILK](https://en.wikipedia.org/wiki/SILK)
+
+## 服务号 vs 公众号
+
+- 公众号 = 订阅号 - 内容传播
+  - 高频发内容、做自媒体
+  - 媒体、内容传播、涨粉
+  - 每天可群发一次
+- 服务号 - 业务服务
+  - 业务办理、接入支付或服务通知
+  - 业务服务、客户管理、功能交互
+  - 每月可群发 4 次

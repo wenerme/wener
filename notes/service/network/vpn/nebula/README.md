@@ -4,7 +4,7 @@ title: nebula
 
 # nebula
 
-- [slackhq/nebula](https://github.com/slackhq/nebula) 是什么？
+- Nebula 是什么？
   - MIT, Go
   - P2P overlay 网络 - 类似 Tinc
   - Layer 3 - IP 层 - 不支持 MAC - 预先配置网络
@@ -17,9 +17,17 @@ title: nebula
   - 基于 [Noise Protocol Framework.](https://noiseprotocol.org/)
     - 双向认证, p2p, SDN
 - lighthouse 辅助 nat punch
+  - 用于节点发现；证书声明节点 IP、名称与分组，防火墙可按分组控制节点间流量。
 - 参考
+  - [slackhq/nebula](https://github.com/slackhq/nebula)
+    - MIT, Go
+    - 用节点证书和 lighthouse 发现机制构建自有三层组网；节点间访问可按证书分组控制。
+  - [官方文档](https://nebula.defined.net/docs/) - 自有网络的证书、lighthouse 与配置
+  - [证书颁发机构轮换](https://nebula.defined.net/docs/guides/rotating-certificate-authority/) - CA 私钥应妥善保管，不分发到普通节点
   - [Creating a Fast, Secure, Location Agnostic Mesh Network with Nebula - Ryan Huber](https://youtu.be/qy2cgqglt3o)
   - [slackhq/nebula#33](https://github.com/slackhq/nebula/issues/33)
+  - [slackhq/nebula#1480](https://github.com/slackhq/nebula/issues/1480)
+    - Cilium 与 Nebula 结合时，转发包的源地址可能不在发送节点证书授权的网段；跨节点接力转发是仍开放的提案，不是已有能力。
 
 :::caution
 

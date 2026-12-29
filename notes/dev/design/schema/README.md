@@ -19,6 +19,8 @@ redirects:
 - [OAuth Provider](./oauth/README.md) - 作为 OAuth 2.0 / OIDC Provider 提供第三方 Client 接入。
 - [User](./user/README.md) / [Tenant](./tenant/README.md) / [Team](./team/README.md) / [Service Account](./service-account/README.md) - 全局用户身份、多租户隔离原语（`tid`）、团队归属与非人类一等主体（Agent / Worker / Bot）。
 - [System](./system/README.md) / [Service](./service/README.md) / [Entity](./entity/README.md) - 序列/配置/审计/请求日志、受管服务注册表、通用跨实体挂载（标签/关联/评论/笔记/版本）。
+- [Project](./project/README.md) - 租户内的项目树、直接成员与协作范围。
+- [Case](./case/README.md) - 独立或按项目跟踪的业务事项、版本化表单、处理记录与结案依据。
 - [Workspace](./workspace/README.md) - 工作区归属、组织树与共享权限。
 - [Task](./task/README.md) - 通用后台任务定义、执行与调度。
 - [Workflow](./workflow/README.md) - 代码工作流发布、长时间运行与外部调用回执。
@@ -26,6 +28,7 @@ redirects:
 - [Model](./ai/model/README.md) / [Prompt](./ai/prompt/README.md) / [MCP](./ai/mcp/README.md) / [Agent](./ai/agent/README.md) / [Context](./ai/context/README.md) - 模型网关、提示词执行、工具接入、Agent 运行与 AI Context 上下文工作台。
 - [Channel](./channel/README.md) / [Device](./device/README.md) - 统一消息渠道适配层（含内置 IM）与 IoT/受管主机（Shadow+Command+Event）。
 - [Subscription](./subscription/README.md) - 从来源对象订阅消息或系统事件，经筛选后向目标对象投递 JSON。
+- [Linear](./linear/README.md) / [GitLab](./gitlab/README.md) / [Feishu](./feishu/README.md) - 按平台原生身份和语义建模，见 [Data Mirror](./pattern/data-mirror.md)。
 - [Telegram](./telegram/README.md) / [WeChat](./wechat/README.md) / [WeCom](./wecom/README.md) - 面向外部 IM 平台的保真建模与会话存档（与 `channel/` 统一层分工见 [FAQ](./schema-faq.md#channel-vs-telegram--wechat--wecom)）。
 - [CRM](./crm/README.md) / [Hub](./hub/README.md) - 客户/线索/商机/订单/通话记录与社区广场/合集/互动模型。
 - [Wode Practice](./design-schema-wode.md) - 历史 Wode PostgreSQL schema 实践参考。
@@ -78,6 +81,10 @@ redirects:
   - 128bit - 编码后 36 字符 - hex+4dash - `8-4-4-4-12` - 32+4
   - `2*int64` / `2*long`
   - 数据库支持 UUID 类型的话能使用更少空间 - 36 -> 16
+  - 参考
+    - [LiosK/UUID.js](https://github.com/LiosK/UUID.js)
+      - Apache-2.0, JavaScript
+      - 支持生成 RFC 9562 定义的 UUIDv1、v4、v6，也可解析 UUID 字符串；需要 v7 时应选其他实现。
 - [Snowflake ID](https://en.wikipedia.org/wiki/Snowflake_ID)
   - by Twitter 2010-06
   - 64bit - 实际只用了 63bit - **能放在 long 里**

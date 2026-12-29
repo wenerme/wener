@@ -105,6 +105,10 @@ tags:
   Modern Application Deployment System Based on Kubernetes and OAM
 - [acorn-io/acorn](https://github.com/acorn-io/acorn)
   - simple application deployment framework for Kubernetes
+- 参考
+  - [radius-project/radius](https://github.com/radius-project/radius)
+    - Apache-2.0, Go
+    - 基于 Kubernetes 的云原生应用平台，以应用模型描述服务及其依赖，通过 Recipes 配置环境所需的基础设施。
 - [k8snetworkplumbingwg/multus-cni](https://github.com/k8snetworkplumbingwg/multus-cni)
   CNI meta-plugin for multi-homed pods in Kubernetes
 - [kubevirt/macvtap-cni](https://github.com/kubevirt/macvtap-cni)
@@ -286,6 +290,10 @@ tags:
     - data templating language
     - JSON 超集
     - [google/go-jsonnet](https://github.com/google/go-jsonnet)
+  - 参考
+    - [tommy351/kosko](https://github.com/tommy351/kosko)
+      - MIT, TypeScript
+      - 使用 TypeScript 组织 Kubernetes manifests，支持多环境和 OpenAPI 校验。
 - 编排
   - helm
   - tanka
@@ -393,6 +401,10 @@ tags:
   Automate application management
 - [openpitrix/openpitrix](https://github.com/openpitrix/openpitrix)
   - 开发停止
+- 参考
+  - [kubernetes-retired/service-catalog](https://github.com/kubernetes-retired/service-catalog)
+    - Apache-2.0, Go
+    - 通过 [Open Service Broker API](https://github.com/openservicebrokerapi/servicebroker) 从 Kubernetes 配置和绑定外部服务；项目已归档。
 
 ## 开发/Dev
 
@@ -406,15 +418,31 @@ tags:
 
 - [pivotal/kpack](https://github.com/pivotal/kpack)
   - Kubernetes Native Container Build Service
+- 参考
+  - [ovh/cds](https://github.com/ovh/cds)
+    - BSD-3-Clause, Go
+    - 持续交付与 DevOps 自动化平台。
 
 ## 运维/Ops
 
 - [robusta-dev/robusta](https://github.com/robusta-dev/robusta)
+- 参考
+  - [backube/volsync](https://github.com/backube/volsync)
+    - AGPL-3.0, Go
+    - 在 Kubernetes 集群之间异步复制持久卷，可用 rsync 或 rclone 传输。
+  - [vladimirvivien/ktop](https://github.com/vladimirvivien/ktop)
+    - Apache-2.0, Go
+    - 类似 top 的终端工具，用于查看 Kubernetes 节点、Pod 和工作负载指标。
 
 ## Notify
 
-- [bitnami-labs/kubewatch](https://github.com/bitnami-labs/kubewatch)
-  - Watch k8s events and trigger Handlers
+- 参考
+  - [kubeshop/botkube](https://github.com/kubeshop/botkube)
+    - MIT, Go
+    - 把 Kubernetes 事件送到 Slack 等协作渠道，也支持 ChatOps。最近发行版为 2024 年的 v1.14.0；启用命令功能前应限制执行权限。
+  - [robusta-dev/kubewatch](https://github.com/robusta-dev/kubewatch)
+    - Apache-2.0, Go
+    - 监听 Kubernetes 资源变化并通过 webhook 发送通知；原 Bitnami 项目，现由 Robusta 维护。
 
 ## Misc
 
@@ -441,8 +469,6 @@ tags:
 - [luraproject/lura](https://github.com/luraproject/lura)
   - builder , proxy generator, aggregator
   - client -> lura -> `N*Service`
-- [kubernetes-sigs/service-catalog](https://github.com/kubernetes-sigs/service-catalog)
-- [openservicebrokerapi/servicebroker](https://github.com/openservicebrokerapi/servicebroker)
 
 ## Conf
 

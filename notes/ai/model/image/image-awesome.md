@@ -118,6 +118,9 @@ tags:
   - 基于 Qwen-VL-2.5，支持组合和编辑。
 - [huanngzh/mv-adapter](https://huggingface.co/huanngzh/mv-adapter)
   - 多视角生成与一致性适配。
+- [circlestone-labs/Anima](https://huggingface.co/circlestone-labs/Anima)
+  - 基于 NVIDIA Cosmos-Predict2-2B-Text2Image，面向动漫和插画生成。
+  - 权重和衍生权重默认仅限非商业使用，同时受 NVIDIA Open Model License Agreement 约束。
 
 ## FLUX
 

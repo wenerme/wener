@@ -53,7 +53,10 @@ tags:
 
 ## Softwares
 
-- [sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf)
+- 参考
+  - [sumatrapdfreader/sumatrapdf](https://github.com/sumatrapdfreader/sumatrapdf)
+    - (A)GPL-3.0, C++
+    - Windows 多格式阅读器，支持 PDF、EPUB、MOBI、CBZ、CBR、FB2、CHM、XPS 和 DjVu；部分代码采用 BSD 许可。
 
 
 ## Tools

@@ -10,8 +10,8 @@ tags:
   open-source alternative to Twilio
   - MIT, Nodejs+Redis
 - [fonoster/routr](https://github.com/fonoster/routr)
-  - MIT, Nodejs+Resit
-  - sip proxy, location server, registrar
+  - MIT, Go, SIP
+  - SIP proxy、location server 和 registrar；位置服务支持内存或 Redis。
   - TCP, UDP, TLS, WS, WSS
   - 路由 Intra-Domain, Domain Ingress, Domain Egress, Peer Egress
 - http://callflow.sourceforge.net/

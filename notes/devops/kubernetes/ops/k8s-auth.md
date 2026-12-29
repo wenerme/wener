@@ -76,6 +76,10 @@ rules:
     - dex -> k8s
   - API Server 统一对接 dex，dex 对接其他 provider
   - [mintel/dex-k8s-authenticator](https://github.com/mintel/dex-k8s-authenticator)
+- 参考
+  - [OpenUnison/openunison-k8s](https://github.com/OpenUnison/openunison-k8s)
+    - Apache-2.0, Less
+    - Kubernetes 登录与访问入口，支持 SSO 和生成 kubectl 配置。
 
 ### X509 Client Certs
 

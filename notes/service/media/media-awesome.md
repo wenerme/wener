@@ -6,6 +6,21 @@ tags:
 
 # Media Awesome
 
+## 弹幕
+
+- 参考
+  - [bytedance/danmu.js](https://github.com/bytedance/danmu.js)
+    - MIT, JavaScript
+    - 为普通 DOM 元素（包括视频）渲染弹幕，支持顶部、底部、滚动和自定义 DOM 内容。
+  - [w3c/danmaku](https://github.com/w3c/danmaku)
+    - W3C 弹幕用例、API 提案与演示，用于了解浏览器弹幕接口的设计讨论，不能当作已发布的 Recommendation。
+  - [weizhenye/Danmaku](https://github.com/weizhenye/Danmaku)
+    - MIT, JavaScript
+    - 浏览器弹幕渲染引擎，支持 DOM 和 Canvas；实时弹幕的传输需另行实现。
+  - [jabbany/CommentCoreLibrary](https://github.com/jabbany/CommentCoreLibrary)
+    - MIT, TypeScript
+    - 给音视频叠加按时间显示的弹幕，提供调度和显示组件；播放器集成可参考上游的 ABPlayerHTML5。
+
 ## Player
 
 - [mpv](./player/mpv.md)
@@ -38,6 +53,10 @@ tags:
 
 ## Music Server
 
+- 参考
+  - [kaangiray26/forte](https://github.com/kaangiray26/forte)
+    - GPL-3.0, Vue
+    - 自托管的音乐流媒体平台；网页客户端可连接自行部署的 Forte 服务端。
 - [navidrome/navidrome](https://github.com/navidrome/navidrome)
   - GPLv3, Go
   - Modern Music Server and Streamer compatible with Subsonic/Airsonic
@@ -124,6 +143,10 @@ tags:
   - MIT, C++
   - RTMP, WebRTC, SRT, GB28181, HLS, HTTP-FLV
 - [illuspas/Node-Media-Server](https://github.com/illuspas/Node-Media-Server)
+  - Apache-2.0, JavaScript, Node.js
+  - 直播服务器；v4 支持 RTMP/RTMPS、HTTP/WS-FLV 推拉流及 FLV 录制。
+  - v4 与 v2 不兼容，也不兼容旧的 cn_cdn 扩展 ID FLV 265；不要直接沿用旧版协议假设或配置。当前配置见 [示例](https://github.com/illuspas/Node-Media-Server/blob/main/bin/config.json)。
+  - 上游另列商业版 v3 的 WebRTC、SRT、HLS 等功能，不应当作开源 v4 的功能。
 - [bluenviron/mediamtx](https://github.com/bluenviron/mediamtx)
 
 ## Streaming
@@ -320,8 +343,10 @@ tags:
     - MIT, Go
     - JPEG, PNG, WebP, AVIF, GIF, SVG, ICO, HEIC, BMP, TIFF, and animated GIF and WebP
   - [cshum/imagor](https://github.com/cshum/imagor)
-    - Apache-2.0, Go
+    - Apache-2.0, Go, libvips
+    - 图片处理服务和 Go 库，采用 Thumbor URL 语法；支持可扩展存储和签名 URL。
     - jpeg, png, gif, webp, tiff, avif, jp2, pdf
+    - [配置与安全文档](https://docs.imagor.net/)
   - [cactus/go-camo](https://github.com/cactus/go-camo)
     - MIT, Go
   - [joe-bell/plaiceholder](https://github.com/joe-bell/plaiceholder)

@@ -278,7 +278,7 @@ Middleware 要明确顺序模型：
 | DLQ | 失败事件进入死信队列或错误面板 |
 | Ordering | 只承诺必要范围内有序，例如 document 内有序 |
 
-更多事件驱动设计见 [事件驱动](./design-event-driven.md)。
+更多事件驱动设计见 [事件驱动](./event/README.md)。
 
 ## Native Module 设计
 
@@ -452,7 +452,7 @@ Manifest 让宿主能在执行代码前知道扩展的身份、入口、权限�
 
 ## 相关
 
-- [事件驱动](./design-event-driven.md)
+- [事件驱动](./event/README.md)
 - [Webhook](./design-webhook.md)
 - [w3c/webextensions](https://github.com/w3c/webextensions)
 - [Browser extensions - MDN](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions)

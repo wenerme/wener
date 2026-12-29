@@ -51,6 +51,9 @@ title: ArgoCD
         - 可以在 `argocd-cm.yaml` 修改配置 `application.instanceLabelKey`
     - 跨集群应用无法删除资源
 - 参考
+  - [travisghansen/argo-cd-helmfile](https://github.com/travisghansen/argo-cd-helmfile)
+    - MIT, Shell
+    - Argo CD 配置管理插件，从 Helmfile 为已有应用生成 manifest；Helmfile 允许执行任意脚本，需信任输入及执行环境。
   - Kustomize 后处理 Helm - - [kustomized-helm](https://github.com/argoproj/argocd-example-apps/tree/master/plugins/kustomized-helm)
     - 官方明确不会内建支持，只能通过自定义实现
     - Helm 3.1+ 支持 `--post-renderer`

@@ -26,5 +26,6 @@ create table if not exists entity_revision
   created_at timestamptz not null default current_timestamp,
   --endregion
 
-  unique (entity_type, entity_id, entity_revision)
+  unique (entity_type, entity_id, entity_revision),
+  unique (entity_type, entity_id, entity_revision, id)
 );

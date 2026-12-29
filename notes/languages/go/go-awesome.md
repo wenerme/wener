@@ -316,6 +316,11 @@ tags:
 
 ## 代码生成/Generator {#generator}
 
+- 参考
+  - [jmattheis/goverter](https://github.com/jmattheis/goverter)
+    - MIT, Go
+    - 根据接口方法签名生成类型安全的 Go 类型转换代码。
+
 - [cmd/stringer/stringer.go](https://github.com/golang/tools/blob/master/cmd/stringer/stringer.go)
   - 为 int 枚举生成 String 方法
   - `//go:generate stringer -type=Pill`
@@ -361,6 +366,10 @@ tags:
 
 ## JSON
 
+- 参考
+  - [mailru/easyjson](https://github.com/mailru/easyjson)
+    - MIT, Go
+    - 为 Go struct 生成 JSON 编解码代码，运行时避免反射。
 - [sclevine/yj](https://github.com/sclevine/yj)
   - Convert between YAML, TOML, JSON, HCL
 - [json-iterator/go](https://github.com/json-iterator/go)
@@ -453,6 +462,8 @@ tags:
     - 上下文决策
     - Microgateway
 - [ThreeDotsLabs/watermill](https://github.com/ThreeDotsLabs/watermill)
+  - MIT, Go
+  - 面向事件驱动应用的消息流库，通过 Pub/Sub 实现接入 Kafka、RabbitMQ 等，而非消息代理本身。
 - [trustmaster/goflow](https://github.com/trustmaster/goflow)
 - [flowbase/flowbase](https://github.com/flowbase/flowbase)
 
@@ -542,6 +553,10 @@ tags:
 
 ## Plugin
 
+- 参考
+  - [knqyf263/go-plugin](https://github.com/knqyf263/go-plugin)
+    - MIT, Go
+    - 基于 WebAssembly 的 Go 插件系统，支持通过宿主函数扩展插件能力。
 - 扩展/插件/Extension/Plugin - 动态库
 - [plugin](https://pkg.go.dev/plugin) - Linux, FreeBSD, macOS
   - `-buildmode=plugin`
@@ -820,6 +835,8 @@ goweight
 - [cdipaolo/goml](https://github.com/cdipaolo/goml) is a machine learning library written entirely in Golang which lets the average developer include machine learning into their applications.
 - [chewxy/gorgonia](https://github.com/chewxy/gorgonia) is a library that helps facilitate machine learning in Go. Write and evaluate mathematical equations involving multidimensional arrays easily.
 - [nlpodyssey/spago](https://github.com/nlpodyssey/spago)
+  - BSD-2-Clause, Go
+  - 纯 Go 机器学习库，为 NLP 神经网络提供训练和推理的计算图；作者于 2024 年宣布暂停项目。
 
 ## SIP/WebRTC
 

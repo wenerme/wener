@@ -1,5 +1,14 @@
 # UI
 
+- 参考
+  - [divkit/divkit](https://github.com/divkit/divkit)
+    - Apache-2.0, Kotlin, SDUI
+    - 服务端驱动 UI 框架，以服务端下发的布局描述在 iOS、Android 和 Web 客户端渲染界面；不同于服务端渲染 HTML 的 SSR。
+  - [shuimo-design/shuimo-ui](https://github.com/shuimo-design/shuimo-ui)
+    - MIT, TypeScript, Vue
+    - 水墨风格的 UI 组件库。
+  - [noya-app/noya](https://github.com/noya-app/noya)
+    - 设计工具 SDK，附实验性线框图工具和兼容 Sketch 的设计工具演示。
 
 ## Guideline
 蚂蚁金服

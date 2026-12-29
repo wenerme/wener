@@ -40,9 +40,8 @@ tags:
 - [Signal](https://github.com/signalapp)
   - Server AGPL-3.0, Java
   - Client GPL-3.0 iOS/Android, AGPL-3.0 Web
-- [Wire](https://github.com/wireapp/wire)
-  - Server AGPL-3.0, Haskell
-  - Client GPLv3 Android/iOS
+- [Wire](./wire.md)
+  - 服务端和各平台客户端分属独立仓库。
 - [mattermost/mattermost-server](https://github.com/mattermost/mattermost-server)
   - AGPL-3.0, 官方二进制 MIT, Go+Postgre
 - [zulip/zulip](https://github.com/zulip/zulip)
@@ -57,6 +56,10 @@ tags:
 
 ## Server
 
+- 参考
+  - [spacebarchat/server](https://github.com/spacebarchat/server)
+    - AGPL-3.0, TypeScript
+    - 自托管即时通讯服务端，重做 Discord 风格的 HTTP API、WebSocket Gateway 和文件服务。兼容性是项目目标，接入前应核对所需的客户端或机器人功能。
 - [igniterealtime/Openfire](https://github.com/igniterealtime/Openfire)
   - Apache-2.0, XMPP,Java
 - [tinode/chat](https://github.com/tinode/chat)
@@ -131,8 +134,12 @@ tags:
 ## UI
 
 - [FaridSafi/react-native-gifted-chat](https://github.com/FaridSafi/react-native-gifted-chat)
+  - MIT, TypeScript, React Native
+  - React Native 聊天界面组件，面向移动应用。
 - Web
   - [chatscope/chat-ui-kit-react](https://github.com/chatscope/chat-ui-kit-react)
+    - MIT, JavaScript, React
+    - 用于 Web 聊天应用的 React 界面组件，不是 React Native 组件库。
   - [brandonmowat/react-chat-ui](https://github.com/brandonmowat/react-chat-ui)
 - [jpush/aurora-imui](https://github.com/jpush/aurora-imui)
   通用聊天组件, Android, iOS, ReactNative

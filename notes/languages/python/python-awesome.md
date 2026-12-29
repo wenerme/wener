@@ -120,3 +120,7 @@ tags:
   - 异步 I/O 的 Web 服务器
   - 单进程事件循环 (Event Loop)。基于 asyncio 在单个进程中通过异步协程处理大量并发连接。
   - 用于异步框架，如 FastAPI, Starlette。
+- 参考
+  - [pallets/flask](https://github.com/pallets/flask)
+    - BSD-3-Clause, Python, WSGI
+    - 基于 Werkzeug 和 Jinja 的 Web 应用框架；Flask 负责应用逻辑，Gunicorn 等 WSGI 服务器负责运行应用。

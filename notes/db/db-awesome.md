@@ -6,6 +6,10 @@ tags:
 
 # Database Awesome
 
+- 参考
+  - [tarantool/tarantool](https://github.com/tarantool/tarantool)
+    - 内存数据库与应用服务器，支持 Lua 应用和 SQL；数据库作为应用服务器的 C 扩展运行。
+
 | name                 | stand for      |
 | -------------------- | -------------- |
 | Relational DBMS      | 关系型数据库   |
@@ -119,6 +123,8 @@ tags:
 - [questdb/questdb](https://github.com/questdb/questdb)
   - Java, Apache 2.0
   - PostgreSQL 兼容协议
+  - 参考
+    - [questdb/questdb#2298](https://github.com/questdb/questdb/pull/2298)：合并了 io_uring 异步读取原型；后续用于并行 CSV 导入，见 [QuestDB 6.5 导入说明](https://questdb.com/blog/2022/09/12/importing-300k-rows-with-io-uring/)。原型首次发布版本未确认。
 - [m3db/m3](https://github.com/m3db/m3)
   - from Uber
   - Distributed TSDB, Aggregator and Query Engine, Prometheus Sidecar, Graphite Compatible, Metrics Platform
@@ -216,7 +222,7 @@ tags:
 ## 有趣
 
 - [wiredtiger/wiredtiger](https://github.com/wiredtiger/wiredtiger)
-  - MongoDB
+  - MongoDB 使用的嵌入式存储引擎，提供数据持久化和并发访问。
 - [tantaman/aphrodite](https://github.com/tantaman/aphrodite)
 - [facebookincubator/LogDevice](https://github.com/facebookincubator/LogDevice)
   - Distributed storage for sequential data
@@ -412,6 +418,9 @@ curl --request POST \
   - C++ vectorized database acceleration library
 - [erikbern/ann-benchmarks](https://github.com/erikbern/ann-benchmarks)
   - Benchmarks of approximate nearest neighbor
+- 参考
+  - [currentslab/awesome-vector-search](https://github.com/currentslab/awesome-vector-search)
+    - 向量搜索引擎、库、云服务和近似最近邻论文索引。
 - [lance-format/lance](https://github.com/lance-format/lance)
   - Apache-2.0, Rust
   - columnar format
@@ -427,6 +436,10 @@ curl --request POST \
     - MIT, C++
     - efficient similarity search and clustering of dense vectors
   - [unum-cloud/usearch](https://github.com/unum-cloud/usearch)
+  - 参考
+    - [datastax/jvector](https://github.com/datastax/jvector)
+      - Apache-2.0, Java
+      - Java 的 ANN 向量搜索库，索引结合 HNSW 式层级与 Vamana 图。
 
 ## Geo
 
@@ -439,6 +452,16 @@ curl --request POST \
 
 - [Netflix/ndbench](https://github.com/Netflix/ndbench)
   - Data Store Benchmark
+- 参考
+  - [schemaspy/schemaspy](https://github.com/schemaspy/schemaspy)
+    - LGPL-3.0, HTML, JDBC
+    - 通过 JDBC 读取数据库元数据，生成可浏览的 HTML 数据字典和实体关系图。
+  - [holistics/dbml](https://github.com/holistics/dbml)
+    - Apache-2.0, JavaScript
+    - 用文本 DSL 描述数据库的表、列和关系，可把 schema 文档放进版本控制。
+  - [turbot/steampipe](https://github.com/turbot/steampipe)
+    - AGPL-3.0, Go
+    - 用插件把外部服务 API 映射成可用 SQL 查询的表，不用先把数据导入另一个库。
 
 ## Interactive
 
@@ -453,10 +476,18 @@ curl --request POST \
 
 ## Library
 
+- 参考
+  - [AlaSQL/alasql](https://github.com/AlaSQL/alasql)
+    - MIT, JavaScript
+    - 在浏览器或 Node.js 中用 SQL 查询内存里的表和 JSON 数据，不需要单独的数据库服务。
 - Parser/SQL
   - [prql/prql](https://github.com/prql/prql)
     - Apache-2.0, Rust
     - Pipelined Relational Query Language
+  - 参考
+    - [taozhi8833998/node-sql-parser](https://github.com/taozhi8833998/node-sql-parser)
+      - Apache-2.0, JavaScript, PEG.js
+      - SQL 与 AST 互转，可给出语句访问的表和列，需按目标 SQL 方言选择解析设置。
   - [Open Source SQL Parsers](https://tokern.io/blog/open-source-sql-parsers/)
     - [HN](https://news.ycombinator.com/item?id=31107231)
     - https://stripe.com/en-gb/sigma
@@ -554,6 +585,8 @@ curl --request POST \
   - MySQL & MariaDB
 - sqlite [user_version](https://sqlite.org/pragma.html#pragma_user_version)
 - [rickbergfalk/postgrator](https://github.com/rickbergfalk/postgrator)
+  - MIT, TypeScript
+  - Node.js 数据库迁移库，使用带版本及 do/undo 标记的 SQL 或 JavaScript 脚本；支持 PostgreSQL、MySQL、SQL Server 和 SQLite。
 - Hasura - https://hasura.io/docs/latest/migrations-metadata-seeds/manage-migrations/
   - `VER_DESC/<up|down>.sql`
 

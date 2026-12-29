@@ -80,6 +80,9 @@ tags:
 
 ## Gitea 1.22
 
+- 参考
+  - [go-gitea/gitea#29176](https://github.com/go-gitea/gitea/pull/29176)：提供 `/.well-known/passkey-endpoints`，向密码管理器声明 WebAuthn 注册和管理入口；这与 1.23 的 Passkey 登录功能不同。
+  - [go-gitea/gitea#29123](https://github.com/go-gitea/gitea/pull/29123)：粘贴 PNG 时可依据 pHYs 元数据缩小显示尺寸，以匹配截图像素密度。[1.21 回移尝试](https://github.com/go-gitea/gitea/pull/29304)未合并。
 - 不需要配置缓存也能搜索
 - 支持 SHA256 仓库
 - 支持 组织 profile 页面

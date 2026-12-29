@@ -10,7 +10,7 @@ tags:
 
 ## 命名规则
 
-- **表名用单数**（Singularity），如 `account`、`channel_message`、`tenant_member`；仅对 SQL 保留词或强惯例词例外（如 `users`、`orders`）。
+- **表名用单数**（Singularity），如 `account`、`channel_message`、`tenant_member`；仅对 SQL 保留词或强惯例词例外（如 `users`、`cases`、`orders`）。
 - **表前缀优于 PostgreSQL Schema**（`table prefix over schema`）：用 `ai_model`、`auth_role`、`channel_message`、`crm_account`、`hub_item`、`wechat_message` 组织模块，不写死 `public.`，把数据库 `schema` 保留给业务/租户部署隔离，降低跨 schema 查询和迁移复杂度。
   - **模块基础对象加前缀**：容易在多模块单库中撞名的域对象必须带模块前缀（如 CRM 的 `crm_account`、`crm_contact`、`crm_lead`、`crm_opportunity`、`crm_order`、`crm_price`，顺手让 `orders` 回归单数 `crm_order`）。
   - **跨模块通用对象 / 独立通信域不强行套壳**：如 `note`、`activity`（通用协作/活动对象）、`phone_call_record` / `phone_number_info`（本身已有独立领域前缀 `phone_`），保留原名以避免过度绑定单一模块。

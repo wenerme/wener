@@ -36,5 +36,8 @@ BiRefNet 有多个面向不同任务的 checkpoint。先按目标输出选择权
 
 ## 参考
 
+- [xuebinqin/U-2-Net](https://github.com/xuebinqin/U-2-Net)
+  - Apache-2.0, Python
+  - 基于嵌套 U 结构的显著性物体检测模型，用于预测前景显著区域；与连续 Alpha matting 不同。
 - [官方推理与训练示例](https://github.com/ZhengPeng7/BiRefNet/tree/main/tutorials)
 - [Hugging Face 模型卡](https://huggingface.co/ZhengPeng7/BiRefNet)

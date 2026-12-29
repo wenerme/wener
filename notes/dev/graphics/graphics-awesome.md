@@ -130,6 +130,9 @@ tags:
 - [OGRECave/ogre](https://github.com/OGRECave/ogre)
   - MIT, C++
   - 3D rendering engine，不包含完整 game engine 所需的 physics/audio/networking。
+- [KTStephano/StratusGFX](https://github.com/KTStephano/StratusGFX)
+  - MPL-2.0, C++
+  - 实时 3D 渲染引擎；README 标注 0.10 为预发布 Beta，仍在开发中。
 
 ### UI Framework
 

@@ -123,6 +123,8 @@ tags:
   - Apache-2, Rust
   - developer tool for building and running serverless applications
 - [renderlet/wander](https://github.com/renderlet/wander)
+  - MIT, C
+  - 可嵌入的 GPU 渲染框架，运行包含图形数据和代码的 Wasm renderlet，不是通用 Wasm 应用平台。
 - Applications
   - https://github.com/Vanilagy/turbores
     - fast WASM Apple ProRes video decoder
@@ -163,6 +165,9 @@ tags:
 
 ## 参考
 
+- [pithings/unkernel](https://github.com/pithings/unkernel)
+  - GPL-2.0, TypeScript, WebAssembly
+  - 将 Linux 内核编译为 Wasm，在浏览器里启动带 shell 和持久磁盘的 Linux 环境。
 - YT [WebAssemblySummit](https://www.youtube.com/c/WebAssemblySummit)
 - [modfy/modfy.video](https://github.com/modfy/modfy.video)
 - [Introduction to WebAssembly components](https://radu-matei.com/blog/intro-wasm-components/)

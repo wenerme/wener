@@ -303,6 +303,10 @@ dot.pub
 
 ## Server
 
+- 参考
+  - [TechnitiumSoftware/DnsServer](https://github.com/TechnitiumSoftware/DnsServer)
+    - GPL-3.0, C#, DNS
+    - 自托管 DNS 服务器，可作为权威服务器或递归解析器，提供 Web 管理界面。对公网提供权威解析时，应把递归访问限制在需要的网络内。
 - knot dns
   - AS DNS Server
   - https://www.knot-dns.cz/

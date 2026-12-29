@@ -89,7 +89,10 @@ ipfs files read /hello.txt
 ## libp2p
 
 - [libp2p/libp2p](https://github.com/libp2p/libp2p)
-- [libp2p/go-libp2p](https://github.com/libp2p/go-libp2p)
+- 参考
+  - [libp2p/go-libp2p](https://github.com/libp2p/go-libp2p)
+    - MIT, Go
+    - libp2p 网络栈的 Go 实现，也是 Kubo 等项目的网络层依赖；它不实现 IPFS 的内容存储语义。
 
 | 功能     | 目的                             | 实现          |
 | -------- | -------------------------------- | ------------- |

@@ -29,6 +29,8 @@ title: WireGuard
 - 参考
   - [WireGuard VPN: What You Need to Know](https://restoreprivacy.com/wireguard)
   - [gsliepen/tinc#178](https://github.com/gsliepen/tinc/issues/179) - tinc: Wireguard backend
+  - [IAmStoxe/wirehole](https://github.com/IAmStoxe/wirehole)
+    - 使用 Docker Compose 组合 WireGuard、Pi-hole 和 Unbound；2026 年重写改变了部署布局，旧版升级前需阅读上游升级说明。
 
 ```bash
 # 内核模块

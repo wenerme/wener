@@ -48,6 +48,7 @@ create table if not exists wechat_conversation
   --endregion
 
   unique (tid, id),
+  unique (tid, wechat_account_id, id),
   foreign key (tid, wechat_account_id) references wechat_account (tid, id) on delete cascade
 );
 

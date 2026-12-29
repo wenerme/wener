@@ -96,6 +96,9 @@ tags:
 
 > AuthN/Authentication/OAuth2 Server/IdP/IAM
 
+- 参考
+  - [keratin/authn-server](https://github.com/keratin/authn-server)
+    - 账户和密码认证后端服务，需要与应用前后端集成。
 - https://oauth.net/code/
 - [zitadel/zitadel](https://github.com/zitadel/zitadel)
   - Apache-2.0, Go, TS
@@ -104,7 +107,8 @@ tags:
   - CockroachDB/PostgreSQL
   - [zitadel vs keycloak](https://zitadel.ch/blog/zitadel-vs-keycloak)
 - [goauthentik/authentik](https://github.com/goauthentik/authentik)
-  - GPL-3.0, Python, TS
+  - MIT, Python, TypeScript；部分目录使用其他许可
+  - 可自托管的身份提供商，支持 SAML、OAuth2/OIDC 等，用于自有环境的单点登录。
 - [node-oauth/node-oauth2-server](https://github.com/node-oauth/node-oauth2-server)
   - MIT, JS
   - npm:@node-oauth/oauth2-server

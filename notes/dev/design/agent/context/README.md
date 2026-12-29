@@ -28,6 +28,8 @@ tags:
 
 ## 核心概念
 
+先用[目标与达成](./goal-execution.md)说明「世界要发生什么变化、凭什么算完成」，再用[工作项](./work-tracking.md)跟踪谁在推进哪一步。一次唤醒可以推进多个工作项，唤醒次数不计作目标进度。
+
 | 概念                     | 职责                                                                                                                            | 形态特征                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
 | **Context**              | 上下文根个体：归属主体、角色边界、自治模式（`Observe` / `DryRun` / `Assist` / `Autonomous`）与安全策略                          | 长期稳定，一个主体可拥有多个独立 Context |
@@ -70,25 +72,25 @@ tags:
 
 ## 知识分层与沉淀漏斗
 
-真实运行中，约 99% 的数据是高频、一次性的过程产物，只有极少部分会逐层沉淀为高价值长期上下文：
+知识流（Knowledge Flow）只沉淀值得跟进或复用的记录：
 
 ```text
-Signals / Logs (99% 过程态：消息流、工具输出、Agent 执行日志)
-       │  聚类 / 立项
-       ▼
-Work Item / Case (事件与时间有界：问题排查、审批线程、具体任务)
-       │  跨时间 / 跨渠道抽象
-       ▼
-     Topic     (长周期议题：产品方向、客户关系、基础设施演进)
-       │  复盘 / 提炼
-       ▼
-Decision & Pattern (权威裁决、经验视图、操作规范、可复用模式)
+Signal / Observation
+        ↓
+       Log       发生了什么
+        ↓        需要立项时
+       Case      怎么处理，结果如何
+        ↓        有可复用的经验时
+      Pattern    下次可以复用什么
+        ↓        需要反复执行时
+       Skill     怎么执行，如何验证
+        ↓
+    下一次实际工作
 ```
 
-- **Logs**：每次判断、检索、工具调用、动作执行都可以落本地日志便于排障，默认不直接进入上层检索与 Prompt 装载。
-- **Work Item / Case**：单步小事记一行工作项，复杂事项升级为 Case 档案；完结后保留结论与证据，过程细节自然冷存。
-- **Topic**：连接多个横跨不同时间与渠道的 `Case`，保持长期记忆与基线水位不断裂。
-- **Decision / Pattern**：密度最高的一层，直接参与后续的门控、分拣、起草与 `DryRun` 校验。
+- 普通日志用于回溯，默认不参与常规检索和 Prompt 装载。单步小事记一行 Work Item，不必建 Case；Case 结束后保留结论与证据。
+- Topic 横向串联多个 Case、Decision 和资料，维护长期理解与判断，不是 Case 的下一阶段。
+- Pattern 可以直接用于后续判断，不必都转成 Skill。Decision 单独记录人类或有权角色的裁决，优先于经验和模型推断。
 
 ## 工作区 FS Layout 设计
 
@@ -219,6 +221,28 @@ Principal Context（`portfolio`：跨领域决策与对外协调）
   - `summary`：1～2 句当前职责与进展摘要，让人类和 Meta Agent 在面对数十个并行会话时快速定位对象。
 - **对外口径收敛**：子 Session 可深度读写代码、查日志、调工具，但对外沟通与高风险动作默认收敛到主 Context 的评审与外发出口，避免多个 Agent 各自对外发声导致口径分裂。
 
+### 3. Agent 协作关系（Responsibility Flow）
+
+角色按负责的范围区分，不是固定层级；同一 Agent 可以兼任。
+
+| 角色         | 主要责任                         |
+| ------------ | -------------------------------- |
+| Subagent     | 完成一次有限委派，回传结果       |
+| Worker Agent | 负责具体实现与交付               |
+| Case Agent   | 负责单个事项从立项到收尾         |
+| Topic Agent  | 维护长期主题，关联多个 Case      |
+| Steward      | 在负责范围内持续跟进并协调       |
+| Meta Agent   | 观察协作中的问题，推进并验证改进 |
+
+一次复杂事项中的协作示例：
+
+```text
+任务委派：Steward → Case Agent → Worker Agent → Subagent
+结果回流：Subagent → Worker Agent → Case Agent → Steward
+知识回写：Topic 关联 Case，有可复用经验时从 Case 提炼 Pattern
+持续改进：Meta Agent → 观察 → 调整 → 验证
+```
+
 ## 与外围系统的解耦边界
 
 Agent Context 聚焦「工作区结构、角色分工与协作机制」，与具体后端存储、消息网关或调度平台保持解耦：
@@ -226,6 +250,20 @@ Agent Context 聚焦「工作区结构、角色分工与协作机制」，与具
 - **正式跟踪系统（Linear / Jira / 工单）**：只有需要对外承诺、跨团队可见或正式验收的事项才上升到正式系统，工作区通过 `upstream` 链接引用，不把外部工单表结构搬进本地设计。
 - **消息渠道与事件流**：原始消息由外部采集器或 CLI 按需读取，或提炼摘要投递到 `.agents/inbox/`，工作区不囤积全量聊天记录。
 - **持久化索引与可视化控制台（可选）**：当需要跨多工作区全局搜索、Web 看板或统一审计时，可将沉淀层文档单向投影到外部索引或服务层；后端数据模型独立演进，不反向约束工作区 FS 设计。
+
+## Concept
+
+| 问题                        | 信息模型       |
+| --------------------------- | -------------- |
+| Who is who?                 | Identity       |
+| Who knows what?             | Expertise      |
+| Who does what?              | Responsibility |
+| Who owns what?              | Ownership      |
+| Who decides what?           | Authority      |
+| Who works with whom?        | Relationship   |
+| Who owes what to whom?      | Commitment     |
+| Who is doing what now?      | Activity       |
+| Who should know about this? | Subscription   |
 
 ## 参考
 

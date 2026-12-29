@@ -97,6 +97,10 @@ title: HTML
 
 **Table**
 
+- 参考
+  - [tofsjonas/sortable](https://github.com/tofsjonas/sortable)
+    - Unlicense, TypeScript, JavaScript
+    - 无框架的 HTML 表格排序工具，点击表头排序；要求 `thead` 和 `tbody`，不支持 `rowspan`。
 - table
   - caption
   - colgroup - 列分组

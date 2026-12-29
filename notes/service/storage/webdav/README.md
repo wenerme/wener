@@ -60,6 +60,10 @@ Access-Control-Max-Age: 3600
   - [hironico/nico.drive](https://github.com/hironico/nico.drive)
     - MIT
     - WebDAV server written in NodeJS with additional REST API features such as thumbnail generation API
+  - 参考
+    - [OpenMarshal/npm-WebDAV-Server](https://github.com/OpenMarshal/npm-WebDAV-Server)
+      - Unlicense, TypeScript
+      - Node.js WebDAV 服务库，支持物理和虚拟资源；上游推荐使用 v2 命名空间。
   - [OpenMarshal/npm-WebDAV-Server-Types](https://github.com/OpenMarshal/npm-WebDAV-Server-Types)
   - [silexlabs/unifile](https://github.com/silexlabs/unifile)
     - MIT, JS

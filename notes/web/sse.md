@@ -50,3 +50,9 @@ source.onmessage = function (e) {
 ```
 
 - https://github.com/rexxars/eventsource-parser
+
+## 参考
+
+- [vercel/resumable-stream](https://github.com/vercel/resumable-stream)
+  - MIT, TypeScript
+  - 基于 Redis Pub/Sub 恢复中断的应用层流，也支持让第二个客户端跟读；不是浏览器 `EventSource` 自动完成的续传。

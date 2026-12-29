@@ -7,6 +7,9 @@ title: MongoDB
 - [管理工具列表](https://docs.mongodb.com/ecosystem/tools/administration-interfaces/)
 - [mongoclient](https://github.com/rsercano/mongoclient) 基于 Web 的管理工具
 - Reference
+  - [kofrasa/mingo](https://github.com/kofrasa/mingo)
+    - MIT, TypeScript
+    - 对内存对象执行 MongoDB 查询、投影和聚合的库；不是 MongoDB 服务端，不支持服务端特有类型、依赖持久化的功能及地理运算符。
   - [mongo-shell](https://docs.mongodb.com/manual/reference/mongo-shell/)
   - [Connection String](https://docs.mongodb.com/manual/reference/connection-string/)
     - `mongodb://[username:password@]host1[:port1][,host2[:port2],...[,hostN[:portN]]][/[database][?options]]`

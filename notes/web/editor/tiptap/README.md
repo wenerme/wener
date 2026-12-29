@@ -17,6 +17,9 @@ title: tiptap
   - @tiptap/react 包含 @popperjs/core, tippy.js ~ +60k
   - ~310kb
 - 参考
+  - [steven-tey/novel](https://github.com/steven-tey/novel)
+    - Apache-2.0, TypeScript
+    - 基于 Tiptap 的 Notion 风格富文本编辑器，支持 AI 补全；主实现面向 React。
   - https://tiptap.dev/docs/editor/api/extensions
   - https://tiptap.dev/docs/editor/examples/custom-document
     - 通过强制 Document schema 来实现第一行必定为 标题
@@ -148,7 +151,9 @@ import { generateHTML, generateJSON } from '@tiptap/core';
 - 节点/Node
   - [Emoji](https://github.com/nextcloud/text/blob/master/src/extensions/Emoji.js)
     - 选取组件 [EmojiPicker.vue](https://github.com/nextcloud/nextcloud-vue/blob/master/src/components/EmojiPicker/EmojiPicker.vue)
-    - React 版 [missive/emoji-mart](https://github.com/missive/emoji-mart)
+    - 参考
+      - [missive/emoji-mart](https://github.com/missive/emoji-mart)
+        - 可定制的 Web emoji 选择组件，提供 React 集成。
     - Vue fork [serebrov/emoji-mart-vue](https://github.com/serebrov/emoji-mart-vue)
 - 扩展/Extension
   - Keymap - Ctrl-f 触发浏览器搜索而非 Editor

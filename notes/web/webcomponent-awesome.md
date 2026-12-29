@@ -31,6 +31,10 @@ tags:
 
 ## 框架/库/工具
 
+- 参考
+  - [11ty/webc](https://github.com/11ty/webc)
+    - MIT, JavaScript
+    - 单文件 Web Components 的 HTML 序列化工具，支持服务端渲染、组件资源聚合和可选 CSS 作用域。
 - [lit/lit](https://github.com/lit/lit)
 - [hybridsjs/hybrids](https://github.com/hybridsjs/hybrids)
 - [ionic-team/stencil](https://github.com/ionic-team/stencil)

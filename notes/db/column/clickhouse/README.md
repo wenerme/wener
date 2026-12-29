@@ -41,6 +41,9 @@ title: ClickHouse
   - 8123 HTTP
   - 9000 native client
 - 参考
+  - [PostHog/HouseWatch](https://github.com/PostHog/HouseWatch)
+    - MIT, TypeScript
+    - 用于监控和管理自有 ClickHouse 集群的开源工具。
   - [单页文档](https://clickhouse.yandex/docs/en/single/)
   - [wiki/ClickHouse](https://en.wikipedia.org/wiki/ClickHouse)
   - [clickhouse.yandex](https://clickhouse.yandex/)

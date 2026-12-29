@@ -11,6 +11,9 @@ Wiki 是一种可协作编辑的网页系统（Wiki 软件/引擎），用户可
 - 托管型 Wiki
 - 基于 Wiki 的内容管理、项目管理
 - 参考
+  - [nytimes/library](https://github.com/nytimes/library)
+    - Apache-2.0, JavaScript
+    - 基于 Google Docs 的协作式文档站点
   - https://en.wikipedia.org/wiki/Wiki_software
   - https://en.wikipedia.org/wiki/List_of_wiki_software
 

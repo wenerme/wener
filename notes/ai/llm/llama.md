@@ -11,6 +11,13 @@ title: LLaMa
 - https://news.ycombinator.com/item?id=35107058
 - https://github.com/ZrrSkywalker/LLaMA-Adapter
 - https://huggingface.co/blog/stackllama
+- 参考
+  - [frost-beta/llama3.js](https://github.com/frost-beta/llama3.js)
+    - MIT, JavaScript, node-mlx
+    - Llama 3 的 node-mlx 演示实现；量化模型仅支持 Apple Silicon Mac。
+  - [CStanKonrad/long_llama](https://github.com/CStanKonrad/long_llama)
+    - Apache-2.0, Python
+    - 基于 OpenLLaMA 和 Focused Transformer 的长上下文模型及训练代码；仓库最后推送于 2023 年。
 
 ```bash
 # py for

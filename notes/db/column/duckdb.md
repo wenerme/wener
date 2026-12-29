@@ -12,6 +12,8 @@ title: DuckDB
   - 向量引擎，并行查询
   - 官方支持 SDK: Python, Java, C++, NodeJS, R
   - 语法类似 pg - 使用 libpg_query
+  - 参考
+    - [ClickHouse/ClickBench#141](https://github.com/ClickHouse/ClickBench/pull/141)：2023 年的历史测试更新到 DuckDB 0.9，测试用 c6a.4xlarge、500 GB gp2，每条查询执行三次。这些条件下的结果不代表现行性能。
 
 
 :::caution
@@ -108,6 +110,10 @@ IMPORT DATABASE 'target_directory'
 
 ## Awesome
 
+- 参考
+  - [marcboeker/go-duckdb](https://github.com/marcboeker/go-duckdb)
+    - MIT, Go
+    - DuckDB 的 Go `database/sql` 驱动；仓库已归档，v2.5.0 起迁移至 `duckdb/duckdb-go`。
 - [duckdb/pg_duckdb](https://github.com/duckdb/pg_duckdb)
   - 作为 PG 插件使用 DuckDB
   - [supabase/postgres#1106](https://github.com/supabase/postgres/issues/1106)
@@ -249,6 +255,11 @@ test('duckdb info', async () => {
   - rename column `SELECT * RENAME (a TO b)`
   - star LIKE `SLEECT * LIKE '%_time'`
     - 也支持 `SIMILAR TO`
+- 0.10.0
+  - 隐式类型转换规则有破坏性变化：区分字符串字面量与 `VARCHAR` 列，许多类型不再隐式转换为 `VARCHAR`；整数字面量的转换规则也有变化。
+  - 0.10.0 可以读取 0.9 写入的数据库文件。
+  - 参考
+    - [DuckDB v0.10.0](https://github.com/duckdb/duckdb/releases/tag/v0.10.0)
 - upsert 0.6.2
   - 支持 insert or replace/ignore
   - 支持 on conflict

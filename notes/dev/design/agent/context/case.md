@@ -16,7 +16,7 @@ tags:
 ---
 
 - 适用范围：SRE 异常与事故跟踪、供应商对账差异、研发/运营长周期事项、Agent 协作交接档案
-- 相关：[Agent Context Design](./README.md) · [Agent Work Tracking](./work-tracking.md) · [Agent Workflow Modeling](./workflow-modeling.md) · [Case Management & Process Mining](../../../theory/case-management/README.md)
+- 相关：[Case Schema](../../schema/case/README.md) · [Agent Context Design](./README.md) · [Agent Work Tracking](./work-tracking.md) · [Agent Workflow Modeling](./workflow-modeling.md) · [Case Management & Process Mining](../../../theory/case-management/README.md)
 
 ## 设计考量
 
@@ -65,6 +65,7 @@ interface ICaseRecord {
 ---
 # === 声明式可编辑字段 ===
 key: SRE-20261026-003
+project: null # 可选，当前租户内的项目 key
 title: 网关层 promxy OOMKilled
 type: reliability
 status: open # open | closed（可选局部扩展 triage / deferred）
@@ -97,7 +98,8 @@ attributes: # 领域自定义单层属性（按 type schema 校验）
 
 # === 以下由系统 / 同步工具维护，手改在 push 时拒绝 ===
 id: case_01j...
-definition: sre
+definition: sre # 未绑定表单时与 attributes_schema_version 一起留空
+attributes_schema_version: v1
 owner: team:sre # 归属主体，通过独立 transfer 变更
 opened_at: 2026-10-26T03:15:00Z
 last_activity_at: 2026-10-26T05:30:00Z
@@ -140,6 +142,8 @@ base:
 | **图关系与引用**   | `parent`、`links`、`refs`                                                            | `links` 只声明本 Case 的出向关系（`related` / `blocks` / `blocked_by` / `duplicate_of`），入向 `backlinks` 由系统生成；`refs` 挂载外部系统锚点（Linear、MR、工单、消息线程） |
 | **领域属性**       | `attributes`                                                                         | 仅允许单层扁平键值（string / number / integer / boolean），受 `type` 的版本化 schema 校验，防止塞入深层不可查询嵌套对象                                                      |
 | **系统托管区**     | `id`、`revision`、`base`、`updated_at`、`source_managed`、`idempotency_key`          | 注释线以下为只读托管区，手改即报 `readonly-field-modified`；`base` 存上次同步基线，支撑字段级三路合并；未知第三方字段原样透传                                                |
+
+`project` 指向 [Project](../../schema/project/README.md)，同步时按当前租户和项目 key 解析为 `project_id`。未归项目的 Case 可独立存在；指定的项目不存在或无权关联时拒绝写入，不静默转成未归项目。`parent` 只表示 Case 间的父子关系。
 
 ### 三段正文规则
 

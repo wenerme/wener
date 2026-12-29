@@ -47,3 +47,7 @@ https://example.com/products/123?q=hello#details
 
 - 参考
   - [rfc3986#section-2](https://datatracker.ietf.org/doc/html/rfc3986#section-2)
+  - [ada v1.0.0](https://github.com/ada-url/ada/releases/tag/v1.0.0) 首版发布 C++17 WHATWG URL 解析器，支持异常和无异常两种用法。
+  - [balazsbotond/urlcat](https://github.com/balazsbotond/urlcat)
+    - MIT, TypeScript, JavaScript
+    - 构造 URL，支持路径参数和查询参数编码。

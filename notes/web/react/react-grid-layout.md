@@ -47,6 +47,11 @@ const Demo = () => {
 
 # FAQ
 
+## Duplicate identifier `DraggableEvent`
+
+- react-draggable 4.4.5 与 react-rnd 依赖了不同副本时，旧的全局模块声明可能导致 TS2300。
+  - 维护者说明 4.6.0 起类型从源码生成模块声明，不再因嵌套副本发生此冲突：[react-grid-layout/react-draggable#739](https://github.com/react-grid-layout/react-draggable/issues/739)、[v4.6.0](https://github.com/react-grid-layout/react-draggable/releases/tag/v4.6.0)。升级时需检查依赖树中的副本版本。
+
 ## Resize based on container
 
 ```ts

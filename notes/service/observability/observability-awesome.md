@@ -149,6 +149,10 @@ You can't fix what you can't see.
 - Stagemonitor
 - Scouter
 - Elastic APM
+  - 参考
+    - [elastic/apm-agent-rum-js](https://github.com/elastic/apm-agent-rum-js)
+      - MIT, JavaScript
+      - Elastic APM 的浏览器 RUM agent，记录页面和资源加载时间、应用错误等真实用户侧指标。
 - App Metrics
 - Glowroot
 - [erda-project/erda](https://github.com/erda-project/erda)

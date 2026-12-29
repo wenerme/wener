@@ -127,6 +127,12 @@ title: KV DB Awesome
   - raft
   - paxios
 
+## 参考
+
+- [paypal/junodb](https://github.com/paypal/junodb)
+  - Apache-2.0, Go, RocksDB
+  - PayPal 的分布式键值存储，通过代理将客户端请求路由到存储节点；存储端使用 RocksDB。
+
 ## 存储引擎
 
 - [LMDB](./lmdb.md)

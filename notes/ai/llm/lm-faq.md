@@ -45,6 +45,9 @@ tags:
   - Multi-Mathematics
 - 参考
   - https://qwenlm.github.io/zh/blog/qwen2/
+  - [EleutherAI/lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness)
+    - MIT, Python
+    - 生成式语言模型评测框架，支持多种 benchmark、本地模型和 API 模型。
 
 
 ## EF BF BD

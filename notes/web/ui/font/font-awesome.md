@@ -117,6 +117,10 @@ fc-list : family
   - 比 Maple Mono 窄一点
 - Ubuntu Mono
 - Inconsolata
+  - 参考
+    - [googlefonts/Inconsolata](https://github.com/googlefonts/Inconsolata)
+      - OFL-1.1, Font
+      - 面向代码的等宽字体；Inconsolata 的操作符连字默认关闭，Ligconsolata 默认启用。
 - Iosevka
 - Noto Sans Mono ExtraCondensed
 - 中易宋体

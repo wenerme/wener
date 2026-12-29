@@ -33,6 +33,10 @@ tags:
 
 ## Parser
 
+- 参考
+  - [kriszyp/msgpackr](https://github.com/kriszyp/msgpackr)
+    - MIT, JavaScript, MessagePack
+    - Node.js 和浏览器的 MessagePack 实现；可选 record 扩展需考虑其他解码器的兼容性。
 - [dloss/binary-parsing](https://github.com/dloss/binary-parsing)
   Awesome binary parsing
 - https://github.com/DFDLSchemas

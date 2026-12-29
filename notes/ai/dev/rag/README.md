@@ -62,6 +62,14 @@ tags:
 - DSPy
   - 优化层
 - Pathway
+- 参考
+  - [weaviate/Verba](https://github.com/weaviate/Verba)
+    - BSD-3-Clause, Python
+    - 基于 Weaviate 的 RAG 问答应用；上游已终止项目并归档，代码可作实现参考。
+  - [towhee-io/towhee](https://github.com/towhee-io/towhee)
+    - Apache-2.0, Python
+    - 用 operator 和 pipeline 处理文本、图像、视频等非结构化数据，可生成 embedding 并构建跨模态检索流程。
+    - 上游示例依赖模型和外部 operator；仓库最近推送于 2024 年，使用前需核对依赖兼容性及所选模型许可。
 - [chonkie-inc/chonkie](https://github.com/chonkie-inc/chonkie)
   - MIT, Python
   - RAG chunking library
@@ -114,7 +122,10 @@ Docling / PaddleOCR
 
 - Code Intelligence RAG
 - CodeGraph
-- CocoIndex
+- 参考
+  - [cocoindex-io/cocoindex](https://github.com/cocoindex-io/cocoindex)
+    - Apache-2.0, Rust
+    - 增量维护索引；源文件变化时只重新计算受影响的记录，不必重跑整个语料库。
 
 ```
 repo / commit / worktree

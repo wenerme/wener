@@ -24,6 +24,10 @@ tags:
   - [parcel-bundler/lightningcss](https://github.com/parcel-bundler/lightningcss)
     - MPLv2, Rust
     - CSS parser, transformer, bundler, and minifier
+  - 参考
+    - [css/csso](https://github.com/css/csso)
+      - MIT, JavaScript
+      - CSS 压缩器，可移除冗余、缩短表示，并重组声明与规则。
 - [background-attachment: local](https://lea.verou.me/2012/04/background-attachment-local/)
   - Overflow 显示阴影
 - [CSS Layout Workshop](https://noti.st/rachelandrew/IQsXZC/css-layout-workshop)

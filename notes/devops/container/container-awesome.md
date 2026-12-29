@@ -128,6 +128,10 @@ tags:
 
 ## Runtime
 
+- 参考
+  - [nestybox/sysbox](https://github.com/nestybox/sysbox)
+    - Apache-2.0, Shell
+    - 面向 systemd 等系统级工作负载的容器运行时，使用用户命名空间并虚拟化部分 procfs、sysfs 接口；容器仍共享宿主内核。
 - [drifting-in-space/spawner](https://github.com/drifting-in-space/spawner)
   - Session-lived containers for advanced browser-based applications.
 - [indigo-dc/udocker](https://github.com/indigo-dc/udocker)
@@ -144,6 +148,10 @@ tags:
 
 ## 工具
 
+- 参考
+  - [iximiuz/cdebug](https://github.com/iximiuz/cdebug)
+    - Apache-2.0, Go
+    - 用于诊断有权管理的容器和 Pod，包括缺少 shell 或调试工具的场景。
 - [sigstore/cosign](https://github.com/sigstore/cosign)
   - Container Signing
 - [plexsystems/sinker](https://github.com/plexsystems/sinker)

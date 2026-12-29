@@ -4,6 +4,10 @@ title: NextCloud
 
 # NextCloud
 
+- 参考
+  - [nextcloud/server](https://github.com/nextcloud/server)
+    - AGPL-3.0, PHP
+    - Nextcloud 服务端，提供文件、联系人和日历等数据的存储、同步与共享。
 - [Primary Storage](https://docs.nextcloud.com/server/11/admin_manual/configuration_files/primary_storage.html)
   - 可以使用 S3 或 Swift 作为主要存储
   - [lib/Files/ObjectStore](https://github.com/nextcloud/server/tree/master/lib/private/Files/ObjectStore)
@@ -14,6 +18,16 @@ title: NextCloud
   - [config.sample.php](https://github.com/nextcloud/server/blob/master/config/config.sample.php)
 - 默认推荐应用 - calendar,contacts,talk,mail,collaborative editing
 - 发布变更内容 https://nextcloud.com/changelog/
+
+## 客户端与应用
+
+- 参考
+  - [nextcloud/ios](https://github.com/nextcloud/ios)
+    - GPL-3.0, Swift
+    - Nextcloud iOS 文件客户端；许可证含 Apple App Store 例外。
+  - [nextcloud/bookmarks](https://github.com/nextcloud/bookmarks)
+    - AGPL-3.0, JavaScript
+    - 书签管理应用，支持跨设备同步及保存链接的归档版本。
 
 ## Docker
 

@@ -28,5 +28,7 @@ title: Secrets
 - [argocd-vault-plugin](./argocd-vault-plugin.md)
 - [Kubernetes Secrets Store CSI Driver](https://github.com/kubernetes-sigs/secrets-store-csi-driver)
 - 参考
-  - [#1364](https://github.com/argoproj/argo-cd/issues/1364)
+  - [argoproj/argo-cd#1364](https://github.com/argoproj/argo-cd/issues/1364)
+    - 早期讨论如何避免在 Git 中保存明文 Secret，尤其是多环境、多集群场景；议题关闭不代表上游新增了内置 SOPS 集成。
   - https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/
+    - 现行官方建议优先在目标集群填充 Secret，而不是在 Argo CD 生成清单时注入。

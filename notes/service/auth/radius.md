@@ -17,6 +17,10 @@ Remote Authentication Dial-In User Service (RADIUS) is a networking protocol, op
 
 ## Resources
 
+- 参考
+  - [FreeRADIUS/freeradius-server](https://github.com/FreeRADIUS/freeradius-server)
+    - GPL-2.0, C
+    - 可配置的 RADIUS 服务端，用于集中认证、授权和计费；部署时看正式发行版，`master` 的 v4 开发代码不等于稳定发行版。
 - [FreeRADIUS Technical Guide](https://networkradius.com/doc/FreeRADIUS%20Technical%20Guide.pdf)
 - [FreeRADIUS](https://freeradius.org/)
 - [How RADIUS Server Authentication Works](https://www.watchguard.com/help/docs/help-center/en-US/Content/en-US/Fireware/authentication/radius_how_works_c.html)

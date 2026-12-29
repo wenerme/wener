@@ -65,6 +65,10 @@ interface File extends Blob {
   - BigInt64Array
   - Float32Array
   - Float64Array
+  - 参考
+    - [sindresorhus/uint8array-extras](https://github.com/sindresorhus/uint8array-extras)
+      - MIT, JavaScript
+      - 为 `Uint8Array` 提供转换和比较等工具；Node.js 的 `Buffer` 是其子类，也可直接传入。
 - [TransferableObject](https://developer.mozilla.org/en-US/docs/Glossary/Transferable_objects)
   - 可在 Worker 之间传递 - 内存共享
   - ArrayBuffer
@@ -88,8 +92,13 @@ interface File extends Blob {
 - 参考
   - https://w3c.github.io/FileAPI/
   - https://encoding.spec.whatwg.org/
+  - [sindresorhus/merge-streams](https://github.com/sindresorhus/merge-streams)
+    - MIT, JavaScript, Node.js
+    - 将多个 Node.js Readable 流合并成一个供下游消费的流。
   - [sindresorhus/file-type](https://github.com/sindresorhus/file-type)
     - Detect the file type of a Buffer/Uint8Array/ArrayBuffer
+  - [bevry/istextorbinary](https://github.com/bevry/istextorbinary)
+    - 根据文件扩展名或缓冲区样本判断文本与二进制；扩展名不明确时再检查内容，不是编码探测器。
 
 ## Stream
 

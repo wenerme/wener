@@ -51,6 +51,7 @@ title: Tiptap Extension
 - Mark
   - node 的属性
   - tag 属性、样式
+  - 段尾的 inclusive mark 可能让继续输入沿用格式；可以用已有格式快捷键退出，或按需求将 mark 设为 `inclusive: false`，但这会改变边界输入行为。见 [ueberdosis/tiptap#2572](https://github.com/ueberdosis/tiptap/issues/2572)、[Mark API](https://tiptap.dev/docs/editor/extensions/custom-extensions/create-new/mark#inclusive)。
 
 ```ts
 const MyNode = Node.create({

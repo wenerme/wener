@@ -20,7 +20,22 @@ tags:
 
 :::
 
+## 系统信息
+
+- 参考
+  - [sebhildebrandt/systeminformation](https://github.com/sebhildebrandt/systeminformation)
+    - MIT, TypeScript, Node.js
+    - 获取 CPU、内存、系统和硬件等信息；仅用于服务端，v6 要求 Node.js 20 或更高版本。
+
 ## DB
+
+- 参考
+  - [javascriptdata/danfojs](https://github.com/javascriptdata/danfojs)
+    - MIT, TypeScript, TensorFlow.js
+    - 面向结构化数据的 DataFrame 库，支持 Node.js 和浏览器，可与 TensorFlow.js 张量互转。
+  - [SoftwareBrothers/adminjs](https://github.com/SoftwareBrothers/adminjs)
+    - MIT, TypeScript, Node.js
+    - 用应用已有的数据模型生成后台管理界面；部署时需接入应用自己的认证和权限检查。
 
 | driver pkg     | db                   | notes    |
 | -------------- | -------------------- | -------- |
@@ -39,6 +54,15 @@ tags:
   - 支持迭代 cursor
   - 支持 int64
   - Convince me to use better-sqlite3 [#262](https://github.com/WiseLibs/better-sqlite3/issues/262)
+  - 参考
+    - [WiseLibs/better-sqlite3#889](https://github.com/WiseLibs/better-sqlite3/issues/889)
+      - 2022 年维护者说明不支持直接使用外部 SQLite 库；[编译文档](https://github.com/WiseLibs/better-sqlite3/blob/master/docs/compilation.md)提供使用自定义 `sqlite3.c` 和 `sqlite3.h` 源码编译的方式，不等同链接现成的 `.so` 或 `.a`。
+    - [WiseLibs/better-sqlite3#480](https://github.com/WiseLibs/better-sqlite3/issues/480)
+      - `Could not locate the bindings file` 可能是安装脚本被禁用，也可能是打包后原生模块查找路径不对；先检查安装日志、Node 版本和目标平台。
+      - Electron 还需按[安装排障文档](https://github.com/WiseLibs/better-sqlite3/blob/master/docs/troubleshooting.md)重建原生模块，并在使用 asar 时解包原生库。
+    - [m4heshd/better-sqlite3-multiple-ciphers](https://github.com/m4heshd/better-sqlite3-multiple-ciphers)
+      - MIT, JavaScript, SQLite3MultipleCiphers
+      - 加入 SQLite3MultipleCiphers 的 `better-sqlite3` fork，为数据库文件提供多个可选加密格式。
 - ORM
   - [sequelize/sequelize](./sequelize.md)
     - Postgres, MySQL, MariaDB, SQLite, Microsoft SQL Server.
@@ -95,8 +119,9 @@ tags:
   - [Automattic/mongoose](https://github.com/Automattic/mongoose)
     - object modeling
 - 有趣
-  - [node-sqlite3-wasm](https://github.com/tndrle/node-sqlite3-wasm)
-    - WebAssembly port of SQLite3 for Node.js with file system access
+  - [tndrle/node-sqlite3-wasm](https://github.com/tndrle/node-sqlite3-wasm)
+    - MIT, JavaScript, WebAssembly
+    - 面向 Node.js 的 SQLite WebAssembly 移植，支持文件系统访问。
   - [oguimbal/pg-mem](https://github.com/oguimbal/pg-mem)
   - [oguimbal/pgsql-ast-parser](https://github.com/oguimbal/pgsql-ast-parser)
   - [share/sharedb](https://github.com/share/sharedb)
@@ -211,13 +236,16 @@ export N_PREFIX=$HOME/n
   - [ws](https://github.com/websockets/ws)
     - JS 实现
     - isomorphic-ws 可用于 web
-  - [uWebSockets.js](https://github.com/uNetworking/uWebSockets.js)
-    - 基于 [uWebSockets](https://github.com/uNetworking/uWebSockets) C++ 库
-      - 基于 [uNetworking/uSockets](https://github.com/uNetworking/uSockets)
-    - 性能好
-    - 针对 Linux 优化
+  - 参考
+    - [uNetworking/uWebSockets.js](https://github.com/uNetworking/uWebSockets.js)
+      - Apache-2.0, C++, Node.js
+      - 基于 uWebSockets / uSockets 的 Node.js 原生 HTTP 和 WebSocket 服务端；上游示例从 GitHub tag 安装，而不是 npm registry。
 - KV/Cache
   - [jaredwray/keyv](https://github.com/jaredwray/keyv)
+- 资源池
+  - 参考
+    - [coopernurse/node-pool](https://github.com/coopernurse/node-pool)
+      - npm `generic-pool`，用 Promise API 限制并发借用并复用连接等资源；资源的创建与销毁由调用方提供。
 - Performance
   - [zertosh/v8-compile-cache](https://github.com/zertosh/v8-compile-cache)
     - cjs
@@ -299,7 +327,13 @@ export N_PREFIX=$HOME/n
   - [minimistjs/minimist](https://github.com/minimistjs/minimist)
   - [sindresorhus/meow](https://github.com/sindresorhus/meow)
   - [vercel/arg](https://github.com/vercel/arg)
+    - MIT, JavaScript
+    - 简单的命令行参数解析器。
 - CLI Builder
+  - 参考
+    - [infinitered/gluegun](https://github.com/infinitered/gluegun)
+      - MIT, TypeScript
+      - 构建 Node.js 命令行应用的工具包，支持 TypeScript 和 JavaScript。
   - [tj/commander.js](https://github.com/tj/commander.js)
     - MIT, JS
   - [privatenumber/cleye](https://github.com/privatenumber/cleye)
@@ -339,6 +373,8 @@ export N_PREFIX=$HOME/n
     - BSD-3, JS
     - Portable Unix shell commands for Node.js
   - [google/zx](https://github.com/google/zx)
+    - Apache-2.0, JavaScript
+    - 使用 JavaScript 编写和执行 shell 脚本。
 - [sindresorhus/awesome-nodejs](https://github.com/sindresorhus/awesome-nodejs)
 
 ## FFI
@@ -362,7 +398,10 @@ export N_PREFIX=$HOME/n
 - vm
 - [justjake/quickjs-emscripten](https://github.com/justjake/quickjs-emscripten)
 - v8 Isolate
-  - [laverdet/isolated-vm](https://github.com/laverdet/isolated-vm)
+  - 参考
+    - [laverdet/isolated-vm](https://github.com/laverdet/isolated-vm)
+      - ISC, C++
+      - Node.js 的 V8 Isolate 接口；Node.js 20 及以上需使用 `--no-node-snapshot`，版本需与 Node.js 对应。
   - ~~[patriksimek/vm2](https://github.com/patriksimek/vm2)~~
 - [google/nsjail](https://github.com/google/nsjail)
   - light-weight process isolation tool

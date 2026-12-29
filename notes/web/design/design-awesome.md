@@ -39,6 +39,13 @@ tags:
     - https://colorbox.io/
 - https://pika.style/
 - avatar
+  - 参考
+    - [fangpenlin/avataaars-generator](https://github.com/fangpenlin/avataaars-generator)
+      - MIT, TypeScript
+      - 在网页中组合发型、表情和服装等部件生成 Avataaars 头像；嵌入 React 应用用的是另一个组件包。
+    - [draftbit/avatar-generator](https://github.com/draftbit/avatar-generator)
+      - MIT, JavaScript, ReScript, React
+      - Personas 头像生成器，可生成占位头像和个人资料图片；当前开发环境需要 Node 22+。
   - https://api.lorem.space/image/face?hash=40361
 - https://www.magicpattern.design/tools/mesh-gradients
   - 生成渐变

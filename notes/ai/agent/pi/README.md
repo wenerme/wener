@@ -5,6 +5,8 @@ tags:
 
 # pi
 
+- [Chord](./chord/README.md) - Pi Roam 的跨进程对象、状态订阅与插件运行时。
+- [Pi Durable](./pi-durable.md) - 持久会话、任务检查点与恢复。
 - [badlogic/pi-mono](https://github.com/badlogic/pi-mono)
   - MIT, TypeScript
   - 一个固执己见（opinionated）且极简的终端编码助手，是 `pi-mono` 项目的一部分。支持多种 LLM 提供商（OpenAI, Anthropic, Google 等）和 MCP (Model Context Protocol)。
@@ -19,6 +21,16 @@ tags:
   - https://github.com/qualisero/awesome-pi-agent
   - https://github.com/tmustier/pi-extensions
   - https://github.com/diegopetrucci/pi-extensions
+  - [code-yeongyu/senpi](https://github.com/code-yeongyu/senpi)
+    - MIT, TypeScript
+    - Pi 的实验性 fork，内置一组选定的扩展，也是 Dori 的编码 Agent runtime。
+  - [aliou/pi-processes](https://github.com/aliou/pi-processes)
+    - 管理开发服务器、测试 watcher 等后台进程，不阻塞 Pi 会话。
+  - [nicobailon/pi-interactive-shell](https://github.com/nicobailon/pi-interactive-shell)
+    - 在 TUI overlay 中运行交互式 CLI，通过 PTY 看实时输出，也可由用户接管输入。
+  - [mattleong/pi-better-openai](https://github.com/mattleong/pi-better-openai)
+    - MIT, TypeScript, Pi
+    - 给支持的 OpenAI 模型切换 Fast Mode；可查看订阅额度和生成图像，后两项需要 Pi 的 `openai-codex` OAuth 登录。
 - 会自动下载 fd, ripgrep
   - Widnows `C:\Users\$USER\.pi\agent\bin`
 
@@ -288,7 +300,25 @@ References are relative to /path/to/skill-dir.
 args
 ```
 
+## mcp
+
+- 支持 mcp
+- 支持 notification
+  - notifications/tools/list_changed - 更新工具列表
+  - notifications/progress - 更新正在执行的工具的进度，并重置该请求的超时计时。
+  - notifications/message
+    - 写入 ~/.pi/agent/mcp.log
+
 # Version
+
+## v1.8.0
+
+- 2026-12-03
+- 支持无状态 MCP `2026-07-28`；可在 `mcp.json` 指定 `protocol`，用 `$schema` 做编辑器校验和补全。
+- llama.cpp router 启用 autoload 时，`/model` 也列出 Hugging Face 缓存与 `--models-dir` 中尚未加载的模型。
+- 扩展可用 `pi.appendUsage()` 计入不经过会话消息的模型用量，如子代理调用；计入 footer 的费用和会话统计。
+- 参考
+  - [earendil-works/pi v1.8.0](https://github.com/earendil-works/pi/releases/tag/v1.8.0)
 
 ## v0.74
 

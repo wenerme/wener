@@ -26,6 +26,10 @@ tags:
   - 跨平台
   - 渲染
   - EventLoop
+- 参考
+  - [ecsyjs/ecsy](https://github.com/ecsyjs/ecsy)
+    - MIT, JavaScript
+    - 实验性的实体组件系统框架，用 world 管理实体、组件和系统；仓库已归档。
 - 完善生态
   - 可视化编辑器
   - IDE
@@ -160,6 +164,11 @@ tags:
   - Realtime
 - MMO Framework
 - multiplayer
+
+- 参考
+  - [timetocode/nengi](https://github.com/timetocode/nengi)
+    - Apache-2.0, JavaScript
+    - 面向 Node.js 服务端和 HTML5 客户端的实时多人游戏网络引擎，支持实体状态同步；README 中的 `sixteen` 分支为实验性分支。
 
 ---
 

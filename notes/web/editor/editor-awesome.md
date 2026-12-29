@@ -263,6 +263,10 @@ tags:
 ## View
 
 - [mac-s-g/react-json-view](https://github.com/mac-s-g/react-json-view)
+- 参考
+  - [TexteaInc/json-viewer](https://github.com/TexteaInc/json-viewer)
+    - MIT, TypeScript, React
+    - 基于 react-json-view 的数据预览组件，支持编辑基本类型、主题及 Map、Set；依赖 Material UI。
 
 ## Flow / NodeEditor
 

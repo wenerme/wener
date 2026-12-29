@@ -34,3 +34,9 @@ tags:
 ## Learn
 
 - [antonbabenko/terraform-best-practices](https://github.com/antonbabenko/terraform-best-practices)
+
+## 参考
+
+- [leg100/otf](https://github.com/leg100/otf)
+  - MPL-2.0, Go
+  - 自托管 Terraform 管理平台，提供 SSO、团队管理和 agents。

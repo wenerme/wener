@@ -51,6 +51,9 @@ title: Transformer
 - YARN（Yet Another RoPE extensioN）
 - DCA - Dual Chunk Attention - 双块注意力
 - 参考
+  - [joennlae/tensorli](https://github.com/joennlae/tensorli)
+    - MIT, Python, NumPy
+    - 用 NumPy 实现自动微分和 GPT 类 Transformer 的学习项目，未针对生产或规模化使用优化。
   - https://bbycroft.net/llm
   - [What Are Transformer Models and How Do They Work?](https://cohere.com/blog/what-are-transformer-models)
   - arxiv:1706.03762 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)

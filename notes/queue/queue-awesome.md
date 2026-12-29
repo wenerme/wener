@@ -107,6 +107,13 @@ tags:
     - Python
   - bull
     - Node.js
+  - 参考
+    - [sns45/anyq](https://github.com/sns45/anyq)
+      - Apache-2.0, TypeScript
+      - 用统一的生产者和消费者接口接入 Redis Streams、RabbitMQ 等队列，支持确认、重试和死信队列。
+    - [actionhero/node-resque](https://github.com/actionhero/node-resque)
+      - Apache-2.0, TypeScript, Redis
+      - Node.js 后台任务队列，支持延迟任务、优先级及任务锁；与 Resque、Sidekiq 的互操作有例外，接入前核对上游兼容说明。
 - Streaming Processing
   - Hazelcast Jet
   - Apache Kafka Streams
@@ -174,6 +181,10 @@ tags:
 
 ## Server
 
+- 参考
+  - [kubemq-io/kubemq-community](https://github.com/kubemq-io/kubemq-community)
+    - Apache-2.0, Go, Kubernetes
+    - KubeMQ 的社区版消息代理，提供普通事件和可保留事件的发布订阅模式。此仓库最近发行版 v2.3.7 发布于 2022 年。
 - 考虑选择的标准
   - 队列特性
     - 分发保证

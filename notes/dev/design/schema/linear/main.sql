@@ -1,0 +1,9 @@
+-- Requires base helpers and tenant.
+-- atlas:import linear_workspace.pg.sql
+-- atlas:import linear_user.pg.sql
+-- atlas:import linear_team.pg.sql
+-- atlas:import linear_project.pg.sql
+-- atlas:import linear_workflow_state.pg.sql
+-- atlas:import linear_issue.pg.sql
+-- atlas:import linear_comment.pg.sql
+-- atlas:import linear_issue_history.pg.sql

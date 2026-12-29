@@ -6,6 +6,10 @@ tags:
 # AI Agent Awesome
 
 - TUI Agent/CLI Agent
+  - 参考
+    - [entropy-research/Devon](https://github.com/entropy-research/Devon)
+      - AGPL-3.0, Python
+      - 配对编程 Agent，提供终端与 Web 界面；上游安装说明需要 Node.js、pipx 和模型 API key。
   - [claude-code](./claude-code.md)
   - [google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)
     - Apache-2.0, TS
@@ -67,6 +71,20 @@ tags:
     - brew install --cask steipete/tap/codexbar
 - sandbox
   - https://github.com/always-further/nono
+- 参考
+  - [metaskills/experts](https://github.com/metaskills/experts)
+    - MIT, JavaScript
+    - 基于 OpenAI Assistants API 的多智能体实现，将一个 Assistant 作为另一个 Assistant 的工具；作为旧 API 的集成参考。
+  - [langroid/langroid](https://github.com/langroid/langroid)
+    - MIT, Python
+    - 基于 Actor 模型的多 Agent LLM 应用框架；v0.53.0 引入 MCP 工具支持。
+  - [joonspk-research/generative_agents](https://github.com/joonspk-research/generative_agents)
+    - Apache-2.0 许可的论文配套生成式 Agent 社会行为模拟及游戏环境；实验代码依赖 OpenAI API，上游测试环境为 Python 3.9.12，最近推送于 2024-08。
+  - [langchain-ai/open-swe](https://github.com/langchain-ai/open-swe)
+    - MIT, Python
+    - 异步编码 Agent，在隔离环境中执行开发任务。
+  - [tursodatabase/agentfs](https://github.com/tursodatabase/agentfs)
+    - 基于 SQLite 的 Agent 文件系统，提供 TypeScript、Python、Rust SDK，可通过 FUSE 或 NFS 挂载。
 - Accessbility
   - https://github.com/googleworkspace/cli
 - [microsoft/autogen](https://github.com/microsoft/autogen)

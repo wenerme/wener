@@ -18,9 +18,7 @@ title: Tailwind CSS
 
 - 嵌套 group - v3.2+
   - `group/NAME`
-- 支持 Container Query - v3.2+
-  - `@container`, `@lg:p-8`
-  - [@tailwindcss/container-queries](https://github.com/tailwindlabs/tailwindcss-container-queries)
+- [Container Query](#container-query) - `@container`, `@lg:p-8`
 - 支持任意选择 - v3.1+
   - `[&>*]:text-red`
   - `[&_thead_th:first-child]:text-red`
@@ -182,13 +180,15 @@ module.exports = {
 
 ## container query
 
-- 支持 Container Query - v3.2+
 - `@container`, `@lg:p-8`
   - 自定义 `@[17.5rem]:underline`
 - `@container/main`, `@lg/main:underline` - 命名容器
 - `@container-normal` 元素不作为 container
-- [@tailwindcss/container-queries](https://github.com/tailwindlabs/tailwindcss-container-queries)
 - Chrome v106+, Safari 16.0+ 2022-09
+- 参考
+  - [tailwindlabs/tailwindcss-container-queries](https://github.com/tailwindlabs/tailwindcss-container-queries)
+    - MIT, TypeScript, Tailwind CSS
+    - Tailwind CSS v3.2+ 通过 `@tailwindcss/container-queries` 提供容器查询工具类；v4 已内置，无需此插件。
 
 
 ```js

@@ -5,6 +5,9 @@ title: React Hooks
 # React Hooks
 
 - 参考
+  - [xnimorz/use-debounce](https://github.com/xnimorz/use-debounce)
+    - MIT, TypeScript, React
+    - use-debounce 提供值和回调的防抖及回调节流 hooks，支持取消和 maxWait。
   - [react-use](https://github.com/streamich/react-use)
     - [RobertWHurst/KeyboardJS](https://github.com/RobertWHurst/KeyboardJS)
       - binding keyboard combos

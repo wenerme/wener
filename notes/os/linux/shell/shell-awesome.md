@@ -6,6 +6,9 @@ tags:
 
 # Shell Awesome
 
+- 参考
+  - [eradman/entr](https://github.com/eradman/entr)
+    - 文件变化时运行命令，使用 kqueue 或 inotify；macOS 和 Linux 默认不跟随符号链接。
 - shell
   - bash - Bourne shell
   - ash - Almquist shell - 1989 NetBSD
@@ -119,6 +122,10 @@ tags:
 ---
 
 - [ibraheemdev/modern-Unix](https://github.com/ibraheemdev/modern-Unix)
+- 参考
+  - [dsherret/dax](https://github.com/dsherret/dax)
+    - MIT, TypeScript
+    - 在 Deno 和 Node.js 中编写跨平台 shell 脚本，支持命令执行和输出捕获。
 - [explainshell](https://explainshell.com/)
 - [shellinabox/shellinabox](https://github.com/shellinabox/shellinabox)
 - sshrc

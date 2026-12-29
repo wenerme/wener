@@ -75,8 +75,27 @@ curl -LOC- https://releases.hashicorp.com/packer/${ver}/packer_${ver}_linux_amd6
   - build.pkr.hcl
 - 引号和 heredoc 里使用 `${` `%{`
 - [#9176](https://github.com/hashicorp/packer/issues/9176) - HCL2: implementation list
+- Docker builder 依赖 [Docker 插件](https://developer.hashicorp.com/packer/integrations/hashicorp/docker)。进入模板目录，先用 [`packer init`](https://developer.hashicorp.com/packer/docs/commands/init) 安装 `required_plugins` 声明的插件，再校验和构建：
+
+```bash
+packer init .
+packer validate .
+packer build .
+```
+
+- `packer init` 适用于 HCL2，不适用于上面的旧 JSON 模板。自动从 HashiCorp 发布站安装新版官方插件需要 Packer 1.14.0+。
+- 运行下面的 Docker 示例需要可用的 Docker daemon；`pull = false` 要求本地已有 `wener/base` 镜像。
 
 ```hcl
+packer {
+  required_plugins {
+    docker = {
+      source  = "github.com/hashicorp/docker"
+      version = ">= 1.1.5"
+    }
+  }
+}
+
 # 全局定义可复用的 builder
 source "docker" "base" {
   image = "wener/base"
@@ -87,7 +106,7 @@ source "docker" "base" {
 # 本地变量
 locals {
     # 直接引用
-    wee = local.baz
+    wee = "base"
     # 字符串中替换
     baz = "Foo is '${var.foo}' but not '${local.wee}'"
 }

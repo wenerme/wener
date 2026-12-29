@@ -6,6 +6,12 @@ title: WebCrypto
 
 - 部分浏览器要求 HTTPS
 - 参考
+  - [brc-dd/iron-webcrypto](https://github.com/brc-dd/iron-webcrypto)
+    - MIT, TypeScript, WebCrypto
+    - 在可信应用中对 JSON 数据加密并验证完整性，生成可存储的签封字符串。
+  - [sindresorhus/crypto-hash](https://github.com/sindresorhus/crypto-hash)
+    - MIT, JavaScript
+    - 使用浏览器和 Node.js 原生加密 API 计算 SHA-256 等摘要
   - [Web Crypto API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Crypto_API)
   - [sha256](https://gist.github.com/GaspardP/fffdd54f563f67be8944)
   - https://lapo.it/asn1js/

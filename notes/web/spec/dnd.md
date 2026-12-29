@@ -5,6 +5,13 @@ title: Drag & Drop
 # Drag & Drop
 
 - [HTML Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
+- 参考
+  - [dflex-js/dflex](https://github.com/dflex-js/dflex)
+    - MIT, TypeScript, Drag and Drop
+    - 用于拖放交互，通过注册元素和拖放会话管理布局中的元素移动。
+  - [daybrush/moveable](https://github.com/daybrush/moveable)
+    - MIT, TypeScript, DOM
+    - 为元素提供拖动、缩放、旋转和调整大小等直接操作控件。
 
 | event     |
 | --------- | ------------------------- |

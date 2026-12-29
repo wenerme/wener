@@ -10,7 +10,13 @@ tags:
 
 ## starter
 
+- 参考
+  - [saltyshiomix/nextron](https://github.com/saltyshiomix/nextron)
+    - MIT, TypeScript
+    - 使用 Next.js 和 Electron 构建桌面应用；生产构建通过静态导出供 Electron 加载。
 - [electron/fiddle](https://github.com/electron/fiddle)
+  - MIT, TypeScript
+  - 创建和运行小型 Electron 实验，可选择 Electron 版本。
 - [electron-userland/electron-forge](https://github.com/electron-userland/electron-forge)
 - [electron-react-boilerplate/electron-react-boilerplate](https://github.com/electron-react-boilerplate/electron-react-boilerplate)
   - 3.0 还没发布，建议使用 next 分支
@@ -48,6 +54,8 @@ tags:
 ## Library
 
 - [sindresorhus/electron-store](https://github.com/sindresorhus/electron-store)
+  - MIT, JavaScript
+  - 将应用设置和状态持久化到 JSON 文件；推荐在主进程使用，通过 IPC 暴露给渲染进程。
 - [cliqz-oss/adblocker](https://github.com/cliqz-oss/adblocker)
   embeddable adblocker
   - MPL-2.0
@@ -59,7 +67,10 @@ tags:
 - [Hyper](https://github.com/zeit/hyper) - Terminal.
 - [WebTorrent](https://github.com/feross/webtorrent-app) - Streaming torrent client.
 - [Kap](https://github.com/wulkano/kap) - Screen recorder with GIF support.
-- [Min](https://github.com/minbrowser/min) - Minimal web browser.
+- 参考
+  - [minbrowser/min](https://github.com/minbrowser/min)
+    - Apache-2.0, JavaScript, Electron
+    - 简洁的桌面浏览器，标签可按任务分组，并提供内置追踪器拦截与阅读模式。
 - [SpaceRadar](https://github.com/zz85/space-radar) - Interactive disk space and memory visualization.
 - [Atom](https://github.com/atom/atom) - Code editor.
 - [Visual Studio Code](https://github.com/Microsoft/vscode) - Cross-platform IDE.

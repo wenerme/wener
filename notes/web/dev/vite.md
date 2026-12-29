@@ -4,13 +4,10 @@ title: Vite
 
 # Vite
 
-- [vitejs/vite](https://github.com/vitejs/vite) 是什么？
-  - Dev+Bundle 工具 - No-Bundler - Bundle 为 ESM 独立模块而不是整体 Bundle
-  - ESBuild+Rollup
-  - Koa
-  - 模块 TS, CSS, Static Assets, JSX, JSON, Vue, Glob Import, WebAssembly, Web Worker
-  - CSS Code Splitting
 - 参考
+  - [vitejs/vite](https://github.com/vitejs/vite)
+    - MIT, TypeScript, Rolldown
+    - 前端开发服务器和生产构建工具，开发时提供 HMR；[Vite 8](https://vite.dev/blog/announcing-vite8) 用 Rolldown 统一开发与生产的打包工具链，替代此前的 esbuild 和 Rollup 组合。
   - [Why We Switched From Webpack To Vite](https://blog.replit.com/vite)
   - [Comparisons with Other No-Bundler Solutions](https://vitejs.dev/guide/comparisons.html)
   - [create-vite](https://github.com/vitejs/vite/tree/main/packages/create-vite)

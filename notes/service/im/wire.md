@@ -4,8 +4,10 @@ title: wire
 
 # wire
 
-- [Wire](https://github.com/wireapp/wire)
-  - Client GPLv3 Android/iOS
+- 参考
+  - [wireapp/wire](https://github.com/wireapp/wire)
+    - 开源代码索引，服务端和客户端实现位于独立仓库；各仓库许可证分别确认。
+- 实现
   - [wire-server](https://github.com/wireapp/wire-server)
     - AGPLv3, Haskell
     - Cassandra, Elasticsearch, Etcd, Minio, Restund (TURN)

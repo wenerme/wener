@@ -10,6 +10,12 @@ tags:
 - [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x)
 - [awesome-selfhosted/awesome-selfhosted](https://github.com/awesome-selfhosted/awesome-selfhosted)
 - [lissy93/dashy](https://github.com/lissy93/dashy)
+- 参考
+  - [btw-so/open-source-alternatives](https://github.com/btw-so/open-source-alternatives)
+    - 日常 SaaS 产品的开源替代品列表，按聊天机器人、知识库和内部工具等类别整理；并非仅限自托管软件。
+  - [glanceapp/glance](https://github.com/glanceapp/glance)
+    - AGPL-3.0, Go
+    - 自托管信息聚合 dashboard，可集中展示 RSS 等信息源和服务状态，不只是服务导航页。
 - 有趣的服务
   - [hay-kot/mealie](https://github.com/hay-kot/mealie) 菜谱
 - Gitops
@@ -51,7 +57,14 @@ tags:
 - unifi controller
 - Bookmark
   - [shaarli/Shaarli](https://github.com/shaarli/Shaarli)
-    - PHP
+    - 自托管的 PHP 书签服务，无需数据库。
+  - 参考
+    - [sissbruecker/linkding](https://github.com/sissbruecker/linkding)
+      - MIT, Python
+      - 自托管书签管理器，支持标签、Markdown 备注及书签导入导出。
+    - [xbrowsersync/api](https://github.com/xbrowsersync/api)
+      - GPL-3.0, TypeScript, Node.js, MongoDB
+      - xBrowserSync 的自托管书签同步服务端，本身不读取浏览器书签，需配合客户端使用；客户端最近正式版发布于 2020 年，迁移前先核对浏览器兼容性。
 - [Prowlarr/Prowlarr](https://github.com/Prowlarr/Prowlarr)
 - [bastienwirtz/homer](https://github.com/bastienwirtz/homer)
 - [stashapp/stash](https://github.com/stashapp/stash)
@@ -120,6 +133,12 @@ tags:
 
 - 参考
   - [NX211/workbench](https://github.com/NX211/workbench)
+  - [hedgedoc/hedgedoc](https://github.com/hedgedoc/hedgedoc)
+    - AGPL-3.0, TypeScript
+    - 实时协作 Markdown 笔记；1.x 源码在 `master` 分支。
+  - [thomiceli/opengist](https://github.com/thomiceli/opengist)
+    - AGPL-3.0, Go
+    - 自托管代码片段服务，片段存于 Git 仓库，可用 Git 命令或 Web 界面编辑。
 - Personal Cloud / Workspace
   - [beclab/Olares](https://github.com/beclab/Olares)
     - 开源个人云，用于重新掌控个人数据。
@@ -134,12 +153,17 @@ tags:
 
 ## Mailing List
 
-- [knadh/listmonk](https://github.com/knadh/listmonk)
-  - AGPL, Go, Vue
+- 参考
+  - [knadh/listmonk](https://github.com/knadh/listmonk)
+    - AGPL-3.0, Go, Vue
+    - 自托管 newsletter 和邮件列表管理器，单二进制部署但需要 PostgreSQL。
 
 ## Form
 
-- [ohmyform/ohmyform](https://github.com/ohmyform/ohmyform)
+- 参考
+  - [ohmyform/ohmyform](https://github.com/ohmyform/ohmyform)
+    - AGPL-3.0, TypeScript
+    - 在线表单、调查和问卷工具；README 建议用户转向 Formbricks。
 
 ## Download
 

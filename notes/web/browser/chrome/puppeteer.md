@@ -8,6 +8,20 @@ title: Puppeteer
   - [Chrome Devtools Protocol](./chrome-headless.md) 客户端
 - 参考
   - 使用了 [Chrome for Testing](./chrome-for-testing.md)
+  - [sindresorhus/capture-website](https://github.com/sindresorhus/capture-website)
+    - MIT, JavaScript, Puppeteer
+    - 使用 Puppeteer 截取网页，可输出文件、二进制数据或 Base64。
+  - [thomasdondorf/puppeteer-cluster](https://github.com/thomasdondorf/puppeteer-cluster)
+    - MIT, TypeScript
+    - 用 Puppeteer worker 池并行执行任务，支持 page、context 和 browser 并发模式。
+  - [transitive-bullshit/awesome-puppeteer](https://github.com/transitive-bullshit/awesome-puppeteer)
+    - Puppeteer 资源索引，收集工具、示例和文档链接。
+  - [puppeteer/replay](https://github.com/puppeteer/replay)
+    - Apache-2.0, TypeScript, Chrome DevTools Recorder
+    - 可在自有应用测试中回放 Chrome DevTools Recorder 导出的用户流程，也可将录制内容转成 Puppeteer 脚本。
+  - [samuelscheit/puppeteer-stream](https://github.com/samuelscheit/puppeteer-stream)
+    - MIT, TypeScript
+    - 用 Puppeteer 取得网页的音频或视频流，用于测试或录制页面播放效果。
 
 :::caution
 

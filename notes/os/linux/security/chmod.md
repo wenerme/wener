@@ -59,6 +59,9 @@ stat -c "%U:%G %n" dir
 ---
 
 - 参考
+  - [ehmicky/unix-permissions](https://github.com/ehmicky/unix-permissions)
+    - Apache-2.0, JavaScript
+    - 转换和操作 Unix 权限字符串的库及 CLI；不直接读写文件权限。
   - [chmod.2](https://www.man7.org/linux/man-pages/man2/chmod.2.html)
   - [chmod.1](https://www.man7.org/linux/man-pages/man1/chmod.1.html)
   - https://superkogito.github.io/blog/2020/10/25/chmod_modes.html

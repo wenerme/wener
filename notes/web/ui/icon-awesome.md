@@ -28,6 +28,9 @@ title: Icon Awesome
 
 - [Fontello](https://github.com/fontello/fontello) - Icon font generator
   - [FlutterIcon](http://fluttericon.com/)
+  - 参考
+    - [fontello/fontelico.font](https://github.com/fontello/fontelico.font)
+      - Fontello 整理的补充图标字体。旧 README 对图标许可证的文字与链接不一致，复用前应核对具体字形的来源和许可。
 - [Icon Font Generator](https://www.npmjs.com/package/icon-font-generator)
   - CLI tool to generate webfont icon kits from SVG files
 - [Webfonts Generator](https://github.com/sunflowerdeath/webfonts-generator)

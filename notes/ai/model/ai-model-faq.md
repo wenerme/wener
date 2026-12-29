@@ -19,6 +19,16 @@ tags:
 | pro      | 专业 | 多步骤分析、跨文件修改、需要反复校验的任务 |
 | flagship | 旗舰 | 目录内优先用于高难度、高质量要求的任务     |
 
+<!--
+从上到下,从左到右
+
+nano deepseek flash, haiku, luna
+lite terra, sonnet, hydrogen, sol
+standard sol, astra, opus, neon
+pro fable, carbon
+flagship
+-->
+
 | Role         | 含义   | 职责                         | 推荐 Tier 起点  |
 | ------------ | ------ | ---------------------------- | --------------- |
 | orchestrator | 协调者 | 分派任务、协调依赖、汇总结果 | standard / pro  |

@@ -203,6 +203,11 @@ from events
 where dt = current_date;
 ```
 
+- 参考
+  - [Desbordante/desbordante-core](https://github.com/Desbordante/desbordante-core)
+    - AGPL-3.0, C++
+    - 在数据集里发现并验证显式规则，如列之间的函数依赖，可用来检查表结构和数据质量假设。
+
 ## 数据治理
 
 数据治理关注数据的质量、安全、可用性、责任和合规。
@@ -412,7 +417,7 @@ Data Product 常见内容：
 
 ## 相关
 
-- [事件驱动](./design-event-driven.md)
+- [事件驱动](./event/README.md)
 - [Webhook](./design-webhook.md)
 - [Data Mesh - Martin Fowler](https://martinfowler.com/articles/data-monolith-to-mesh.html)
 - [Medallion Architecture - Databricks](https://www.databricks.com/glossary/medallion-architecture)

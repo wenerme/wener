@@ -12,6 +12,10 @@ tags:
 - [P3TERX/GeoLite.mmdb](https://github.com/P3TERX/GeoLite.mmdb)
 - [MaxMind GeoIP2-java](https://github.com/maxmind/GeoIP2-java)
 - [NPM: maxmind](https://www.npmjs.com/package/maxmind)
+- 参考
+  - [sjzar/ips](https://github.com/sjzar/ips)
+    - Apache-2.0, Go
+    - 查询、转存和打包多种 IP 地理位置数据库的命令行工具与库。
 
 ## 数据结构参考
 

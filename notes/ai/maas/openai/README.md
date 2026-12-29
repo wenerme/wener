@@ -6,6 +6,10 @@ title: OpenAI MaaS API
 
 - OpenAI API
   - <https://platform.openai.com/docs/api-reference/chat/create>
+  - 参考
+    - [openai/openai-cookbook](https://github.com/openai/openai-cookbook)
+      - MIT, Jupyter Notebook, Python
+      - OpenAI API 常见任务的示例代码和指南。
 - Responses / OpenResponses
   - <https://www.openresponses.org/>
 - OpenAI compatible servers

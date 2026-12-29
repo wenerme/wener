@@ -91,7 +91,10 @@ tags:
   - vulnerability DB and triage service
 - [soxoj/maigret](https://github.com/soxoj/maigret)
   - Collect a dossier on a person by username from thousands of sites
-- [ocsf/ocsf-schema](https://github.com/ocsf/ocsf-schema)
+- 安全事件日志
+  - 参考
+    - [ocsf/ocsf-schema](https://github.com/ocsf/ocsf-schema)
+      - OCSF 安全事件归一化的核心 schema，可让不同工具用一致的分类与字段表示事件；仓库定义格式，不负责采集日志。
 - [vanhauser-thc/thc-hydra](https://github.com/vanhauser-thc/thc-hydra)
   - Apache-2.0
 - [danielmiessler/SecLists](https://github.com/danielmiessler/SecLists)

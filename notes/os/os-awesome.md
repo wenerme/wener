@@ -23,6 +23,9 @@ tags:
 
 - [redox-os/redox](https://github.com/redox-os/redox)
   - MIT, Rust
+- 参考
+  - [flosse/rust-os-comparison](https://github.com/flosse/rust-os-comparison)
+    - 对照多个用 Rust 编写的操作系统及其实验项目，不限于 Redox。
 - [vlang/vinix](https://github.com/vlang/vinix)
   - GPL-3.0, Vlang
 - [cloudius-systems/osv](https://github.com/cloudius-systems/osv)

@@ -32,5 +32,9 @@ tags:
 - [eatonphil/dbcore](https://github.com/eatonphil/dbcore)
 
 - Backend
+  - 参考
+    - [digitallyinduced/thin-backend](https://github.com/digitallyinduced/thin-backend)
+      - MIT, JavaScript
+      - 为 PostgreSQL 提供实时应用后端和 CRUD API；仓库最后推送于 2022 年 11 月。
   - [trailbaseio/trailbase](https://github.com/trailbaseio/trailbase)
     - 基于 Rust、SQLite 和 Wasmtime 的单文件 Firebase 替代方案。

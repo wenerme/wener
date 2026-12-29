@@ -59,6 +59,13 @@ npx tsc -p tsconfig.json --skipLibCheck --maxNodeModuleJsDepth 0 --noEmit | grep
 
 - `--incremental`
 
+## Custom transformer
+
+- 参考
+  - [microsoft/TypeScript#54276](https://github.com/microsoft/TypeScript/issues/54276)
+    - 通过 `tsconfig` 为 `tsc` 配置 transformer 插件的提案已关闭，状态为 not planned；提案描述了 Compiler API 的 `emit` 自定义 transformer 接口。
+  - https://www.typescriptlang.org/tsconfig/plugins.html
+
 ## type vs interface
 
 建议优先 interface
@@ -289,11 +296,14 @@ interface Example {
 
 ## bundle/rollup d.ts
 
-- [rollup-plugin-dts](https://github.com/Swatinem/rollup-plugin-dts)
-  - 不支持 path
 - [rollup-plugin-ts](https://github.com/wessberg/rollup-plugin-ts)
 - [timocov/dts-bundle-generator](https://github.com/timocov/dts-bundle-generator)
-- https://github.com/Microsoft/TypeScript/issues/4433
+- 参考
+  - [Swatinem/rollup-plugin-dts](https://github.com/Swatinem/rollup-plugin-dts)
+    - LGPL-3.0, TypeScript, Rollup
+    - 打包 TypeScript 声明文件；项目处于维护模式，TypeScript 7 需额外安装 `@typescript/typescript6`。
+  - [microsoft/TypeScript#4433](https://github.com/microsoft/TypeScript/issues/4433)
+    - 提案希望把多个模块的声明合并成单个 `.d.ts`。[关闭时](https://github.com/microsoft/TypeScript/issues/4433#issuecomment-1176655671)，提案作者认为 API Extractor 等社区工具已能满足需求，暂无迫切的内置需求。
 - bun bundle 逻辑
   - 都是 d.ts 好处理些
   - https://github.com/oven-sh/bun/blob/main/packages/bun-types/scripts/bundle.ts

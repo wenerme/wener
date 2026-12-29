@@ -17,6 +17,10 @@ tags:
   - AGPLv3, JS
   - 在服务端运行 浏览器，嵌入 iframe
   - RBI - remote browser isolation
+- 参考
+  - [fathyb/carbonyl](https://github.com/fathyb/carbonyl)
+    - BSD-3-Clause, Rust, Chromium
+    - 在终端渲染 Chromium 页面，而非只显示网页文本；上游最近一次推送在 2024 年。
 - [gotenberg/gotenberg](https://github.com/gotenberg/gotenberg)
   - Web -> PDF
   - MIT
@@ -71,6 +75,9 @@ tags:
 ## playwright
 
 https://playwright.dev/docs/codegen
+
+- 参考
+  - [Playwright v1.27.0](https://github.com/microsoft/playwright/releases/tag/v1.27.0)：新增 `getByRole`、`getByLabel` 等 locator API，也可用于 Locator、FrameLocator 和 Frame。
 
 # FAQ
 

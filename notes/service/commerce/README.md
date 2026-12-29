@@ -29,6 +29,9 @@ title: 电商
   - API-first, headless commerce platform
 - [evershopcommerce/evershop](https://github.com/evershopcommerce/evershop)
   - GPL-3.0, JS, Node.js, express, tailwindcss, React, Postgres
+- 参考
+  - [notrab/awesome-headless-commerce](https://github.com/notrab/awesome-headless-commerce)
+    - Headless commerce 平台、API 和服务资源列表。
 - https://github.com/topics/e-commerce
 - [开源的电商 B2C、B2B2C 电商系统有哪些？](https://www.zhihu.com/question/19635311)
 

@@ -31,7 +31,11 @@ tags:
 - https://schema.org/docs/schemas.html
   - 开放 Schema
 - https://json-schema.org/implementations.html
-- http://jlblcc.github.io/json-schema-viewer/
+- 参考
+  - [jlblcc/json-schema-viewer](https://github.com/jlblcc/json-schema-viewer)
+    - Unlicense, JavaScript
+    - 在网页中展示 JSON Schema 结构，便于浏览定义。上游最近推送于 2022 年，不宜假定支持较新的 schema 草案。
+    - [在线演示](https://jlblcc.github.io/json-schema-viewer/)
 - JSON Schema from
   - [vega/ts-json-schema-generator](https://github.com/vega/ts-json-schema-generator)
     - JSON Schema from Typescript
@@ -58,10 +62,11 @@ tags:
     - Apache-2.0, Java
 - UI from JSON Schema
   - [rjsf-team/react-jsonschema-form](https://github.com/rjsf-team/react-jsonschema-form)
-  - [json-editor/json-editor](https://github.com/json-editor/json-editor)
-    - MIT, JS
-    - https://json-editor.github.io/json-editor/
-    - JSON Schema Based Editor
+  - 参考
+    - [json-editor/json-editor](https://github.com/json-editor/json-editor)
+      - MIT, JavaScript
+      - 根据 JSON Schema 生成浏览器表单，用界面编辑符合 schema 的 JSON 数据。
+      - https://json-editor.github.io/json-editor/
   - [ui-schema/ui-schema](https://github.com/ui-schema/ui-schema)
     - Material UI React
     - https://ui-schema.bemit.codes/
@@ -126,6 +131,8 @@ tags:
     - https://rapidapi.com/Clemens-U/api/json-toolbox/
     - https://www.json-buddy.com/
 - [cloudflare/json-schema-tools](https://github.com/cloudflare/json-schema-tools)
+  - BSD-3-Clause, JavaScript
+  - 对 JSON Schema 做静态处理，提供遍历子 schema 和转换 schema 的工具，不是用来校验业务数据的运行时 validator。
 - [adobe/jsonschema2md](https://github.com/adobe/jsonschema2md)
   - 2019-09
 - Registry

@@ -24,11 +24,30 @@ title: OpenAPI
 - [Swagger2Markup/swagger2markup](https://github.com/Swagger2Markup/swagger2markup)
 - [zalando/zally](https://github.com/zalando/zally)
   - linter
+- Index
+  - https://apifox.com/apihub/
 
 ```bash
 pnpm dlx @apidevtools/swagger-cli validate openapi.yaml
 pnpm --package=@redocly/cli dlx redocly lint openapi.yaml
 ```
+
+- 参考
+  - [swaggo/gin-swagger](https://github.com/swaggo/gin-swagger)
+    - MIT, Go, Gin, Swagger 2.0
+    - 使用 `swag init` 从 Go 注释生成 Swagger 2.0 文档，再由 Gin 中间件提供 Swagger UI。
+  - [stoplightio/elements](https://github.com/stoplightio/elements)
+    - Apache-2.0, TypeScript, OpenAPI, React, Web Components
+    - Elements 将 OpenAPI 和 Markdown 渲染为 API 文档；安装时使用 Scarf 收集匿名安装统计，可通过 `SCARF_ANALYTICS=false` 关闭。
+  - [oapi-codegen/oapi-codegen](https://github.com/oapi-codegen/oapi-codegen)
+    - Apache-2.0, Go, OpenAPI
+    - 从 OpenAPI 规范生成 Go 数据类型、API 客户端和服务端代码骨架。
+  - [openapi-library/OpenAPIValidators](https://github.com/openapi-library/OpenAPIValidators)
+    - MIT, TypeScript, Jest, Chai
+    - 在 Jest 或 Chai 测试中断言 HTTP 响应符合 OpenAPI 规范；区别于只校验规范文件本身的 linter。
+  - [temando/open-api-renderer](https://github.com/temando/open-api-renderer)
+    - MIT, JavaScript, React
+    - 历史参考：Lincoln（`react-lincoln`）可把 OpenAPI 3.0.0 定义渲染成 React 文档；上游自 2019 年未有推送。
 
 **Schema路径**
 

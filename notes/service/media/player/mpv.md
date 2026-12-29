@@ -28,6 +28,9 @@ title: mpv
   - all
 - 参考
 
+  - [Kagami/mpv.js](https://github.com/Kagami/mpv.js)
+    - CC0-1.0, C++
+    - 基于 libmpv 的 Electron/NW.js 嵌入式播放器插件，使用前需安装 mpv 库。
   - [joaquintorres/autosubsync-mpv](https://github.com/joaquintorres/autosubsync-mpv)
 
   | keyboard                                                 | for                              |

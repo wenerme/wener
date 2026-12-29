@@ -209,6 +209,7 @@ tags:
     - `func(func() bool)`
     - `func(func(K) bool)`
     - `func(func(K, V) bool)`
+    - 循环提前退出时，`yield` 返回 `false`；迭代器此后不能再调用它。见 [Go 1.23](https://go.dev/doc/go1.23) 与 [range over func 设计讨论](https://github.com/golang/go/discussions/56413)。
   - 泛型 type alias 预览：`GOEXPERIMENT=aliastypeparams`，仅包内支持，跨包暂不支持。
 - 工具链
   - Go telemetry：默认 local，仅本地记录；`go telemetry on` 才会上报匿名统计。

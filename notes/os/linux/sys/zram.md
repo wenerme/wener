@@ -35,4 +35,8 @@ ACTION=="add", KERNEL=="zram0", ATTR{comp_algorithm}="zstd", ATTR{disksize}="4G"
 /dev/zram0 none swap defaults,pri=100 0 0
 ```
 
-- https://wiki.archlinux.org/title/Zram
+- 参考
+  - [systemd/zram-generator](https://github.com/systemd/zram-generator)
+    - MIT, Rust, systemd
+    - 根据配置生成 zram 设备及 swap units，也支持生成 mount units
+  - https://wiki.archlinux.org/title/Zram

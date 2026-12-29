@@ -170,6 +170,16 @@ tags:
 
 ## 相关资源
 
+- 参考
+  - [guoyww/AnimateDiff](https://github.com/guoyww/AnimateDiff)
+    - Apache-2.0, Python, Stable Diffusion
+    - 将预训练的 motion module 接入兼容的文生图模型来生成动画，不必为每个文生图模型重新训练动作模块；基础模型与模块权重的许可需分别核对。
+  - [lucidrains/make-a-video-pytorch](https://github.com/lucidrains/make-a-video-pytorch)
+    - MIT, Python, PyTorch
+    - Make-A-Video 的非官方 WIP 实现，供参考伪 3D 卷积和时间注意力；不是 Meta 官方模型或权重。
+  - [nateraw/stable-diffusion-videos](https://github.com/nateraw/stable-diffusion-videos)
+    - Apache-2.0, Python, Stable Diffusion
+    - 在文本提示词和潜空间之间插值制作渐变视频；区别于原生建模时间维度的视频生成模型。
 - [Artificial Analysis Video Leaderboards](https://artificialanalysis.ai/video/leaderboard/text-to-video)
   - 分别查看 T2V/I2V、有声/无声、开放权重过滤与榜单版本；记录评测配置与查证日期。
 - [图像生成模型](../image/image-awesome.md)

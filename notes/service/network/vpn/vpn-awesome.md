@@ -79,7 +79,7 @@ tags:
 | 🟠     | Maybe        |
 | 🔴     | Close source |
 
-[n2n]: ./n2n.md
+[n2n]: ./n2n/README.md
 [tinc]: ./tinc/README.md
 [nebula]: ./nebula.md
 [zerotier]: ./zerotier.md
@@ -115,7 +115,7 @@ tags:
   - tap-windows
   - wintun
 - [yggdrasil-network/yggdrasil-go](https://github.com/yggdrasil-network/yggdrasil-go)
-  - routing as an encrypted IPv6 overlay network
+  - 端到端加密的 IPv6 覆盖网络及路由实现；上游将其定位为早期阶段项目。
 - [pojntfx/weron](https://github.com/pojntfx/weron)
   - AGPL-3.0, Golang
   - P2P VPN over WebRTC
@@ -129,10 +129,13 @@ tags:
 - [ooni/minivpn](https://github.com/ooni/minivpn)
   - GPLv3, Go
   - minimalistic OpenVPN implementation in Go
-- [EasyTier/Easytier](https://github.com/EasyTier/Easytier)
-  - LGPLv3, Rust, Tokio, Vue
-  - WireGuard, Mesh VPN
-  - 国人维护
+- [EasyTier/EasyTier](https://github.com/EasyTier/EasyTier)
+  - LGPL-3.0, Rust, Tokio
+  - 去中心化 Mesh VPN，支持 NAT 穿透、中继和子网代理。参考 [EasyTier](./easytier.md)。
+- 参考
+  - [anywherelan/awl](https://github.com/anywherelan/awl)
+    - MPL-2.0, Go
+    - 面向个人设备的 P2P Mesh VPN，使用 libp2p 发现节点；不提供集中式 ACL、SSO 或管理控制台。
 
 ## Tunnel/通道
 

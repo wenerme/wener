@@ -95,6 +95,26 @@ graph TD
   - 训练候选模型 (Train a few candidates)：选择合适的基模型，并尝试训练几个不同的微调版本。
   - 评估关键指标 (Measure what matters)：根据你设定的目标，对微调后的模型进行严格的评估，衡量其在关键指标上的表现。
 
+## 参考
+
+- [THUDM/P-tuning-v2](https://github.com/THUDM/P-tuning-v2)
+  - Apache-2.0, Python
+  - 深度提示调优研究实现，在 Transformer 各层加入连续提示并冻结基座；复现实验依赖较早版本的 PyTorch 和 CUDA。
+- [tloen/alpaca-lora](https://github.com/tloen/alpaca-lora)
+  - Apache-2.0, Jupyter Notebook
+  - 用 PEFT 和 LoRA 在消费级硬件上复现 Alpaca 指令微调的早期示例；最近推送于 2024-07，仅作史料，基座模型和数据许可需另行核对。
+- [karpathy/minGPT](https://github.com/karpathy/minGPT)
+  - MIT, Python, PyTorch
+  - 用精简实现学习 GPT 的训练与推理；上游标记为半归档，后续重写为 nanoGPT。
+- [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT)
+  - MIT, Python, PyTorch
+  - 从头训练或微调 GPT，提供复现 GPT-2 的训练代码；上游已弃用并推荐 nanochat。
+- [predibase/llm_distillation_playbook](https://github.com/predibase/llm_distillation_playbook)
+  - LLM 蒸馏指南，覆盖 teacher / student 选型、合成数据和评估，附 notebook。
+- [argilla-io/distilabel](https://github.com/argilla-io/distilabel)
+  - Apache-2.0, Python
+  - 把合成训练数据和模型反馈组织成可复用 pipeline，可接不同 LLM provider。
+
 # 2U1/Qwen2-VL-Finetune
 
 - [2U1/Qwen2-VL-Finetune](https://github.com/2U1/Qwen2-VL-Finetune)

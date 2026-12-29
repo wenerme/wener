@@ -12,6 +12,9 @@ title: Tmux
   - https://gist.github.com/MohamedAlaa/2961058
 - 参考
   - iTerm2 [tmux Integration Best Practices](https://gitlab.com/gnachman/iterm2/-/wikis/tmux-Integration-Best-Practices)
+  - [tmuxinator/tmuxinator](https://github.com/tmuxinator/tmuxinator)
+    - MIT, Ruby
+    - 使用项目配置管理 tmux session、window 和 pane
 - 主要对象
   - session
   - window

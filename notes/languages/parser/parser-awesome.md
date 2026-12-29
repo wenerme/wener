@@ -42,6 +42,19 @@ tags:
 - [Comparison of parser generators](https://en.wikipedia.org/wiki/Comparison_of_parser_generators)
 - http://dinosaur.compilertools.net/
 - https://ldapwiki.com/wiki/ABNF
+- 参考
+  - [ArashPartow/exprtk](https://github.com/ArashPartow/exprtk)
+    - MIT, C++
+    - C++ 数学表达式解析与求值库，支持变量和函数。
+  - [lark-parser/lark](https://github.com/lark-parser/lark)
+    - MIT, Python
+    - 解析上下文无关文法；可在处理歧义的 Earley 与更快的 LALR(1) 之间选择。
+  - [jzimmerman/langcc](https://github.com/jzimmerman/langcc)
+    - Apache-2.0, C++
+    - 从声明式 `.lang` 文法生成解析器和 AST；仓库示例文法针对 Python 3.9.12 和 Go 1.17.8。
+  - [keichi/binary-parser](https://github.com/keichi/binary-parser)
+    - MIT, TypeScript
+    - 声明式构建二进制数据解析器，支持整数、位字段、数组和指针等类型。
 
 ## PEG
 

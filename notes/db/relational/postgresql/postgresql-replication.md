@@ -16,6 +16,9 @@ title: PostgreSQL Replicate
   - [Logical Decoding](https://www.postgresql.org/docs/current/logicaldecoding.html)
     - 实现的内部逻辑
     - 可自行对接协议，然后实现修改 SQL 的能力
+  - [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb)
+    - AGPL-3.0, Go
+    - 将 PostgreSQL 数据复制到数据仓库、队列和存储；CDC 是推荐且积极维护的模式，QRep、XMIN 和部分目标连接器已弃用且不再积极维护。
 
 :::caution 限制
 

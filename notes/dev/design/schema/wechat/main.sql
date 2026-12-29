@@ -4,6 +4,7 @@
 -- atlas:import wechat_group.pg.sql
 -- atlas:import wechat_group_member.pg.sql
 -- atlas:import wechat_message.pg.sql
+-- atlas:import wechat_message_local_key.pg.sql
 -- atlas:import wechat_asset.pg.sql
 -- atlas:import wechat_tag.pg.sql
 -- atlas:import wechat_contact_tag.pg.sql

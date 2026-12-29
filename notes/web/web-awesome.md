@@ -16,7 +16,7 @@ tags:
 - http://oskarstalberg.com/Townscaper/
 - https://remove-white-background.imageonline.co/
 - https://teetow.github.io/elementary_grid
-- [varkor/quiver](https://github.com/varkor/quiver)
+- [Quiver 交换图编辑器](../languages/diagram/diagram-awesome.md#commutative-diagrams)
 - Code to Image / Text to Image
   - https://carbon.now.sh/
     - [carbon-app/carbon](https://github.com/carbon-app/carbon)
@@ -324,7 +324,10 @@ tags:
     - WebOS
     - 支持模拟 Linux
   - https://simone.computer/
-  - https://github.com/syxanash/awesome-web-desktops
+  - 参考
+    - [syxanash/awesome-web-desktops](https://github.com/syxanash/awesome-web-desktops)
+      - CC0-1.0, Ruby
+      - 收录在浏览器中模仿桌面操作系统界面的应用、个人站和实验项目。
 - https://copy.sh/v86/
 
 ## Reference

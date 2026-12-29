@@ -40,5 +40,5 @@ create table if not exists wecom_media
   --endregion
 
   unique (tid, corp_id, sequence, ordinal),
-  foreign key (tid, corp_id, sequence) references wecom_message (tid, corp_id, sequence) on delete cascade
+  foreign key (tid, corp_id, sequence, message_id) references wecom_message (tid, corp_id, sequence, message_id) on delete cascade
 );

@@ -23,6 +23,16 @@ docker compose -f docker-compose.local.yml config --quiet
 docker compose -f docker-compose.local.yml up -d
 ```
 
+## Version
+
+### v0.2.29
+
+- 2026-12-12
+- 新增 `gpt-6.3-astra` 支持；分组的 `max_reasoning_effort` 也适用于持久推理模式和会话中的 `configuration_update`。
+- 修复启用模型映射或透传时，按实际转发模型记录的冷却状态未参与后续账号调度的问题。
+- 参考
+  - [Wei-Shaw/sub2api v0.2.29](https://github.com/Wei-Shaw/sub2api/releases/tag/v0.2.29)
+
 # FAQ
 
 ### 配置

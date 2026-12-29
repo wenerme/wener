@@ -29,6 +29,12 @@ tags:
 - ~~Mozilla Pocket~~
 - ~~Mozilla Fakespot~~
 
+## 参考
+
+- [go-shiori/shiori](https://github.com/go-shiori/shiori)
+  - MIT, Go
+  - 书签管理器，可提取网页正文并在可能时创建离线归档。
+
 ```bash
 pnpx defuddle-cli parse https://github.com/kepano/defuddle-cli --md
 ```

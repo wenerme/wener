@@ -10,7 +10,7 @@ tags:
 本文梳理 MaaS（Model as a Service）中常见的线协议分类（`ApiType`）、端点路径映射（`Endpoint Path`）、能力抽象（`ModelCapability`）以及与统一 `Model Service` 接口的对应关系，用于规范网关路由、客户端适配、模型目录声明和用量计费。
 
 相关文档：
-- 服务接口与注册表抽象：[Design Service Interface - Model Service](../../dev/design/service/model.md)
+- 服务接口与注册表抽象：[Design Service Interface - Model Service](../../dev/design/service/model/README.md)
 - 协议细节与字段对照：[MaaS API Spec](./spec/README.md)（[Messages](./spec/maas-spec-messages.md) · [Tool Call](./spec/tool-call.md) · [SSE](./spec/sse.md) · [Usage](./spec/usage.md)）
 - 计量与双边计费模型：[MaaS Usage & Billing](./maas-billing.md)
 
@@ -111,7 +111,7 @@ tags:
 
 ## Capability 与 Model Service 映射
 
-参照 [Model Service 接口设计](../../dev/design/service/model.md)，业务层按语义能力调用，协议差异收敛在 Adapter 层：
+参照 [Model Service 接口设计](../../dev/design/service/model/README.md)，业务层按语义能力调用，协议差异收敛在 Adapter 层：
 
 | `ModelCapability` | `IModelService` 方法 | 常见 `ApiType` |
 | --- | --- | --- |
@@ -212,7 +212,7 @@ interface ParsedApiEndpoint {
 
 ## 参考
 
-- [Design Service Interface - Model Service](../../dev/design/service/model.md)
+- [Design Service Interface - Model Service](../../dev/design/service/model/README.md)
 - [MaaS Usage & Billing](./maas-billing.md)
 - [MaaS API Spec](./spec/README.md)
 - Provider 官方入口：[OpenAI](./openai/README.md)、[Anthropic](./anthropic/README.md)、[Gemini](./gemini/README.md)、[Vertex AI](./vertex/README.md)、[Amazon Bedrock](./bedrock/README.md)、[Microsoft Foundry](./foundry/README.md)

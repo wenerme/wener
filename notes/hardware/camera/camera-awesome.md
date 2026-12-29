@@ -30,6 +30,16 @@ tags:
 - [OMNIVISION OV9281](https://www.ovt.com/products/ov9281/)：1280×800、120 FPS、全局快门和黑白视觉用途。
 - [onsemi AR0234CS](https://www.onsemi.com/products/sensors/image-sensors/ar0234cs)：1920×1200、2.3MP、全局快门。
 
+## ESP32-S3 相机开发板
+
+- 参考
+  - [maxlab-io/tokay-lite-pcb](https://github.com/maxlab-io/tokay-lite-pcb)
+    - CERN-OHL-P-2.0, Shell, KiCad
+    - ESP32-S3 和 OV2640 相机开发板设计；修改原理图或 PCB 需要 KiML 元件库。
+  - [maxlab-io/tokay-lite-sdk](https://github.com/maxlab-io/tokay-lite-sdk)
+    - Apache-2.0, C++
+    - Tokay Lite 相机开发板的固件 SDK。
+
 ## 接口
 
 相机系统里的接口通常分成四层：传感器输出图像数据，控制总线配置传感器，摄像头模块再把图像封装成 USB/网络/长距离链路，音频则走独立的音频总线。

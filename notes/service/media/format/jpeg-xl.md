@@ -55,3 +55,8 @@ cjxl input.png -d 0 png.jxl
 # 比 AVIF 单线程还慢 -> 1.5M
 cjxl input.png -d 0 -e 9 png.jxl
 ```
+
+## 参考
+
+- [lifthrasiir/j40](https://github.com/lifthrasiir/j40)
+  - 独立的单文件 C99 JPEG XL 解码器，无外部依赖；上游标记为实验性软件，格式支持尚不完整。

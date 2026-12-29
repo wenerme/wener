@@ -13,6 +13,9 @@ title: Redis
 - 支持的数据类型: string, bitmap, hll, list, pub/sub, hash, set, sorted set, stream
 - Redis Stack 扩展: bloom, cuckoo, count-min, graph, json, suggest, search, t-digest, timeserial, top-k
 - 参考
+  - [danielstjules/redislock](https://github.com/danielstjules/redislock)
+    - MIT, JavaScript, Redis
+    - Node.js 租约锁库，支持获取、释放和续期；需处理租约过期或续期失败。
   - [5 Key Takeaways for Developing with Redis](https://redislabs.com/blog/5-key-takeaways-for-developing-with-redis)
     1. Keep Track of Your Keys
     2. Keep Track of the Length of Your Key Names

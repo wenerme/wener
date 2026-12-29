@@ -28,6 +28,8 @@ tags:
   - 有 服务、方法、参数、返回值 等概念
   - 需要考虑跨语言 序列化
 
----
+## 参考
 
 - [nats-rpc/nrpc](https://github.com/nats-rpc/nrpc)
+  - Apache-2.0, Go, Protobuf
+  - 基于 NATS Request-Reply 的 RPC 库，使用 protoc 插件从 proto 生成 Go 客户端和服务端处理器；不是 NATS 服务端，README 指出不支持 gRPC streaming 和高级认证。

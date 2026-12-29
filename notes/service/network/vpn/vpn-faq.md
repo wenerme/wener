@@ -231,6 +231,10 @@ tags:
 - L2TP over IPSec
   - IPSec 提供认证和加密通道
   - L2TP 提供网络
+- 参考
+  - [katalix/go-l2tp](https://github.com/katalix/go-l2tp)
+    - MIT, Go, Linux
+    - 在 Linux 上实现 L2TP 应用的 Go 库；不提供 IPsec 加密。
 
 ## IPsec/L2TP vs IPSec/Xauth vs IPsec/L2TP
 

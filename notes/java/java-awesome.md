@@ -166,6 +166,11 @@ java -cp ~/Applications/IntelliJ\ IDEA\ Ultimate.app/Contents/plugins/java-decom
   - microservices
 - micronaut
 - vertx
+- CLI
+  - 参考
+    - [remkop/picocli](https://github.com/remkop/picocli)
+      - Apache-2.0, Java
+      - 命令行应用框架，支持注解、子命令、自动补全和 GraalVM Native Image。
 - Sprint Cloud Vendor
   - Sprint Cloud Alibaba
   - Sprint Cloud GCP

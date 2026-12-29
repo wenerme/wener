@@ -7,7 +7,7 @@ create table if not exists channel_command
   --endregion
 
   channel_id           text        not null references channel (id),
-  chat_id              text        not null references channel_chat (id),
+  chat_id              text        not null,
   --region include(idempotency, required)
   idempotency_key text not null,
   --endregion
@@ -44,5 +44,7 @@ create table if not exists channel_command
   deleted_at timestamptz,
   --endregion
 
+  foreign key (channel_id, chat_id) references channel_chat (channel_id, id),
+  unique (channel_id, chat_id, id),
   unique (channel_id, idempotency_key)
 );

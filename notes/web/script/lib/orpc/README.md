@@ -5,8 +5,10 @@ tags:
 
 # orpc
 
-- [unnoq/orpc](https://github.com/unnoq/orpc)
-  - MIT, TS
+- TypeScript 类型安全 RPC，支持从 contract 生成 OpenAPI。
+- 参考
+  - [middleapi/orpc](https://github.com/middleapi/orpc)
+    - MIT, TypeScript
 
 ```bash
 # Server
@@ -42,6 +44,9 @@ pnpm add @orpc/contract
 ## Protocol
 
 - https://orpc.unnoq.com/docs/advanced/rpc-protocol
+- 参考
+  - [orpc-mcp 的 Fetch adapter](https://github.com/mi3lix9/orpc-mcp/blob/main/src/adapters/fetch/mcp-handler.ts)
+    - 第三方实现：把 oRPC router 接到 MCP Streamable HTTP，复用原有 procedure 管线。
 
 # FAQ
 

@@ -79,6 +79,7 @@ tags:
 
 ## NextJS 13
 
+- [13.5](https://nextjs.org/blog/next-13-5) 扩充了 `next dev --turbo` 的功能；历史缺失项见 [vercel/next.js#49174](https://github.com/vercel/next.js/issues/49174)。该清单针对开发服务器，不能用于判断当时生产构建的支持情况。
 - turbopack `next dev --turbo`
   - **alpha** 阶段 - 不建议使用
 - `app/` - **beta** 阶段

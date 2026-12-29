@@ -17,7 +17,7 @@ title: NATS
 
 :::
 
-- [nats-io/nats-server](https://github.com/nats-io/nats-server) 是什么？
+- NATS Server
   - 偏向通讯协议，用作 消息队列
   - 默认没有持久化
   - 协议支持 MQTT, NATS, WebSocket
@@ -30,6 +30,9 @@ title: NATS
   - 6222 集群路由
   - 7422 Leaf Node
 - 参考
+  - [nats-io/nats-server](https://github.com/nats-io/nats-server)
+    - Apache-2.0, Go
+    - NATS 消息服务端；Core NATS 默认不持久化，持久化需启用 JetStream。
   - [nats-io/nats-architecture-and-design](https://github.com/nats-io/nats-architecture-and-design)
     - ADR - Architecture and Design Docs
   - [nats-io/natscli](https://github.com/nats-io/natscli)
@@ -38,6 +41,9 @@ title: NATS
     - nats 账号管理功能
   - [compare-nats](https://docs.nats.io/compare-nats)
   - [Client Protocol](https://docs.nats.io/nats-protocol/nats-protocol)
+  - [hemerajs/hemera](https://github.com/hemerajs/hemera)
+    - MIT, JavaScript, Node.js
+    - 在 NATS 客户端之上封装微服务 RPC，按消息字段模式匹配处理函数；不是 NATS 服务端实现。
 - SDK
   - [nats.go](https://github.com/nats-io/nats.go)
   - [nats.java](https://github.com/nats-io/nats.java)

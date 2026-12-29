@@ -6,6 +6,9 @@ tags:
 
 # zlib
 
+- [madler/zlib](https://github.com/madler/zlib)
+  - Zlib, C, DEFLATE
+  - 实现 DEFLATE 压缩与解压，可处理原始 DEFLATE 数据，也支持 zlib 和 gzip 两种封装。
 - 参考
   - [rfc1950](https://www.rfc-editor.org/rfc/rfc1950) ZLIB Compressed Data Format Specification version 3.3
   - [rfc1951](https://www.rfc-editor.org/rfc/rfc1951) DEFLATE Compressed Data Format Specification version 1.3

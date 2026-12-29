@@ -10,6 +10,10 @@ title: obsidian
 - https://github.com/vrtmrz/obsidian-livesync
   - MIT, TS
   - couchdb
+- 参考
+  - [blacksmithgu/datacore](https://github.com/blacksmithgu/datacore)
+    - MIT, TypeScript, Obsidian
+    - Dataview 的重做项目，将笔记索引为可查询数据并渲染交互视图。上游仍标为开发中，不应假定原有 Dataview 查询可直接迁移。
 
 ## Reference
 

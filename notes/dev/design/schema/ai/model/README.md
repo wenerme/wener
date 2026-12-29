@@ -6,7 +6,7 @@ tags:
 
 # AI Model Schema
 
-- 类似 OpenRouter / LiteLLM 的模型网关：登记 Provider、模型和价格，适配客户端与上游协议，并记录模型请求的用量与成本。[Model Service](../../../service/model.md#model-service)
+- 类似 OpenRouter / LiteLLM 的模型网关：登记 Provider、模型和价格，适配客户端与上游协议，并记录模型请求的用量与成本。[Model Service](../../../service/model/README.md#model-service)
 - 用量记录区分客户端与上游的协议、请求/响应模型及计费上下文。原始上游用量和归一化 token 计数分别保留。
 
 | subject | for |

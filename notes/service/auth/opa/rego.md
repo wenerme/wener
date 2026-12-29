@@ -144,8 +144,10 @@ h2 := r if {
 
 - http.send
 - https://www.openpolicyagent.org/docs/latest/policy-reference/#http
-- https://github.com/nicolasff/webdis
-  - Redis -> HTTP
+- 参考
+  - [nicolasff/webdis](https://github.com/nicolasff/webdis)
+    - BSD-2-Clause, C
+    - 给 Redis 提供 HTTP 接口并以 JSON 返回命令结果，可供只接 HTTP 的应用读取数据；部署时应限制可调用命令和网络访问。
 - https://www.openpolicyagent.org/docs/latest/external-data
 - https://github.com/open-policy-agent/opa/issues/2169
 

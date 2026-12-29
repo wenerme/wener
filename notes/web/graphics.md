@@ -41,6 +41,9 @@ tags:
 
 ## 3D & WebGL
 
+- 参考
+  - [firecmsco/neat](https://github.com/firecmsco/neat)
+    - 使用 WebGL 渲染动态渐变；v0.7 起不再依赖 three.js，许可包含 Commons Clause 限制。
 - [pixijs/pixijs](https://github.com/pixijs/pixijs)
   - 2D WebGL renderer
 - [metafizzy/zdog](https://github.com/metafizzy/zdog)

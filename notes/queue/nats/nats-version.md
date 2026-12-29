@@ -46,6 +46,11 @@ tags:
 
 - JetStream 通过 desired state 协调 stream 和 consumer 的迁移、扩缩容与副本调整。
 - 滚动升级前先到 2.14.7 或更高的 2.14.x。每个 stream 默认最多 1000 个 consumer，升级前检查现有容量需求和 `default_max_consumers`。[升级指南](https://docs.nats.io/release-notes/upgrade-to-2.15)
+- v2.15.3 · 2026-11-11
+  - `-t --test_reload <file>` 可在应用配置前检查能否热重载；需要重启时退出码为 `3`。
+  - Leafnode 和 Gateway 连接可配置 `ping_interval`；修复 JetStream 在 R1 与多副本之间调整时可能丢失写入或 ACK 的问题。
+  - 参考
+    - [Release v2.15.3](https://github.com/nats-io/nats-server/releases/tag/v2.15.3)
 
 ## Nats 2.14
 

@@ -154,6 +154,9 @@ https://github.com/blackjack/webcam
 
 ## Reference
 
+- [datarhei/restreamer](https://github.com/datarhei/restreamer)
+  - Apache-2.0, HTML, FFmpeg
+  - 可自托管的直播和转流工具，用 Web UI 管理输入源和 FFmpeg 处理流程。
 - [知乎:如何搭建一个完整的视频直播系统？](https://www.zhihu.com/question/42162310)
 - [Coturn](https://github.com/coturn/coturn) [TURN](https://en.wikipedia.org/wiki/Traversal_Using_Relays_around_NAT) server
 - [STUN+TURN servers list](https://gist.github.com/yetithefoot/7592580)

@@ -39,4 +39,14 @@ title: OLAP
   - 数据结构变化
   - JOIN
 - 参考
+  - [apache/iceberg](https://github.com/apache/iceberg)
+    - Apache-2.0, Java
+    - 大规模分析表格式及其实现，支持 Spark、Flink 等引擎访问同一表；Parquet 和 ORC 支持由可选模块提供。
+  - [apache/iceberg-rust](https://github.com/apache/iceberg-rust)
+    - Apache-2.0, Rust
+    - Apache Iceberg 表格式的 Rust 实现，包含表与 catalog 相关组件。
+    - DataFusion 集成由 [apache/datafusion-iceberg](https://github.com/apache/datafusion-iceberg) 提供，用于查询和写入 Iceberg 表。
+  - [goodwillpunning/nodejs-sharing-client](https://github.com/goodwillpunning/nodejs-sharing-client)
+    - Apache-2.0, JavaScript, Node.js
+    - Delta Sharing 协议的客户端，可将共享的数据集读入 Danfo.js DataFrame；不是 Delta Lake 表格式的通用读写实现。
   - [Big data architecture: BI and Analytics (Part 2)](https://www.slideshare.net/welkaim/big-data-architecture-bi-and-analytics-part-2)

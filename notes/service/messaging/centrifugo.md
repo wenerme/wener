@@ -23,6 +23,10 @@ title: centrifugo
       - Function as a Service 场景 - 没有链接概念，需要支持通知
       - 聊天产品、实时通知、消息集成、事件驱动
       - 类似于 Kafka，但是是面向 C 端产品
+- 参考
+  - [centrifugal/helm-charts](https://github.com/centrifugal/helm-charts)
+    - MIT, Mustache, Helm
+    - Centrifugo 官方 Kubernetes Helm chart；chart 版本与服务版本分别管理，升级时应核对 chart 所指定的镜像。
 - HTTP
   - X-API-Key
 - GRPC
