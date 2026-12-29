@@ -107,6 +107,10 @@ tags:
 - Weather MCP
 - File system MCP
 - Calendar MCP
+- Health / Medical
+  - [HealthVietnam](https://github.com/healthvietnam/healthvietnam.com)
+    - CC-BY-4.0，免鉴权只读健康指南、WHO 亚太临床指标计算与医疗岗位检索 MCP（非诊断用途）
+    - http https://healthvietnam.com/mcp
 
 ---
 
