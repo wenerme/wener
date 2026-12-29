@@ -1,0 +1,5 @@
+-- atlas:import gitlab_instance.pg.sql
+-- atlas:import gitlab_project.pg.sql
+-- atlas:import gitlab_issue.pg.sql
+-- atlas:import gitlab_merge_request.pg.sql
+-- atlas:import gitlab_note.pg.sql
