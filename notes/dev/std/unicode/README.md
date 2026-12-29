@@ -120,6 +120,7 @@ https://github.com/git/git/tree/master/po
 | Ł   | LTC    | Litecoin         |
 | ◈   | DAI    | Dai              |
 | Ƀ   | BCH    | Bitcoin Cash     |
+| Ӿ   | XNO    | Nano             |
 
 - https://github.com/yonilevy/crypto-currency-symbols
 - https://en.wikipedia.org/wiki/Currency_symbol
