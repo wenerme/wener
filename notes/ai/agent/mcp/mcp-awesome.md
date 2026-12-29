@@ -198,6 +198,9 @@ tags:
   - [invideo](https://mcp.invideo.io/sse)
     - 视频创作
     - sse https://mcp.invideo.io/sse
+  - [Magic Hour](https://magichour.ai/mcp)
+    - AI 图片、视频、音频生成与编辑
+    - http https://mcp.magichour.ai/
   - [Canva](https://mcp.canva.com/mcp)
     - 设计生成与管理
     - http https://mcp.canva.com/mcp
