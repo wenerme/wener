@@ -51,3 +51,8 @@ flowchart TD
   - 包括头痛、肌肉疼痛和僵硬、乏力嗜眠、恶心、呕吐、情绪低落和明显的易怒。
 - 影响时间
   - 停止咖啡因摄入后的 12-24 小时内开始，20-48 小时达到高峰，持续时间长达 9 天。
+
+## 参考工具
+
+- [Caffeine Half-Life Calculator](https://www.prefecturestea.com/caffeine-half-life-calculator)
+  - 免费免登录的 24 小时咖啡因半衰期与睡前截止时间计算器（EFSA 2–8 小时半衰期区间），支持对比咖啡、抹茶、煎茶、焙茶与瓶装茶饮的残留曲线与每日 `.ics` 提醒。
