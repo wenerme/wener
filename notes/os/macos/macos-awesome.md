@@ -23,6 +23,8 @@ tags:
     - [How to Download macOS](https://mrmacintosh.com/how-to-download-macos-catalina-mojave-or-high-sierra-full-installers/)
 - Remote Login
   - RustDesk
+  - [FineDot](https://finedot.app/zh/)
+    - 原生 Apple Silicon Mac-to-Mac 远程桌面（macOS 15+），支持 4:2:2 10-bit 清晰文字、最高 120 Hz 滚屏、本地/远端原生输入法与局域网/Tailscale 端到端加密直连（无云中继）。
 - Alfred
 - 版本
   - Chrome macOS 12+
